@@ -117,23 +117,43 @@ function abrirAreas(abrir) {
   ligar('areasAbrirTodas', 'click', () => abrirAreas(true));
   ligar('areasFecharTodas', 'click', () => abrirAreas(false));
   // Relatório por área em planilha: aba 1 = uma linha por área (quantos agentes trabalharam + estatísticas); aba 2 = agente × área. Só as áreas visíveis (filtros).
-  ligar('areasExportar', 'click', () => {
-    const num = t => { const v = t.replace('%', '').trim(); return v === '' || v === '—' ? '' : (/^-?[\d.]+(,\d+)?$/.test(v) ? parseFloat(v.replace(/\./g, '').replace(',', '.')) : v); };
-    const resumo = [['Área', 'Agentes que trabalharam', 'Imóveis abertos', 'Tempo médio (min)', 'Quarteirões', 'Visitas rápidas', '% rápidas', 'Imóveis fechados', 'Imóveis recusados', '% pendência', 'Alerta', 'Agentes']];
-    const detalhe = [['Área', 'Agente', 'Equipe', 'Imóveis abertos', 'Tempo médio (min)', 'Mediana', 'Quarteirões', 'Rápidas', '% rápidas', 'Fechados', 'Recusados', '% pendência', 'Alerta']];
-    document.querySelectorAll('#listaAreas .area-item').forEach(item => {
-      if (item.style.display === 'none') return;
-      const st = {}; item.querySelectorAll('.cd-item').forEach(c => { st[c.querySelector('.cd-l').textContent.trim()] = c.querySelector('.cd-v').textContent.trim(); });
-      const linhas = Array.from(item.querySelectorAll('tbody tr')).filter(tr => tr.style.display !== 'none');
-      const area = item.dataset.area;
-      resumo.push([area, linhas.length, num(st['imóveis abertos'] || ''), num(st['tempo médio (min)'] || ''), num(st['quarteirões'] || ''), num(st['visitas rápidas'] || ''), num(st['% rápidas'] || ''),
-                   num(st['imóveis fechados'] || ''), num(st['imóveis recusados'] || ''), num(st['% pendência'] || ''), (item.querySelector('summary .badge') || {textContent: ''}).textContent.replace(/\s+/g, ' ').trim(),
-                   linhas.map(tr => tr.cells[0].textContent.trim()).join('; ')]);
-      linhas.forEach(tr => { const c = Array.from(tr.cells).map(td => td.textContent.replace(/\s+/g, ' ').trim()); detalhe.push([area, c[0], c[1], num(c[2]), num(c[3]), num(c[4]), num(c[5]), num(c[6]), num(c[7]), num(c[8]), num(c[9]), num(c[10]), c[11]]); });
-    });
-    exportarAbas([{ nome: 'Resumo por Área', linhas: resumo }, { nome: 'Agentes por Área', linhas: detalhe }], 'Analise por Area');
-  });
+  ligar('areasExportar', 'click', () => exportarAbas(abasDeAreas(false), 'Analise por Area'));
 })();
+
+/* Abas «Resumo por Área» e «Agentes por Área» a partir do DOM da seção Análise por Área. todas=true ignora os filtros (relatório completo). */
+function abasDeAreas(todas) {
+  const num = t => { const v = t.replace('%', '').trim(); return v === '' || v === '—' ? '' : (/^-?[\d.]+(,\d+)?$/.test(v) ? parseFloat(v.replace(/\./g, '').replace(',', '.')) : v); };
+  const resumo = [['Área', 'Agentes que trabalharam', 'Imóveis abertos', 'Tempo médio (min)', 'Quarteirões', 'Visitas rápidas', '% rápidas', 'Imóveis fechados', 'Imóveis recusados', '% pendência', 'Alerta', 'Agentes']];
+  const detalhe = [['Área', 'Agente', 'Equipe', 'Imóveis abertos', 'Tempo médio (min)', 'Mediana', 'Quarteirões', 'Rápidas', '% rápidas', 'Fechados', 'Recusados', '% pendência', 'Alerta']];
+  document.querySelectorAll('#listaAreas .area-item').forEach(item => {
+    if (!todas && item.style.display === 'none') return;
+    const st = {}; item.querySelectorAll('.cd-item').forEach(c => { st[c.querySelector('.cd-l').textContent.trim()] = c.querySelector('.cd-v').textContent.trim(); });
+    const linhas = Array.from(item.querySelectorAll('tbody tr')).filter(tr => todas || tr.style.display !== 'none');
+    const area = item.dataset.area;
+    resumo.push([area, linhas.length, num(st['imóveis abertos'] || ''), num(st['tempo médio (min)'] || ''), num(st['quarteirões'] || ''), num(st['visitas rápidas'] || ''), num(st['% rápidas'] || ''),
+                 num(st['imóveis fechados'] || ''), num(st['imóveis recusados'] || ''), num(st['% pendência'] || ''), (item.querySelector('summary .badge') || { textContent: '' }).textContent.replace(/\s+/g, ' ').trim(),
+                 linhas.map(tr => tr.cells[0].textContent.trim()).join('; ')]);
+    linhas.forEach(tr => { const c = Array.from(tr.cells).map(td => td.textContent.replace(/\s+/g, ' ').trim()); detalhe.push([area, c[0], c[1], num(c[2]), num(c[3]), num(c[4]), num(c[5]), num(c[6]), num(c[7]), num(c[8]), num(c[9]), num(c[10]), c[11]]); });
+  });
+  return [{ nome: 'Resumo por Área', linhas: resumo }, { nome: 'Agentes por Área', linhas: detalhe }];
+}
+/* Relatório do mês: UMA planilha com uma aba por tabela da página (ignora filtros; as tabelas por área viram as 2 abas de áreas). */
+function baixarRelatorioMes() {
+  const abas = [];
+  document.querySelectorAll('.table-section').forEach(sec => {
+    const h = sec.querySelector('h3, h2'); const nome = h ? h.textContent.replace(/^[^\wÀ-ÿ]+/, '') : '';
+    if (sec.querySelector('#listaAreas')) { abasDeAreas(true).forEach(a => abas.push(a)); return; }
+    Array.from(sec.querySelectorAll('table')).filter(t => !t.closest('.area-item')).forEach((t, i) => {
+      const linhas = [];
+      t.querySelectorAll('thead tr').forEach(tr => linhas.push(Array.from(tr.cells).map(c => c.textContent.replace(/\s+/g, ' ').trim())));
+      if (linhas.length > 1) linhas.splice(0, linhas.length - 1);
+      t.querySelectorAll('tbody tr, tfoot tr').forEach(tr => !tr.dataset.semana || tr.dataset.semana === 'todas' ? linhas.push(Array.from(tr.cells).map(c => c.textContent.replace(/\s+/g, ' ').trim())) : 0);   // linhas por semana: só a visão consolidada («todas»)
+      if (linhas.length > 1) abas.push({ nome: nome + (i ? ' ' + (i + 1) : ''), linhas });
+    });
+  });
+  const per = document.querySelector('.period-select option:checked');
+  exportarAbas(abas, 'Relatorio do mes ' + (per ? per.textContent.trim() : ''));
+}
 
 /* ===== Ordenação estilo Excel (clique no cabeçalho) ===== */
 function parseCellValue(text) {
@@ -401,10 +421,10 @@ function buildGenericFilters(section) {
     btn.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-print"/></svg> Imprimir';
     btn.addEventListener('click', () => printSection(section));
     filterBar.appendChild(btn);
-    const bx = document.createElement('button');   // ao lado do Imprimir: baixa a(s) tabela(s) da seção em .xls (só linhas visíveis; ver assets/xls.js)
+    const bx = document.createElement('button');   // ao lado do Imprimir: baixa a(s) tabela(s) da seção em .xlsx (só linhas visíveis; ver assets/xls.js)
     bx.type = 'button';
     bx.className = 'print-btn xls-btn';
-    bx.title = 'Baixar esta tabela como planilha do Excel (.xls); respeita os filtros aplicados';
+    bx.title = 'Baixar esta tabela como planilha do Excel (.xlsx); respeita os filtros aplicados';
     bx.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-xls"/></svg> Exportar planilha';
     bx.addEventListener('click', () => {
       const h = section.querySelector('h3, h2');
@@ -429,6 +449,21 @@ function buildGenericFilters(section) {
     if (nameInput) nameInput.addEventListener('input', apply);
   }
 }
+/* Tabela larga (6+ colunas, cabeçalho de uma linha) vira um cartão por linha no celular (CSS .tb-cartao, ≤640px):
+   cada célula ganha data-label com o título da coluna. Para não converter uma tabela: classe «sem-cartao». */
+function rotularCartoes(raiz) {
+  raiz.querySelectorAll('table.data-table:not(.sem-cartao)').forEach(t => {
+    if (t.classList.contains('tb-cartao') || !t.tHead || t.tHead.rows.length !== 1) return;
+    const ths = [...t.tHead.rows[0].cells];
+    if (ths.length < 6 || ths.some(th => th.colSpan > 1)) return;
+    const rot = ths.map(th => th.textContent.replace(/[↑↓▲▼⇅]/g, '').trim());
+    [...t.tBodies].forEach(b => [...b.rows].forEach(tr => {
+      if (tr.cells.length !== rot.length) return;
+      [...tr.cells].forEach((td, i) => td.setAttribute('data-label', rot[i]));
+    }));
+    t.classList.add('tb-cartao');
+  });
+}
 function initTabelas(raiz) {
   raiz.querySelectorAll('table.sortable').forEach(table => {
     if (table.dataset.ordenavel) return;
@@ -437,6 +472,7 @@ function initTabelas(raiz) {
       th.addEventListener('click', () => sortTableBy(table, idx, th));
     });
   });
+  rotularCartoes(raiz);
   raiz.querySelectorAll('.table-section').forEach(sec => {
     if (sec.dataset.filtros) return;
     sec.dataset.filtros = '1';

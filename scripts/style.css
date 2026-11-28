@@ -640,3 +640,25 @@ body{background:radial-gradient(ellipse at 50% -18%,rgba(33,105,167,.08),transpa
 :root[data-theme="dark"] body{background:radial-gradient(ellipse at 50% -18%,rgba(33,105,167,.2),transparent 46%),var(--bg)}
 :root[data-theme="dark"] .kpi,:root[data-theme="dark"] .kpi-card{background:linear-gradient(145deg,rgba(20,43,68,.96),rgba(12,27,45,.98))}
 :root[data-theme="dark"] .chart-card,:root[data-theme="dark"] .section-card,:root[data-theme="dark"] .card{background:linear-gradient(150deg,rgba(17,35,56,.98),rgba(11,25,42,.98))}
+
+/* Quadro «O que pede atenção» (home): 3 colunas, vira 1 no celular */
+.atencao { background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--yellow); border-radius: var(--radius); padding: 10px 16px; margin: 0 0 14px; }
+.atencao > summary { cursor: pointer; list-style: none; }
+.atencao > summary h3 { display: inline; font-size: 1.05rem; margin: 0; }
+.at-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 10px; }
+.at-col h4 { font-size: .85rem; margin: 0 0 6px; color: var(--text2); }
+.at-item { font-size: .85rem; padding: 4px 0; border-top: 1px solid var(--border); }
+.at-meta { color: var(--text2); font-size: .78rem; }
+
+/* Celular: tabela larga vira um cartão por linha (rótulos vêm de data-label, ver rotularCartoes em bootstrap.js) */
+@media (max-width: 640px) {
+  table.tb-cartao, table.tb-cartao tbody { display: block; width: 100%; }
+  table.tb-cartao thead { display: none; }
+  table.tb-cartao tbody tr { display: block; margin: 0 0 10px; padding: 6px 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); }
+  table.tb-cartao tbody tr:nth-child(even) { background: var(--card); }
+  table.tb-cartao td { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; white-space: normal; text-align: right; border-bottom: 1px solid var(--border-soft); }
+  table.tb-cartao td:last-child { border-bottom: 0; }
+  table.tb-cartao td::before { content: attr(data-label); flex: none; max-width: 48%; text-align: left; font-weight: 600; color: var(--text2); }
+  table.tb-cartao td.sticky-col { position: static; }
+}
+@media print { table.tb-cartao td::before { content: none; } }

@@ -1041,6 +1041,67 @@ def build_media_mensal():
     return {"meses": meses, "agentes": agentes}
 
 
+# Ordem das faixas do ranking, da melhor para a pior (queda de nível = índice maior que o do mês anterior).
+_ORDEM_FAIXA = {"excelente": 0, "bom": 1, "rank-atencao": 2, "critico": 3}
+_NOME_FAIXA = {"excelente": "Excelente", "bom": "Bom", "rank-atencao": "Atenção", "critico": "Crítico"}
+
+def _areas_do_arquivo(caminho):
+    """Áreas que tiveram visita numa planilha (aba «Por Área», em modo leitura). Falha → vazio."""
+    import openpyxl
+    try:
+        wb = openpyxl.load_workbook(caminho, read_only=True, data_only=True)
+    except Exception:
+        return set()
+    try:
+        if "Por Área" not in wb.sheetnames:
+            return set()
+        header, out = None, set()
+        for vals in wb["Por Área"].iter_rows(values_only=True):
+            if header is None:
+                if vals and "Área" in vals:
+                    header = list(vals); i = header.index("Área")
+                continue
+            if vals and vals[i]:
+                out.add(str(vals[i]))
+        return out
+    finally:
+        wb.close()
+
+def build_atencao(media_mensal, area_recs):
+    """Quadro «O que pede atenção» da home: (1) agentes que caíram de faixa do penúltimo para o último
+    mês fechado/corrente; (2) áreas visitadas no mês anterior e sem nenhuma visita neste; (3) detecções
+    de férias/chuva ainda pendentes de confirmação. Só para a home; outras páginas recebem None."""
+    if XLSX_PATH.resolve() != HOME_XLSX.resolve():
+        return None
+    quedas = []
+    for a in media_mensal.get("agentes", []):
+        v = [x for x in a["meses"] if x]
+        if len(v) >= 2 and _ORDEM_FAIXA.get(v[-1]["cls"], 0) > _ORDEM_FAIXA.get(v[-2]["cls"], 0):
+            quedas.append({"agente": a["agente"], "equipe": a["equipe"], "de": _NOME_FAIXA.get(v[-2]["cls"], "—"),
+                           "para": _NOME_FAIXA.get(v[-1]["cls"], "—"), "cls": v[-1]["cls"],
+                           "pts": f'{br(v[-2]["pontos"], 1)} → {br(v[-1]["pontos"], 1)}',
+                           "_d": _ORDEM_FAIXA[v[-1]["cls"]] - _ORDEM_FAIXA[v[-2]["cls"]], "_p": v[-1]["pontos"] - v[-2]["pontos"]})
+    quedas.sort(key=lambda q: (-q["_d"], q["_p"]))
+    sem_area = []
+    try:
+        man = json.loads((ROOT / "data" / "historico" / "manifest.json").read_text(encoding="utf-8"))
+        meses = sorted((e for e in man if LABEL_MES_RE.match(str(e.get("label", "")))), key=lambda e: e.get("semana_inicio", 0))
+        if len(meses) >= 2:
+            atuais = {str(r.get("area")) for r in area_recs}
+            sem_area = sorted(_areas_do_arquivo(ROOT / "data" / "historico" / meses[-2]["arquivo"]) - atuais)
+    except (OSError, json.JSONDecodeError, KeyError):
+        pass
+    try:
+        dets = json.loads((ROOT / "data" / "deteccoes_pendentes.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        dets = []
+    pend = [d for d in dets if d.get("status") == "pendente"]
+    pend_lista = [{"agente": d.get("nome_agente", "—"), "tipo": "Férias" if "ferias" in str(d.get("tipo")) else "Chuva/evento",
+                   "periodo": f'{d.get("inicio", "?")} a {d.get("fim", "?")}'} for d in pend]
+    return {"quedas": quedas, "sem_area": sem_area, "pendentes": pend_lista,
+            "total": len(quedas) + len(sem_area) + len(pend_lista)}
+
+
 def _worker_url():
     try:
         return str(json.loads((ROOT / "data" / "config_worker.json").read_text(encoding="utf-8")).get("url") or "").strip()
@@ -1264,7 +1325,8 @@ def build_context(data):
         ranking_tem_observacao=bool(not data["ranking"].empty and "Observação" in data["ranking"].columns),
         ranking_detalhe=records(data["ranking_detalhe"], RANKING_DET_COLS) if not data["ranking_detalhe"].empty else [],
         kpi_ranking=build_kpi_ranking(data["ranking"]),
-        media_mensal=build_media_mensal(),
+        media_mensal=(_mm := build_media_mensal()),
+        atencao=build_atencao(_mm, area_recs),
         # Período sem fator de normalização (ranking de Outubro/2026 em diante):
         # todo critério do detalhamento tem fator 1,0. Períodos antigos (e o
         # Acumulado) têm fatores diferentes de 1 e seguem exibindo o fator.

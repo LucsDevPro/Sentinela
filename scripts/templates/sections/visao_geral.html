@@ -15,6 +15,23 @@
     {{ legend_chip("#6B7A8F", "% Pendência", "% Pendência = (Imóveis Fechados + Recusados) ÷ Total Geral") }}
   </div>
 
+  {% if atencao and atencao.total %}
+  <details class="atencao" id="quadroAtencao" open>
+    <summary><h3>⚠️ O que pede atenção ({{ atencao.total }})</h3></summary>
+    <div class="at-grid">
+      <div class="at-col"><h4>Agentes que caíram de nível ({{ atencao.quedas|length }})</h4>
+        {% for q in atencao.quedas %}<div class="at-item"><b>{{ q.agente }}</b> <span class="at-meta">{{ q.equipe }} · {{ q.de }} → {{ q.para }} · {{ q.pts }} pts</span></div>
+        {% else %}<p class="table-hint">Nenhuma queda de faixa.</p>{% endfor %}</div>
+      <div class="at-col"><h4>Áreas sem cobertura no mês ({{ atencao.sem_area|length }})</h4>
+        {% for a in atencao.sem_area %}<div class="at-item">{{ a }}</div>
+        {% else %}<p class="table-hint">Todas as áreas do mês anterior foram visitadas.</p>{% endfor %}</div>
+      <div class="at-col"><h4>Detecções pendentes ({{ atencao.pendentes|length }})</h4>
+        {% for d in atencao.pendentes %}<div class="at-item"><b>{{ d.agente }}</b> <span class="at-meta">{{ d.tipo }} · {{ d.periodo }}</span></div>
+        {% else %}<p class="table-hint">Nada aguardando confirmação.</p>{% endfor %}</div>
+    </div>
+  </details>
+  {% endif %}
+
   <h3 style="margin-bottom:6px;font-size:1.05rem;">Agentes em Situação Crítica ({{ crit_count }})</h3>
   <p class="table-hint" style="margin-top:0">Todos os agentes críticos, do maior para o menor % de visitas rápidas. Clique em um agente para ver mais detalhes.</p>
   {% macro det(rot, v, casas=0, suf="") -%}<div class="cd-item"><span class="cd-v">{% if v is number and v == v %}{{ v|br(casas) }}{{ suf }}{% elif v %}{{ v }}{% else %}—{% endif %}</span><span class="cd-l">{{ rot }}</span></div>{%- endmacro %}

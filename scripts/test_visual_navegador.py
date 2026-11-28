@@ -470,39 +470,66 @@ with sync_playwright() as p:
         checar(f"{f.split('?')[0]}: sem erro de script", not e, str(e))
         q.close()
     checar("página inicial sem erros de script", not erros, str(erros))
-    # ---- exportar planilha (.xls): botão ao lado do Imprimir, uma aba por tabela, números como número, respeita filtro
-    import xml.dom.minidom as _md
+    # ---- exportar planilha (.xlsx real): botão ao lado do Imprimir, uma aba por tabela, números como número, respeita filtro
+    import zipfile, xml.etree.ElementTree as ET
+    NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
+    def ler_xlsx(caminho):   # → [(nome_aba, [[(tipo, valor)...]...])]: valida o zip e o XML de cada parte
+        z = zipfile.ZipFile(caminho); assert z.testzip() is None
+        nomes = [sh.get("name") for sh in ET.fromstring(z.read("xl/workbook.xml")).iter("{%s}sheet" % NS["m"])]
+        out = []
+        for i, nome in enumerate(nomes):
+            linhas = []
+            for r in ET.fromstring(z.read(f"xl/worksheets/sheet{i+1}.xml")).iter("{%s}row" % NS["m"]):
+                linhas.append([("s", "".join(t.text or "" for t in c.iter("{%s}t" % NS["m"]))) if c.get("t") == "inlineStr" else ("n", float(c.find("m:v", NS).text)) for c in r.findall("m:c", NS)])
+            out.append((nome, linhas))
+        return out
     cx = nav.new_context(viewport={"width": 1400, "height": 900}, accept_downloads=True); px = cx.new_page(); ex = []; px.on("pageerror", lambda e: ex.append(str(e)))
     px.goto(U + "index.html"); px.wait_for_timeout(1200)
     nx, npr = px.evaluate("[document.querySelectorAll('.xls-btn').length, document.querySelectorAll('.table-section .print-btn:not(.xls-btn)').length]")
     checar("planilha: todo Imprimir de tabela tem o seu «Exportar planilha» ao lado", nx >= 8 and nx == px.evaluate("document.querySelectorAll('.print-btn + .xls-btn').length") and nx <= npr, f"{nx} xls / {npr} imprimir")
     with px.expect_download() as dl: px.evaluate("document.querySelector('#agentes .xls-btn').click()")
-    arq = os.path.join(trab, "t.xls"); dl.value.save_as(arq)
-    xml = open(arq, encoding="utf-8-sig").read(); dom = _md.parseString(xml.encode("utf-8"))
-    linhas = dom.getElementsByTagName("Row"); celulas = [c.getElementsByTagName("Data")[0].getAttribute("ss:Type") for c in linhas[1].getElementsByTagName("Cell")]
+    arq = os.path.join(trab, "t.xlsx"); dl.value.save_as(arq)
+    abas = ler_xlsx(arq); linhas = abas[0][1]
     nlinhas_tab = px.evaluate("[...document.querySelector('#agentes .xls-btn').closest('.table-section').querySelector('table').tBodies[0].rows].filter(r => getComputedStyle(r).display !== 'none').length")
-    checar("planilha: arquivo .xls válido, nome com título e data, 1 cabeçalho + 1 linha por agente", dl.value.suggested_filename.startswith("Resumo_Completo_por_Agente_") and dl.value.suggested_filename.endswith(".xls") and len(linhas) == nlinhas_tab + 1, f"{dl.value.suggested_filename} {len(linhas)} x {nlinhas_tab}")
-    checar("planilha: números saem como número e texto como texto", "Number" in celulas and "String" in celulas, str(celulas[:6]))
+    checar("planilha: .xlsx válido (zip + XML), nome com título e data, 1 cabeçalho + 1 linha por agente", dl.value.suggested_filename.startswith("Resumo_Completo_por_Agente_") and dl.value.suggested_filename.endswith(".xlsx") and len(linhas) == nlinhas_tab + 1, f"{dl.value.suggested_filename} {len(linhas)} x {nlinhas_tab}")
+    checar("planilha: números saem como número e texto como texto", {"n", "s"} <= {t for t, _ in linhas[1]} and all(t == "s" for t, _ in linhas[0]), str(linhas[1][:6]))
     sel = px.evaluate("(() => { const f = document.querySelector('#agentes .xls-btn').closest('.table-section').querySelector('.filters select'); return f ? (f.id || 'x') : '' })()")
     if sel:   # filtro de equipe da própria seção (ou o genérico): a planilha leva só o que está visível
         px.evaluate("(() => { const f = document.querySelector('#agentes .xls-btn').closest('.table-section').querySelector('.filters select'); f.selectedIndex = 1; f.dispatchEvent(new Event('change', {bubbles: true})); })()"); px.wait_for_timeout(400)
         vis = px.evaluate("[...document.querySelector('#agentes .xls-btn').closest('.table-section').querySelector('table').tBodies[0].rows].filter(r => getComputedStyle(r).display !== 'none').length")
         with px.expect_download() as d2: px.evaluate("document.querySelector('#agentes .xls-btn').click()")
-        d2.value.save_as(arq); n2 = len(_md.parseString(open(arq, encoding="utf-8-sig").read().encode("utf-8")).getElementsByTagName("Row"))
+        d2.value.save_as(arq); n2 = len(ler_xlsx(arq)[0][1])
         checar("planilha: com filtro aplicado, só as linhas visíveis são exportadas", n2 == vis + 1 and vis < nlinhas_tab, f"{n2} x {vis} de {nlinhas_tab}")
     # Análise por Área: planilha com resumo (quantos agentes trabalharam em cada área) + agentes por área, respeitando o filtro de área
     with px.expect_download() as da: px.evaluate("document.getElementById('areasExportar').click()")
-    da.value.save_as(arq); dom = _md.parseString(open(arq, encoding="utf-8-sig").read().encode("utf-8")); abas = dom.getElementsByTagName("Worksheet")
-    n_areas = px.evaluate("document.querySelectorAll('#listaAreas .area-item').length"); r0 = abas[0].getElementsByTagName("Row")
-    cab = [c.getElementsByTagName("Data")[0].firstChild.data for c in r0[0].getElementsByTagName("Cell")]
-    soma = sum(int(float(r.getElementsByTagName("Data")[1].firstChild.data)) for r in list(r0)[1:]); n_det = len(abas[1].getElementsByTagName("Row")) - 1
-    checar("planilha por área: aba «Resumo por Área» (1 linha por área, com «Agentes que trabalharam») + aba «Agentes por Área»", len(abas) == 2 and len(r0) == n_areas + 1 and cab[:2] == ["Área", "Agentes que trabalharam"] and soma == n_det, f"{len(r0)-1}/{n_areas} áreas; soma {soma} x {n_det}")
+    da.value.save_as(arq); abas = ler_xlsx(arq)
+    n_areas = px.evaluate("document.querySelectorAll('#listaAreas .area-item').length"); r0 = abas[0][1]
+    soma = sum(int(r[1][1]) for r in r0[1:]); n_det = len(abas[1][1]) - 1
+    checar("planilha por área: aba «Resumo por Área» (1 linha por área, com «Agentes que trabalharam») + aba «Agentes por Área»", len(abas) == 2 and len(r0) == n_areas + 1 and [v for _, v in r0[0][:2]] == ["Área", "Agentes que trabalharam"] and soma == n_det, f"{len(r0)-1}/{n_areas} áreas; soma {soma} x {n_det}")
     px.evaluate("(() => { const f = document.getElementById('filterAreaArea'); f.selectedIndex = 2; f.dispatchEvent(new Event('change', {bubbles: true})); })()"); px.wait_for_timeout(300)
     with px.expect_download() as db_: px.evaluate("document.getElementById('areasExportar').click()")
-    db_.value.save_as(arq); n_f = len(_md.parseString(open(arq, encoding="utf-8-sig").read().encode("utf-8")).getElementsByTagName("Worksheet")[0].getElementsByTagName("Row")) - 1
+    db_.value.save_as(arq); n_f = len(ler_xlsx(arq)[0][1]) - 1
     checar("planilha por área: com o filtro de área só a área escolhida sai", n_f == 1, str(n_f))
+    # relatório do mês: uma planilha, uma aba por tabela, sem as linhas por semana (só a visão consolidada)
+    with px.expect_download() as dm: px.evaluate("baixarRelatorioMes()")
+    dm.value.save_as(arq); abas = ler_xlsx(arq); nomes = [n for n, _ in abas]
+    ntab = px.evaluate("[...document.querySelectorAll('.table-section')].filter(s => !s.querySelector('#listaAreas')).reduce((t, s) => t + [...s.querySelectorAll('table')].filter(x => !x.closest('.area-item')).length, 0)")
+    resumo_completo = dict(abas).get("Resumo Completo por Agente", [])
+    checar("relatório do mês: UMA planilha com uma aba por tabela (+2 de áreas) e o Resumo Completo consolidado", dm.value.suggested_filename.startswith("Relatorio_do_mes_") and len(abas) >= ntab - 3 and "Resumo por Área" in nomes and "Agentes por Área" in nomes and len(resumo_completo) == nlinhas_tab + 1, f"{len(abas)} abas, {ntab} tabelas, {len(resumo_completo)} linhas")
+    # ---- quadro «O que pede atenção» (home) e tabelas como cartões no celular
+    # (a página de teste é gerada de uma planilha de mês, não da home: o quadro só nasce na home real, então confere o index.html do repositório)
+    real = open(os.path.join(RAIZ, "index.html"), encoding="utf-8").read(); qa = real.split('id="quadroAtencao"')[1].split("</details>")[0] if 'id="quadroAtencao"' in real else ""
+    checar("home: quadro «O que pede atenção» com 3 colunas (quedas, áreas sem cobertura, pendentes)", qa.count('class="at-col"') == 3 and "caíram de nível" in qa and "Áreas sem cobertura" in qa and "Detecções pendentes" in qa and 'class="at-item"' in qa, qa[:120])
+    checar("páginas de mês arquivado não mostram o quadro", 'id="quadroAtencao"' not in idx)
+    pm = cx.new_page(); pm.set_viewport_size({"width": 390, "height": 800}); em = []; pm.on("pageerror", lambda e: em.append(str(e)))
+    pm.goto(U + "index.html"); pm.wait_for_timeout(1200)
+    mob = pm.evaluate("(() => { const t = document.getElementById('tableAgentes'); const td = t.tBodies[0].rows[0].cells[2]; const cs = getComputedStyle(td); return {cartao: t.classList.contains('tb-cartao'), rotulo: td.getAttribute('data-label'), disp: cs.display, thead: getComputedStyle(t.tHead).display, larg: document.documentElement.scrollWidth} })()")
+    checar("celular: tabela larga vira cartão por linha (rótulo por célula, sem cabeçalho solto, sem rolagem lateral)", mob["cartao"] and mob["rotulo"] and mob["disp"] == "flex" and mob["thead"] == "none" and mob["larg"] <= 392, str(mob))
+    pm.set_viewport_size({"width": 1280, "height": 800}); pm.wait_for_timeout(200)
+    checar("computador: a mesma tabela continua tabela", pm.evaluate("getComputedStyle(document.getElementById('tableAgentes').tBodies[0].rows[0].cells[2]).display") == "table-cell" and not em, str(em))
+    pm.close()
     pr = cx.new_page(); pr.goto(U + "resumo.html"); pr.wait_for_timeout(1500)
-    checar("resumo.html: botão «Exportar planilha» baixa um .xls com abas", pr.evaluate("typeof exportarPlanilha") == "function" and pr.evaluate("!!document.getElementById('bXls')"))
+    checar("resumo.html: botão «Exportar planilha» baixa um .xlsx com abas", pr.evaluate("typeof exportarPlanilha") == "function" and pr.evaluate("!!document.getElementById('bXls')"))
     checar("planilha: sem erros de script", not ex, str(ex))
     cx.close()
     nav.close()

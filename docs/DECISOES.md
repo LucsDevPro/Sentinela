@@ -1,5 +1,13 @@
 # Registro de decisões (mais recente primeiro)
 
+## 28/11/2026 (1) — Planilha .xlsx de verdade, «Baixar relatório do mês», quadro de atenção, cartões no celular, sincronizar e testes em paralelo
+- `assets/xls.js` agora grava **.xlsx real** (zip sem compressão + CRC32 escritos à mão, sem biblioteca; células `inlineStr`, números pt-BR viram número, "007"/datas/"85%" ficam texto, cabeçalho congelado + autofiltro). Acabou o aviso de formato do Excel. A decisão de 26/11 (2) sobre «.xls» fica superada (o resto — só linhas visíveis, botão ao lado do Imprimir — continua).
+- `baixarRelatorioMes()` (botão no cabeçalho, `bootstrap.js`): UMA planilha com uma aba por tabela da página + «Resumo por Área»/«Agentes por Área»; só a visão consolidada (linhas com `data-semana` diferente de «todas» ficam de fora). Arquivo `Relatorio_do_mes_<período>_AAAAMMDD.xlsx`.
+- Home: quadro «O que pede atenção» (`build_atencao` em `generate_dashboard.py`, só na home): agentes que caíram de faixa do penúltimo para o último mês (média mensal), áreas visitadas no mês anterior e sem visita neste, detecções com status `pendente`. Não é regra de pontuação, só leitura dos dados.
+- Celular (≤640px): tabela de 6+ colunas e cabeçalho de uma linha vira um cartão por linha (`rotularCartoes` põe `data-label`; CSS `.tb-cartao`). Opt-out: classe `sem-cartao`. No celular o cabeçalho some, então a ordenação por clique só vale no computador.
+- `scripts/sincronizar.py`: `pull --rebase`, resolve sozinho conflito em ARQUIVO GERADO (fica a versão do GitHub), para em arquivo escrito à mão, regera páginas, commita se mudou, push. Testado com repositórios reais em `test_sincronizar.py`.
+- `scripts/rodar_navegador.py`: roda as 3 suítes de Chromium em paralelo (porta e pasta temporária já eram próprias), repete sozinha a que falhar (separa disputa de CPU de falha real) e resume.
+
 ## 27/11/2026 (1) — Planilha da «Análise por Área»
 - Botão «Exportar planilha» na seção (id `areasExportar`, lógica em `bootstrap.js`): aba «Resumo por Área» (uma linha por área: agentes que trabalharam, abertos, tempo médio, quarteirões, rápidas, % rápidas, fechados, recusados, % pendência, alerta e nomes dos agentes) + aba «Agentes por Área» (área × agente). Respeita os filtros de área e agente.
 - `assets/xls.js` ganhou `exportarAbas(abas, arquivo)` (dados prontos); `exportarPlanilha` passou a usá-la.
