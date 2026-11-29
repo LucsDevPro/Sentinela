@@ -56,26 +56,45 @@
   <div class="week-banner">Você está vendo apenas a <b>Semana {{ pagina_semana.numero }}</b> de {{ pagina_semana.mes }} ({{ pagina_semana.periodo }}){% if pagina_semana.parcial %} — <b>semana parcial</b>, ainda em andamento{% endif %}. As regras do ranking são as mesmas do mês, aplicadas só a estes dias.</div>
   {% endif %}
   {% endif %}
-  <div class="nav-tabs-wrap">
-  <div class="nav-tabs">
-    <button class="nav-tab active" data-section="visao-geral">Visão Geral</button>
-    <button class="nav-tab" data-section="agentes">Agentes</button>
-    <button class="nav-tab" data-section="equipes">Equipes</button>
-    <button class="nav-tab" data-section="areas">Por Área</button>
-    <button class="nav-tab" data-section="alertas" title="Alertas & Irregularidades">Alertas<span class="tab-opc"> & Irregularidades</span></button>
-    <button class="nav-tab" data-section="ausencias">Ausências</button>
-    <button class="nav-tab" data-section="pendencias">Pendências</button>
-    {% if acumulado_so_media %}
-    <button class="nav-tab" data-section="media-mensal" title="Ranking (média dos meses)">🏆 Ranking<span class="tab-opc"> (média dos meses)</span></button>
-    {% else %}
-    <button class="nav-tab" data-section="ranking">Ranking</button>
-    <button class="nav-tab" data-section="media-mensal">Média Mensal</button>
-    {% endif %}
-    <button class="nav-tab" data-section="ponto-estrategico">Ponto Estratégico</button>
-    <button class="nav-tab" data-section="custos" title="Custos & Produtividade">Custos<span class="tab-opc"> & Produtividade</span></button>
-  </div>
-  </div>
-
+  <div class="layout">
+  <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="menuLateral"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg><span>Menu</span><b id="menuAtual">Visão Geral</b></button>
+  <div class="menu-fundo" id="menuFundo"></div>
+  <nav class="menu-lateral" id="menuLateral" aria-label="Seções do painel">
+    <div class="menu-topo"><b>Menu</b><button type="button" class="menu-fechar" id="menuFechar" aria-label="Fechar o menu">✕</button></div>
+    <div class="menu-grupo"><div class="menu-titulo">Monitoramento</div>
+      <button class="nav-tab active" data-section="visao-geral">Visão Geral</button>
+      <button class="nav-tab" data-section="agentes">Agentes</button>
+      <button class="nav-tab" data-section="equipes">Equipes</button>
+      <button class="nav-tab" data-section="areas">Por Área</button>
+    </div>
+    <div class="menu-grupo"><div class="menu-titulo">Controle</div>
+      <button class="nav-tab" data-section="alertas">Alertas &amp; Irregularidades</button>
+      <button class="nav-tab" data-section="ausencias">Ausências</button>
+      <button class="nav-tab" data-section="pendencias">Pendências</button>
+      <button class="nav-tab" data-section="ponto-estrategico">Ponto Estratégico</button>
+    </div>
+    <div class="menu-grupo"><div class="menu-titulo">Análises</div>
+      {% if acumulado_so_media %}
+      <button class="nav-tab" data-section="media-mensal" data-rotulo="Ranking (média dos meses)">Ranking (média dos meses)</button>
+      {% else %}
+      <button class="nav-tab" data-section="ranking">Ranking</button>
+      <button class="nav-tab" data-section="media-mensal">Média Mensal</button>
+      {% endif %}
+      <button class="nav-tab" data-section="custos">Custos &amp; Produtividade</button>
+      <a class="menu-link" href="{{ comparar_href }}">Comparar meses<svg class="ico" aria-hidden="true"><use href="#i-externo"/></svg></a>
+    </div>
+    <div class="menu-grupo"><div class="menu-titulo">Especiais</div>
+      <a class="menu-link" href="{{ album_href }}">Hall da Glória<svg class="ico" aria-hidden="true"><use href="#i-externo"/></svg></a>
+      <a class="menu-link" href="{{ projecao_href }}">Tela de Reunião<svg class="ico" aria-hidden="true"><use href="#i-externo"/></svg></a>
+      <a class="menu-link" href="{{ transparencia_href }}">Como é calculado<svg class="ico" aria-hidden="true"><use href="#i-externo"/></svg></a>
+    </div>
+    <details class="menu-grupo menu-coord">
+      <summary class="menu-titulo">Coordenação</summary>
+      {% for rot, href in ferramentas_href %}<a class="menu-link" href="{{ href }}">{{ rot }}<svg class="ico" aria-hidden="true"><use href="#i-externo"/></svg></a>
+      {% endfor %}
+    </details>
+  </nav>
+  <main class="conteudo">
   {% include "sections/visao_geral.html" %}
   {% include "sections/agentes.html" %}
   {% include "sections/equipes.html" %}
@@ -87,6 +106,8 @@
   {% include "sections/media_mensal.html" %}
   {% include "sections/ponto_estrategico.html" %}
   {% include "sections/custos.html" %}
+  </main>
+  </div>
 </div>
 
 <!-- Extrato por agente (ver bootstrap.js: abrirExtrato / imprimirExtrato) -->

@@ -117,26 +117,46 @@ header h1 span { color: #2BA8E8; font-weight: 600; }
 :root[data-theme="dark"] .period-select:hover { background: #102848; border-color: var(--blue); }
 :root[data-theme="dark"] .period-select option { background: #0C1F3A; color: #E6EDF7; }
 
-/* ---------- Abas: sublinhado amarelo na ativa ----------
-   SEMPRE em uma linha só. O tamanho da letra acompanha a largura disponível (cqw = 1% da largura da caixa .nav-tabs-wrap), então o menu
-   inteiro encolhe junto com a tela em vez de quebrar. Abaixo de 1100 px os trechos opcionais ("& Irregularidades", "& Produtividade",
-   "(média dos meses)") somem e a letra volta a crescer; só em telas muito estreitas o menu rola para o lado. */
-.nav-tabs-wrap { container-type: inline-size; container-name: abas; }
-.nav-tabs { font-size: clamp(10px, 1vw, 14px); font-size: clamp(10px, 1.03cqw, 14px);   /* medido: as 11 abas somam ~89 em, então 1.03cqw ocupa ~92% da largura */
-  display: flex; flex-wrap: nowrap; gap: 0.15em; margin-bottom: 26px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
-  box-shadow: inset 0 -1px 0 var(--border); }
-.nav-tabs::-webkit-scrollbar { display: none; }
-.nav-tab {
-  flex: 0 0 auto; white-space: nowrap; padding: 0.85em 0.8em 0.75em; cursor: pointer; font-weight: 600; font-size: 1em; font-family: inherit;
-  color: var(--text2); transition: color .15s, background .15s; border: none; background: transparent;
-  border-bottom: 3px solid transparent;
+/* ---------- Menu agrupado ----------
+   ≥1100 px: coluna lateral fixa (sticky) ao lado do conteúdo. Abaixo disso vira gaveta (botão «Menu» sempre visível no topo,
+   fundo escurecido, fecha ao escolher uma seção, no ESC ou clicando fora). Os botões continuam .nav-tab[data-section]
+   (goToSection, tema.js e testes dependem disso): só o agrupamento e o visual mudaram. */
+.layout { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 24px; align-items: start; margin-top: 18px; }
+.conteudo { min-width: 0; }
+.menu-lateral { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; scrollbar-width: thin;
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 8px; box-shadow: var(--shadow-sm, 0 1px 3px rgba(16,35,59,.08)); }
+.menu-topo, .menu-toggle, .menu-fundo { display: none; }
+.menu-grupo { padding: 4px 0 8px; }
+.menu-grupo + .menu-grupo { border-top: 1px solid var(--border-soft); padding-top: 10px; }
+.menu-titulo { font-size: .68rem; letter-spacing: .09em; text-transform: uppercase; font-weight: 700; color: var(--text3); padding: 2px 12px 6px; }
+details.menu-coord > summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+details.menu-coord > summary::-webkit-details-marker { display: none; }
+details.menu-coord > summary::after { content: "▸"; font-size: .8rem; transition: transform .15s; }
+details.menu-coord[open] > summary::after { transform: rotate(90deg); }
+.nav-tab, .menu-link { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; text-align: left; box-sizing: border-box;
+  padding: 9px 12px; margin: 1px 0; border: 0; border-left: 3px solid transparent; border-radius: 8px; background: transparent;
+  font: inherit; font-size: .88rem; font-weight: 600; color: var(--text2); cursor: pointer; text-decoration: none; transition: color .15s, background .15s; }
+.nav-tab:hover, .menu-link:hover { color: var(--h); background: var(--bg-soft); }
+.nav-tab.active { color: var(--h); background: var(--bg-raise); border-left-color: var(--yellow); }
+.nav-tab:focus-visible, .menu-link:focus-visible, .menu-toggle:focus-visible, .menu-fechar:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.menu-link .ico { width: 13px; height: 13px; flex: none; opacity: .55; }
+@media (max-width: 1099px) {
+  .layout { display: block; margin-top: 0; }
+  .menu-toggle { display: flex; align-items: center; gap: 10px; position: sticky; top: 0; z-index: 40; width: 100%; box-sizing: border-box; min-height: 48px; margin: 0 0 14px;
+    padding: 0 14px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); font: inherit; font-weight: 600; color: var(--text2); cursor: pointer; }
+  .menu-toggle .ico { width: 20px; height: 20px; }
+  .menu-toggle b { margin-left: auto; color: var(--h); font-weight: 700; }
+  .menu-fundo { display: block; position: fixed; inset: 0; z-index: 60; background: rgba(8,20,38,.5); opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; }
+  .menu-lateral { position: fixed; z-index: 70; top: 0; left: 0; bottom: 0; width: min(310px, 88vw); max-height: none; border-radius: 0 var(--radius) var(--radius) 0;
+    transform: translateX(-102%); visibility: hidden; transition: transform .22s ease, visibility 0s .22s; padding: 0 10px 20px; }
+  .menu-topo { display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; background: var(--card); padding: 14px 6px 10px; z-index: 1; }
+  .menu-fechar { width: 44px; height: 44px; border: 0; border-radius: 10px; background: var(--bg-soft); color: var(--text2); font-size: 1.1rem; cursor: pointer; }
+  .nav-tab, .menu-link { min-height: 44px; font-size: .95rem; }   /* alvo de toque confortável para o polegar */
+  body.menu-aberto { overflow: hidden; }
+  body.menu-aberto .menu-lateral { transform: none; visibility: visible; transition: transform .22s ease, visibility 0s; }   /* ao abrir, visível já (o foco precisa de elemento visível) */
+  body.menu-aberto .menu-fundo { opacity: 1; visibility: visible; }
 }
-.nav-tab:hover { color: var(--h); background: var(--bg-soft); }
-.nav-tab.active { color: var(--h); border-bottom-color: var(--yellow); }
-@container abas (max-width: 1100px) {
-  .nav-tabs { font-size: clamp(10px, 1.28cqw, 14px); }   /* rótulos curtos: ~73 em, 1.28cqw ocupa ~93% */
-  .tab-opc { display: none; }
-}
+@media (prefers-reduced-motion: reduce) { .menu-lateral, .menu-fundo { transition: none; } }
 
 /* ---------- Navegação semanal ---------- */
 .week-nav { display: flex; gap: 8px; flex-wrap: nowrap; align-items: stretch; margin-bottom: 14px; overflow-x: auto; scrollbar-width: thin; }
@@ -361,7 +381,8 @@ footer { text-align: center; padding: 32px; color: var(--text3); font-size: 0.76
 ::-webkit-scrollbar-thumb:hover { background: var(--text3); }
 
 /* ---------- Mapa de calor ---------- */
-.heat-grid { display: grid; grid-template-columns: 80px repeat(5, 1fr); gap: 6px; }
+.heat-grid { display: grid; grid-template-columns: 80px repeat(5, minmax(0, 1fr)); gap: 6px; }   /* minmax(0,…): sem isso o conteúdo das células alarga a grade além da tela no celular */
+@media (max-width: 640px) { .heat-grid { grid-template-columns: 52px repeat(5, minmax(0, 1fr)); gap: 4px; } .heat-cell { padding: 10px 2px; font-size: .95rem; } .heat-cell span { font-size: .55rem; } .heat-label { font-size: .68rem; } }
 .heat-label { display: flex; align-items: center; font-size: 0.76rem; font-weight: 600; color: var(--text2); }
 .heat-cell { border-radius: 4px; padding: 12px 6px; text-align: center; color: #fff; font-family: var(--f-num); font-weight: 700; font-size: 1.15rem; }
 .heat-cell span { display: block; font-family: var(--f-txt); font-size: 0.62rem; font-weight: 400; opacity: .9; margin-top: 2px; }
@@ -400,7 +421,7 @@ footer { text-align: center; padding: 32px; color: var(--text3); font-size: 0.76
      imprimir, e o navegador captura o PDF com a aba ainda em opacity 0 —
      texto existe mas fica invisível. Em impressão nunca há animação. */
   .section, .section.active { animation: none !important; opacity: 1 !important; transform: none !important; }
-  header, .nav-tabs, .week-nav, footer, .filters, .print-btn, .chart-card, .kpi-grid, .legend-box, .hover-legend, .criticos-list, .alert-grid, .table-hint, .charts-grid { display: none !important; }
+  header, .menu-lateral, .menu-toggle, .menu-fundo, .week-nav, footer, .filters, .print-btn, .chart-card, .kpi-grid, .legend-box, .hover-legend, .criticos-list, .alert-grid, .table-hint, .charts-grid { display: none !important; }
   body.print-mode .section { display: block !important; }
   body.print-mode .table-section { display: none !important; }
   body.print-mode .table-section.print-target { display: block !important; box-shadow: none !important; border: none !important; }
@@ -662,3 +683,6 @@ body{background:radial-gradient(ellipse at 50% -18%,rgba(33,105,167,.08),transpa
   table.tb-cartao td.sticky-col { position: static; }
 }
 @media print { table.tb-cartao td::before { content: none; } }
+
+/* Painéis recolhíveis nunca ficam mais largos que a tela: a rolagem fica dentro do .table-wrap (antes a tabela de férias/atestado empurrava a página para o lado no celular) */
+.painel, .painel > .p-corpo { min-width: 0; max-width: 100%; box-sizing: border-box; }

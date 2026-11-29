@@ -1,5 +1,11 @@
 function goToSection(id) {
-  document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.section === id));
+  document.querySelectorAll('.nav-tab').forEach(t => {
+    const ativa = t.dataset.section === id;
+    t.classList.toggle('active', ativa);
+    if (ativa) { t.setAttribute('aria-current', 'page'); const r = document.getElementById('menuAtual'); if (r) r.textContent = t.dataset.rotulo || t.textContent.trim(); }
+    else t.removeAttribute('aria-current');
+  });
+  fecharMenu();
   document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === id));
   document.querySelector('.container').scrollIntoView({ behavior: 'smooth' });
   if (id === 'alertas') carregarAlertas();
@@ -38,6 +44,20 @@ function carregarExtratos() {
 document.querySelectorAll('.nav-tab').forEach(tab => {
   tab.addEventListener('click', () => goToSection(tab.dataset.section));
 });
+/* Menu em gaveta (telas < 1100 px; no computador a lateral fica sempre aberta e estas funções não têm efeito visível) */
+function abrirMenu() {
+  document.body.classList.add('menu-aberto');
+  const t = document.getElementById('menuToggle'); if (t) t.setAttribute('aria-expanded', 'true');
+  const a = document.querySelector('#menuLateral .nav-tab.active'); if (a) a.focus({ preventScroll: true });
+}
+function fecharMenu() {
+  if (!document.body.classList.contains('menu-aberto')) return;
+  document.body.classList.remove('menu-aberto');
+  const t = document.getElementById('menuToggle'); if (t) { t.setAttribute('aria-expanded', 'false'); if (document.activeElement && document.activeElement.closest('#menuLateral')) t.focus({ preventScroll: true }); }
+}
+[['menuToggle', abrirMenu], ['menuFechar', fecharMenu], ['menuFundo', fecharMenu]].forEach(([id, fn]) => { const el = document.getElementById(id); if (el) el.addEventListener('click', fn); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharMenu(); });
+window.addEventListener('resize', () => { if (window.innerWidth >= 1100) fecharMenu(); });
 function applyFilters() {
   const eq = document.getElementById('filterEquipe').value;
   const cl = document.getElementById('filterClass').value;

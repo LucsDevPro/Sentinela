@@ -26,9 +26,6 @@ header:not(.topo) { box-shadow:0 12px 34px rgba(4,15,31,.16); }
 header h1 { letter-spacing:.075em!important; }
 .hbtn,.print-btn { border-radius:10px!important; box-shadow:0 5px 14px rgba(0,0,0,.12); }
 .hbtn:hover,.print-btn:hover { transform:translateY(-1px); box-shadow:0 8px 20px rgba(0,0,0,.2); }
-.nav-tabs { gap:.2em!important; box-shadow:inset 0 -1px 0 var(--border-strong)!important; }
-.nav-tab { border-radius:.7em .7em 0 0!important; padding:.85em .8em .75em!important; }
-.nav-tab.active { background:linear-gradient(180deg,rgba(247,181,0,.12),transparent)!important; }
 .kpi-grid { gap:16px!important; }
 .kpi { border-radius:15px!important; padding:19px 21px!important; box-shadow:0 8px 24px rgba(14,35,62,.07)!important; overflow:hidden; }
 .kpi::after { content:""; position:absolute; width:110px; height:110px; right:-44px; top:-54px; border-radius:50%; background:currentColor; opacity:.035; pointer-events:none; }
@@ -230,19 +227,6 @@ body:has(.kpi-grid) .week-chip.ativa {
   border-color:var(--ultra-gold)!important;
   box-shadow:inset 0 -3px 0 var(--ultra-gold),0 7px 18px rgba(12,43,75,.2)!important;
 }
-body:has(.kpi-grid) .nav-tabs {
-  border-bottom:0!important;box-shadow:inset 0 -1px 0 rgba(20,52,84,.18)!important;
-  gap:.2em!important;margin:22px 0!important;
-}
-body:has(.kpi-grid) .nav-tab {
-  color:#526984!important;border:1px solid transparent!important;
-  border-radius:.75em .75em 0 0!important;font-weight:750!important;
-  padding:.85em .8em .75em!important;
-}
-body:has(.kpi-grid) .nav-tab.active {
-  color:#102d4d!important;background:linear-gradient(180deg,rgba(201,154,60,.18),rgba(255,255,255,.7))!important;
-  border:1px solid rgba(201,154,60,.35)!important;border-bottom-color:#eef2f8!important;
-}
 body:has(.kpi-grid) .section { margin:28px 0!important; }
 body:has(.kpi-grid) .kpi-grid { gap:17px!important; }
 body:has(.kpi-grid) .kpi-grid > .kpi {
@@ -289,7 +273,6 @@ body:has(.kpi-grid) .criticos-list .critico-item { border-radius:12px!important;
 :root[data-theme="dark"] body:has(.kpi-grid) .team-card {
   background:rgba(13,31,52,.96)!important;border-color:rgba(150,180,215,.17)!important;
 }
-:root[data-theme="dark"] body:has(.kpi-grid) .nav-tab.active { color:#f4d995!important;background:rgba(201,154,60,.14)!important; }
 :root[data-theme="dark"] body:has(.kpi-grid) .chart-card h3,
 :root[data-theme="dark"] body:has(.kpi-grid) .table-section h3,
 :root[data-theme="dark"] body:has(.kpi-grid) .team-name { color:#e7eff9!important; }

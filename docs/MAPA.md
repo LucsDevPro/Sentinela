@@ -38,7 +38,7 @@ Constantes: _MODULOS@50
 
 Constantes: PASTA_HISTORICO@23, PASTA_BACKUP@24, CAMINHO_DETECCOES@25
 
-## scripts/generate_dashboard.py (1629 linhas)
+## scripts/generate_dashboard.py (1634 linhas)
 
 - L56 `carregar_outras_atividades()` — Lê data/outras_atividades.json (equipes/atividades fora do e-Visita,
 - L108 `resolver_home_xlsx()`
@@ -168,15 +168,15 @@ Constantes: RAIZ@27, DESTINO_PADRAO@28, ARQUIVOS_PROTEGIDOS@37
 
 Constantes: ROOT@21
 
-## scripts/icones.py (101 linhas)
+## scripts/icones.py (103 linhas)
 
-- L74 `ico(nome, extra)`
-- L78 `sprite(nomes)`
-- L84 `_sem_emoji(txt)`
-- L88 `_troca(m)`
-- L93 `iconizar(html)`
+- L76 `ico(nome, extra)`
+- L80 `sprite(nomes)`
+- L86 `_sem_emoji(txt)`
+- L90 `_troca(m)`
+- L95 `iconizar(html)`
 
-Constantes: ICONES@12, MAPA@57, SO_REMOVER@64, _EMOJIS@66, _RX_EMOJI@67, _RX_BLOCOS@68, _RX_OPTION@69, _RX_TITLE@70, _RX_ATTR@71
+Constantes: ICONES@12, MAPA@59, SO_REMOVER@66, _EMOJIS@68, _RX_EMOJI@69, _RX_BLOCOS@70, _RX_OPTION@71, _RX_TITLE@72, _RX_ATTR@73
 
 ## scripts/lancar_atestado.py (73 linhas)
 

@@ -527,6 +527,34 @@ with sync_playwright() as p:
     checar("celular: tabela larga vira cartão por linha (rótulo por célula, sem cabeçalho solto, sem rolagem lateral)", mob["cartao"] and mob["rotulo"] and mob["disp"] == "flex" and mob["thead"] == "none" and mob["larg"] <= 392, str(mob))
     pm.set_viewport_size({"width": 1280, "height": 800}); pm.wait_for_timeout(200)
     checar("computador: a mesma tabela continua tabela", pm.evaluate("getComputedStyle(document.getElementById('tableAgentes').tBodies[0].rows[0].cells[2]).display") == "table-cell" and not em, str(em))
+    # ---- menu agrupado: lateral no computador, gaveta no celular, nenhuma aba perdida
+    gr = pm.evaluate("[...document.querySelectorAll('#menuLateral .menu-grupo')].map(g => [(g.querySelector('.menu-titulo')||{}).textContent, [...g.querySelectorAll('.nav-tab')].map(b => b.dataset.section)])")
+    secoes = pm.evaluate("[...document.querySelectorAll('.section')].map(x => x.id)")
+    nav_ids = [i for _, l in gr for i in l]
+    checar("menu: 4 grupos (+ Coordenação) e TODA seção da página tem a sua aba", [t for t, _ in gr][:4] == ["Monitoramento", "Controle", "Análises", "Especiais"] and sorted(nav_ids) == sorted(secoes), f"{gr} x {secoes}")
+    checar("menu: atalhos para as páginas especiais e ferramentas existem", pm.evaluate("[...document.querySelectorAll('#menuLateral .menu-link')].map(a => a.textContent.trim())").__len__() >= 9)
+    pm.set_viewport_size({"width": 390, "height": 800}); pm.reload(); pm.wait_for_timeout(1200)   # recarrega: os gráficos (Chart.js) guardam a largura antiga e alargariam a página só nesta troca de tamanho em plena tela
+    checar("celular: menu começa fechado (fora da tela e fora do Tab), botão «Menu» mostra a seção atual", not pm.is_visible("#menuLateral") and pm.is_visible("#menuToggle") and pm.inner_text("#menuAtual") == "Visão Geral")
+    pm.click("#menuToggle"); pm.wait_for_timeout(350)
+    checar("celular: gaveta abre, aria-expanded=true e o foco vai para a seção ativa", pm.is_visible("#menuLateral") and pm.get_attribute("#menuToggle", "aria-expanded") == "true" and pm.evaluate("document.activeElement.classList.contains('active')"))
+    pm.keyboard.press("Escape"); pm.wait_for_timeout(350)
+    checar("celular: Esc fecha a gaveta e devolve o foco ao botão", not pm.is_visible("#menuLateral") and pm.evaluate("document.activeElement.id") == "menuToggle")
+    pm.click("#menuToggle"); pm.wait_for_timeout(350); pm.mouse.click(375, 400); pm.wait_for_timeout(350)
+    checar("celular: clicar fora (fundo) fecha a gaveta", not pm.is_visible("#menuLateral"))
+    ok_todas = True; ruins = []
+    for sid in secoes:
+        pm.click("#menuToggle"); pm.wait_for_timeout(250); pm.click(f"#menuLateral .nav-tab[data-section='{sid}']"); pm.wait_for_timeout(450)
+        try: pm.wait_for_selector("#menuLateral", state="hidden", timeout=4000)   # «alertas» carrega um script grande e segura a animação
+        except Exception: pass
+        est = (pm.evaluate(f"document.getElementById('{sid}').classList.contains('active')"), pm.is_visible("#menuLateral"), pm.evaluate("document.documentElement.scrollWidth"))
+        if not (est[0] and not est[1] and est[2] <= 392): ok_todas = False; ruins.append((sid, est))
+    checar("celular: cada item abre a sua seção, fecha a gaveta e nada passa da largura da tela", ok_todas, str(ruins))
+    pm.click("#menuToggle"); pm.wait_for_timeout(300)
+    baixos = pm.evaluate("[...document.querySelectorAll('#menuLateral .nav-tab, #menuLateral .menu-link')].filter(e => e.offsetParent && e.getBoundingClientRect().height < 40).length")
+    checar("celular: alvos de toque do menu têm ao menos 40 px de altura", baixos == 0, str(baixos))
+    pm.keyboard.press("Escape")
+    pm.set_viewport_size({"width": 1366, "height": 800}); pm.wait_for_timeout(250)
+    checar("computador: menu lateral sempre visível, sem botão «Menu»", pm.is_visible("#menuLateral") and not pm.is_visible("#menuToggle") and not em, str(em))
     pm.close()
     pr = cx.new_page(); pr.goto(U + "resumo.html"); pr.wait_for_timeout(1500)
     checar("resumo.html: botão «Exportar planilha» baixa um .xlsx com abas", pr.evaluate("typeof exportarPlanilha") == "function" and pr.evaluate("!!document.getElementById('bXls')"))
