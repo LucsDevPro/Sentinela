@@ -1,5 +1,10 @@
 # Registro de decisões (mais recente primeiro)
 
+## 29/11/2026 (3) — Aba «Calendário» na página Lançamentos
+- Pedido: lançar folga de quem esteve em treinamento (caso Patricia, 26/10 a 06/11) marcando os dias num calendário. Nova aba **Calendário** em `validar.html`: escolhe o agente (busca digitando) e o tipo (folga, ausência justificada, meia folga, meia ausência justificada) e marca os dias — modo **Intervalo** (toca no 1º e no último dia; opção de pular sábados e domingos, ligada por padrão) ou **Dia a dia**; a seleção persiste ao trocar de mês. Mostra o que o agente já tem lançado (verde, de `data/cronograma_ausencias.json`) e as férias detectadas (tracejado) e avisa quando há férias pendentes dele. Dias seguidos (inclusive com fim de semana no meio) viram UM lançamento; dias soltos viram um por período (máx. 30 por vez, 60 dias cada, 400 ms entre envios). Usa as mesmas ações `lancar`/`remover` (Worker e Python sem mudança), com «Desfazer».
+- Folga vale de qualquer forma: uma detecção de férias pendente não bloqueia o lançamento no cronograma; se não eram férias, recusar na aba Férias. «Treinamento» continua só como parada de equipe (`Reunião/Treinamento`); lançá-lo por agente exigiria novo tipo no Worker (não feito).
+- Corrigido: `replaceChildren` nativo escreve «null» quando recebe `null` (aparecia no lote e no resumo); `sw.js` CASCA v4.
+
 ## 29/11/2026 (2) — Dezembro/2026 cadastrado (semanas 335–339)
 - `parametros.py`: `MESES_OFICIAIS` (335–339 «Dezembro/2026», 5 semanas: 29/11 a 02/01/2027), `CICLOS_TRATAMENTO` (165, o e-Visita manteve o de Novembro) e `CICLOS_PONTO_ESTRATEGICO` (159). Valores conferidos pela coordenação na URL do e-Visita (`id_ciclo`, `semana_inicio=335`, `semana_fim=339`). Sem isso o workflow acusava «Ciclo do e-Visita não cadastrado» e a semana 335 não era coletada.
 - `validar_ciclos.py`: semanas de um ano sem offset validado (2027) quebravam a própria conferência (`ValueError`) a partir de 28/12; agora o rótulo cai para o intervalo de datas e o aviso/erro aparece normalmente. Testes em `test_ciclos.py`.

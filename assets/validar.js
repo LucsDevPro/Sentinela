@@ -59,6 +59,7 @@ function seletorAgente(caixa, idInput, opcoes) {
   function escolher(id) {
     if (opcoes.multi) { entrada.value = ''; fechar(); opcoes.aoEscolher(id); return; }
     escolhido = String(id); entrada.value = nomeDe(id); info.textContent = equipeDe(id); fechar();
+    if (opcoes.aoMudar) opcoes.aoMudar(escolhido);
   }
   function abrir() {
     const q = norm(entrada.value).split(/\s+/).filter(Boolean);
@@ -70,7 +71,7 @@ function seletorAgente(caixa, idInput, opcoes) {
     lista.hidden = !q.length; entrada.setAttribute('aria-expanded', String(!!q.length)); ativo = -1;
   }
   const marcar = () => [...lista.querySelectorAll('li[role=option]')].forEach((li, i) => { li.classList.toggle('ativo', i === ativo); li.setAttribute('aria-selected', String(i === ativo)); });
-  entrada.addEventListener('input', () => { escolhido = ''; info.textContent = ''; abrir(); });
+  entrada.addEventListener('input', () => { const tinha = escolhido; escolhido = ''; info.textContent = ''; abrir(); if (tinha && opcoes.aoMudar) opcoes.aoMudar(''); });
   entrada.addEventListener('keydown', ev => {
     if (ev.key === 'ArrowDown') { ev.preventDefault(); if (lista.hidden) abrir(); ativo = Math.min(itens.length - 1, ativo + 1); marcar(); }
     else if (ev.key === 'ArrowUp') { ev.preventDefault(); ativo = Math.max(0, ativo - 1); marcar(); }
@@ -78,7 +79,7 @@ function seletorAgente(caixa, idInput, opcoes) {
     else if (ev.key === 'Escape') fechar();
   });
   entrada.addEventListener('blur', () => setTimeout(fechar, 120));
-  return { valor: () => escolhido, limpar: () => { escolhido = ''; entrada.value = ''; info.textContent = ''; fechar(); }, foco: () => entrada.focus() };
+  return { valor: () => escolhido, limpar: () => { const tinha = escolhido; escolhido = ''; entrada.value = ''; info.textContent = ''; fechar(); if (tinha && opcoes.aoMudar) opcoes.aoMudar(''); }, foco: () => entrada.focus() };
 }
 const selNv = seletorAgente($('nvAg'), 'nvAgIn', { multi: true, aoEscolher: id => adicionarLote([id]) });
 const selAj = seletorAgente($('ajAg'), 'ajAgIn');
@@ -168,8 +169,9 @@ async function carregarBase() {
 /* ---------- abas ---------- */
 function mostrarAba(nome) {
   document.querySelectorAll('.abas button').forEach(b => b.setAttribute('aria-selected', b.dataset.aba === nome));
-  ['ferias', 'dias', 'novo', 'ajuste', 'parada', 'contest', 'fechar', 'hist', 'ajuda'].forEach(a => { $('aba-' + a).hidden = a !== nome; });
+  ['ferias', 'dias', 'novo', 'cal', 'ajuste', 'parada', 'contest', 'fechar', 'hist', 'ajuda'].forEach(a => { $('aba-' + a).hidden = a !== nome; });
   if (nome === 'ferias') desenharFerias(); if (nome === 'dias') carregarDias(); if (nome === 'hist') carregarHist();
+  if (nome === 'cal') desenharCal();
   if (nome === 'ajuste') carregarAjustes(); if (nome === 'parada') carregarParadas();
   if (nome === 'contest') carregarContest(); if (nome === 'fechar') carregarFechar();
 }
@@ -376,7 +378,7 @@ function desenharLote() {
   const c = $('nvLote'); c.hidden = !lote.size;
   c.replaceChildren(el('div', { class: 'mut' }, `${lote.size} agente(s) neste lançamento:`),
     ...[...lote].map(([id, nome]) => el('span', { class: 'chip lote-chip' }, nome, el('button', { type: 'button', class: 'fx', 'aria-label': `Tirar ${nome}`, onclick: () => { lote.delete(id); desenharLote(); } }, '✕'))),
-    lote.size > 1 ? el('button', { type: 'button', class: 'link', onclick: () => { lote.clear(); desenharLote(); } }, 'Limpar lista') : null);
+    ...(lote.size > 1 ? [el('button', { type: 'button', class: 'link', onclick: () => { lote.clear(); desenharLote(); } }, 'Limpar lista')] : []));
   $('nvBtn').textContent = lote.size > 1 ? `Lançar para ${lote.size} agentes` : 'Lançar';
 }
 $('nvEquipeBtn').onclick = () => {
@@ -411,6 +413,120 @@ $('nvBtn').onclick = async () => {
     else toast(`${feitos.length} lançamento(s) registrado(s) ✔`, false, tipo === 'ferias' ? undefined : { rotulo: 'Desfazer todos', ok: 'Lote desfeito ✔', lote: feitos.map(id => ({ ...mk(id), acao: 'remover' })) });
   }
   if (feitos.length) { feitos.forEach(id => lote.delete(String(id))); desenharLote(); selNv.limpar(); }
+};
+
+
+/* ---------- aba Calendário: marcar dias soltos ou intervalos e lançar de uma vez ---------- */
+const isoDe = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const deIso = iso => { const [a, m, d] = iso.split('-').map(Number); return new Date(a, m - 1, d); };
+const MESES_PT = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+const SIGLA = { 'Folga': 'F', 'Meia folga': '½F', 'Ausência justificada': 'AJ', 'Meia ausência justificada': '½AJ', 'Reunião/Treinamento': 'T', 'Atestado': 'AJ' };
+const cal = { mes: new Date(new Date().getFullYear(), new Date().getMonth(), 1), sel: new Set(), ancora: null, modo: 'int', existentes: new Map(), ferias: new Map() };
+const selCal = seletorAgente($('calAg'), 'calAgIn', { aoMudar: id => carregarCalAgente(id) });
+
+function diasDoPeriodo(iniBr, fimBr) {   // «dd/mm/aaaa» → lista de ISO (limite de segurança de 400 dias)
+  const out = []; const d = paraDate(iniBr), f = paraDate(fimBr);
+  for (let i = 0; d <= f && i < 400; i++) { out.push(isoDe(d)); d.setDate(d.getDate() + 1); }
+  return out;
+}
+async function carregarCalAgente(id) {
+  cal.existentes = new Map(); cal.ferias = new Map(); cal.sel.clear(); cal.ancora = null;
+  if (id) {
+    const lista = await lerPublico('data/cronograma_ausencias.json');
+    for (const e of lista) if (e.alvo === 'agente' && String(e.id_agente) === String(id))
+      for (const iso of diasDoPeriodo(e.inicio, e.fim)) cal.existentes.set(iso, (e.motivo || '') + (e.turno ? ` (${e.turno.toLowerCase()})` : ''));
+    for (const e of dets) if (e.tipo === 'possiveis_ferias' && String(e.id_agente) === String(id) && ['pendente', 'confirmada'].includes(e.status))
+      for (const iso of diasDoPeriodo(e.inicio, e.fim)) cal.ferias.set(iso, e.status);
+    const pend = dets.filter(e => e.tipo === 'possiveis_ferias' && String(e.id_agente) === String(id) && e.status === 'pendente');
+    $('calAviso').replaceChildren(...(pend.length ? [el('div', { class: 'aviso' }, `${nomeDe(id)} tem férias detectadas aguardando decisão (${pend.map(e => e.inicio + ' a ' + e.fim).join('; ')}). Se não eram férias, recuse na aba Férias; os dias lançados aqui valem de qualquer forma.`)] : []));
+    if (cal.existentes.size) { const primeiro = [...cal.existentes.keys()].sort().pop(); /* abre no último mês com lançamento */ cal.mes = new Date(deIso(primeiro).getFullYear(), deIso(primeiro).getMonth(), 1); }
+  } else $('calAviso').replaceChildren();
+  desenharCal();
+}
+function desenharCal() {
+  const a = cal.mes.getFullYear(), m = cal.mes.getMonth();
+  $('calTitulo').textContent = `${MESES_PT[m]} ${a}`;
+  const grade = $('calGrade'); grade.replaceChildren();
+  ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].forEach((l, i) => grade.append(el('div', { class: 'cal-sem' + (i === 0 || i === 6 ? ' fds' : ''), 'aria-hidden': 'true' }, l)));
+  for (let i = 0; i < new Date(a, m, 1).getDay(); i++) grade.append(el('div', { class: 'cal-vazio' }));
+  const total = new Date(a, m + 1, 0).getDate(), hojeIso = hoje();
+  for (let d = 1; d <= total; d++) {
+    const dt = new Date(a, m, d), iso = isoDe(dt), dow = dt.getDay();
+    const ex = cal.existentes.get(iso), fe = cal.ferias.get(iso), sel = cal.sel.has(iso);
+    const nomeDia = `${String(d).padStart(2, '0')}/${String(m + 1).padStart(2, '0')}/${a}`;
+    const b = el('button', { type: 'button', class: ['cal-dia', dow === 0 || dow === 6 ? 'fds' : '', sel ? 'sel' : '', ex ? 'ex' : '', fe ? 'fp' : '', iso === hojeIso ? 'hoje' : '', iso === cal.ancora ? 'ancora' : ''].join(' ').replace(/\s+/g, ' ').trim(),
+      'aria-pressed': String(sel), 'data-iso': iso, 'aria-label': nomeDia + (ex ? ', já lançado: ' + ex : '') + (fe ? ', férias ' + (fe === 'pendente' ? 'aguardando decisão' : 'confirmadas') : '') + (sel ? ', selecionado' : ''),
+      title: ex || (fe ? 'Férias ' + (fe === 'pendente' ? 'detectadas (aguardando decisão)' : 'confirmadas') : ''), onclick: ev => clicarDia(iso, ev) },
+      el('span', {}, String(d)), ex ? el('i', {}, SIGLA[ex.split(' (')[0]] || '•') : (fe ? el('i', {}, 'Fé') : null));
+    grade.append(b);
+  }
+  resumoCal();
+}
+function ehFds(iso) { const w = deIso(iso).getDay(); return w === 0 || w === 6; }
+function clicarDia(iso, ev) {
+  if (cal.modo === 'dia' && !(ev && ev.shiftKey && cal.ancora)) {
+    cal.sel.has(iso) ? cal.sel.delete(iso) : cal.sel.add(iso); cal.ancora = iso;
+  } else if (!cal.ancora) { cal.ancora = iso; cal.sel.add(iso); }    // 1º toque do intervalo
+  else {                                                              // 2º toque (ou Shift+clique): preenche até aqui
+    const [x, y] = [cal.ancora, iso].sort(), pular = $('calPular').checked;
+    for (const d of diasDoPeriodo(brData(x), brData(y))) if (!(pular && ehFds(d))) cal.sel.add(d);
+    if (pular && ehFds(x)) cal.sel.delete(x);
+    cal.ancora = null;
+  }
+  desenharCal();
+}
+/* junta dias selecionados em períodos: dias seguidos formam um só; sábado/domingo entre dois dias úteis não separam (quando «pular fins de semana») */
+function agruparDias(isos, pular) {
+  const ord = [...isos].sort(), out = [];
+  for (const iso of ord) {
+    const ult = out[out.length - 1];
+    if (ult) {
+      const entre = diasDoPeriodo(brData(ult.fim), brData(iso)).slice(1, -1);
+      if (entre.length === 0 || (pular && entre.every(ehFds))) { ult.fim = iso; ult.n++; continue; }
+    }
+    out.push({ ini: iso, fim: iso, n: 1 });
+  }
+  return out;
+}
+function resumoCal() {
+  const pular = $('calPular').checked, n = cal.sel.size, grupos = agruparDias(cal.sel, pular);
+  const sub = $('calResumo'); sub.hidden = !n;
+  const tipo = $('calTipo').value;
+  sub.replaceChildren(el('b', {}, `${n} dia(s) → ${grupos.length} lançamento(s) de ${TIPOS[tipo].toLowerCase()}`),
+    el('div', {}, ...grupos.map(g => el('span', { class: 'chip' }, g.ini === g.fim ? brData(g.ini) : `${brData(g.ini)} a ${brData(g.fim)}`))),
+    ...(cal.ancora ? [el('div', { class: 'mut' }, 'Toque no último dia do intervalo.')] : []));   // (replaceChildren nativo escreve «null»: nunca passar null)
+  $('calBtn').disabled = !n || !selCal.valor(); $('calBtn').textContent = n ? `Lançar ${n} dia(s)` : 'Lançar';
+}
+$('calAnt').onclick = () => { cal.mes = new Date(cal.mes.getFullYear(), cal.mes.getMonth() - 1, 1); desenharCal(); };
+$('calProx').onclick = () => { cal.mes = new Date(cal.mes.getFullYear(), cal.mes.getMonth() + 1, 1); desenharCal(); };
+$('calLimpar').onclick = () => { cal.sel.clear(); cal.ancora = null; desenharCal(); };
+$('calPular').onchange = resumoCal;
+$('calTipo').onchange = () => { $('calTurnoBox').hidden = !$('calTipo').value.startsWith('meia'); resumoCal(); };
+function modoCal(m) { cal.modo = m; cal.ancora = null; [['int', 'calModoInt'], ['dia', 'calModoDia']].forEach(([k, id]) => { $(id).classList.toggle('ativo', k === m); $(id).setAttribute('aria-pressed', String(k === m)); }); desenharCal(); }
+$('calModoInt').onclick = () => modoCal('int'); $('calModoDia').onclick = () => modoCal('dia');
+$('calBtn').onclick = async () => {
+  const id = selCal.valor(), tipo = $('calTipo').value;
+  if (!id) return toast('Escolha o agente (digite parte do nome e toque no resultado).', true);
+  const grupos = agruparDias(cal.sel, $('calPular').checked);
+  if (!grupos.length) return toast('Marque ao menos um dia.', true);
+  if (grupos.length > 30) return toast('No máximo 30 períodos por vez. Lance em duas etapas.', true);
+  const longo = grupos.find(g => diasEntre(brData(g.ini), brData(g.fim)) > 60);
+  if (longo) return toast(`O período ${brData(longo.ini)} a ${brData(longo.fim)} passa de 60 dias. Divida em dois.`, true);
+  const turno = tipo.startsWith('meia') ? $('calTurno').value : null;
+  if (!confirm(`Lançar ${TIPOS[tipo].toUpperCase()}${turno ? ' (' + turno.toLowerCase() + ')' : ''} para ${nomeDe(id)}?\n\n` + grupos.map(g => '• ' + (g.ini === g.fim ? brData(g.ini) : brData(g.ini) + ' a ' + brData(g.fim))).join('\n') + `\n\nTotal: ${cal.sel.size} dia(s).`)) return;
+  $('calBtn').disabled = true;
+  const mk = g => ({ acao: 'lancar', tipo, id_agente: Number(id), inicio: brData(g.ini), fim: brData(g.fim), ...(turno ? { turno } : {}) });
+  const feitos = [];
+  for (const g of grupos) {
+    if (grupos.length > 1) toast(`Lançando ${feitos.length + 1} de ${grupos.length}…`);
+    if (!(await enviar(mk(g), grupos.length > 1 ? `Lançando ${feitos.length + 1} de ${grupos.length}…` : `${TIPOS[tipo]} registrada ✔`))) break;
+    feitos.push(g); if (grupos.length > 1) await new Promise(r => setTimeout(r, 400));
+  }
+  for (const g of feitos) for (const d of diasDoPeriodo(brData(g.ini), brData(g.fim))) if (cal.sel.has(d)) { cal.sel.delete(d); cal.existentes.set(d, TIPOS[tipo] + (turno ? ` (${turno.toLowerCase()})` : '')); }
+  if (feitos.length === grupos.length) toast(`${feitos.length} lançamento(s) registrado(s) ✔ O painel atualiza em 2 a 5 minutos.`, false,
+    { rotulo: 'Desfazer', ok: 'Lançamentos desfeitos ✔', lote: feitos.map(g => ({ ...mk(g), acao: 'remover' })), depois: () => carregarCalAgente(selCal.valor()) });
+  else if (feitos.length) toast(`Lancei ${feitos.length} de ${grupos.length}; o resto continua marcado.`, true);
+  cal.ancora = null; desenharCal();
 };
 
 /* ---------- aba Histórico ---------- */

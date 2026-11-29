@@ -77,3 +77,16 @@ header.topo .tema-btn + a{margin-left:0}
     .linha>*{flex:1 1 100%}
     .abas button{flex:0 0 auto;padding:10px 12px}
   }
+
+  /* aba Calendário */
+  .cal-modo{display:flex;gap:6px;margin:12px 0 4px} .cal-modo button{flex:1;font-size:.9rem} .cal-modo button.ativo{background:var(--pri);color:var(--pri-tx);border-color:var(--pri);font-weight:600}
+  .cal-cab{display:flex;align-items:center;justify-content:space-between;margin:12px 0 6px} .cal-cab b{font-size:1.1rem} .cal-cab button{width:52px;font-size:1.4rem;padding:0}
+  .cal-grade{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+  .cal-sem{text-align:center;font-size:.78rem;font-weight:700;color:var(--mut);padding:2px 0} .cal-sem.fds{opacity:.7}
+  .cal-dia{position:relative;min-height:52px;padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font-size:1rem;line-height:1.1}
+  .cal-dia i{font-style:normal;font-size:.68rem;font-weight:700;opacity:.9}
+  .cal-dia.fds{background:var(--bg);color:var(--mut)} .cal-dia.hoje{outline:2px solid var(--info);outline-offset:-2px}
+  .cal-dia.ex{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)} .cal-dia.fp{border:2px dashed var(--warn);background:var(--warn-bg);color:var(--warn)}
+  .cal-dia.sel,.cal-dia.sel.ex{background:var(--pri);color:var(--pri-tx);border-color:var(--pri);font-weight:700} .cal-dia.ancora{box-shadow:0 0 0 3px var(--info)}
+  .cal-leg{margin:10px 0;font-size:.82rem} .cal-ex{color:var(--ok);font-weight:700} .cal-fp{color:var(--warn);font-weight:700} .cal-sel{background:var(--pri);color:var(--pri-tx);font-weight:700;padding:0 6px;border-radius:4px}
+  #calResumo{margin-top:10px}
