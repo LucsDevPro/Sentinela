@@ -8,7 +8,7 @@
 
 ### 1. Criar o repositório no GitHub
 1. Entre em [github.com/new](https://github.com/new).
-2. Dê um nome (o deste projeto é `sentinelaprime`).
+2. Dê um nome (o deste projeto é `Sentinela`).
 3. Deixe **Public** (necessário para o GitHub Pages gratuito) ou **Private**
    se você tiver GitHub Pro/Team/Enterprise.
 4. Não marque nenhuma opção de inicialização (README, .gitignore etc.) —
@@ -64,7 +64,7 @@ credenciais de variáveis de ambiente; no GitHub isso vem dos **Secrets**:
    mesma coleta que já era feita, só que rodando no GitHub em vez da sua
    máquina). Quando os passos `build` e `deploy` ficarem verdes, vá em
    **Settings → Pages** — o link do seu dashboard vai aparecer no topo, algo
-   como: `https://lucsdevpro.github.io/sentinelaprime/` (confirme em Settings → Pages)
+   como: `https://lucsdevpro.github.io/Sentinela/` (confirme em Settings → Pages)
 
 ## Testar localmente antes de subir (opcional)
 
@@ -92,7 +92,7 @@ git init
 git add .
 git commit -m "Primeira versão"
 git branch -M main
-git remote add origin https://github.com/LucsDevPro/sentinelaprime.git
+git remote add origin https://github.com/LucsDevPro/Sentinela.git
 git push -u origin main
 ```
 
@@ -115,7 +115,7 @@ o repositório público só recebe o rótulo neutro "Ausência justificada" — 
 3. Em **Settings → Variables and Secrets** do Worker, crie:
    - `PINS` = `{"4821":"Maria","7305":"João"}` (PIN → nome de quem usa; um por pessoa)
    - `GH_TOKEN` = token do GitHub (Settings → Developer settings → Fine-grained token, só este repositório, permissão **Contents: Read and write** e **Actions: Read and write**)
-   - `GH_REPO` = `LucsDevPro/sentinelaprime`
+   - `GH_REPO` = `LucsDevPro/Sentinela`
    - `PUBLISH_TOKEN` = uma senha longa inventada por você
    - `ALLOWED_ORIGIN` = `https://lucsdevpro.github.io`
 4. No GitHub: **Settings → Secrets and variables → Actions** → crie `SENTINELA_WORKER_URL` (endereço do Worker, ex.: `https://sentinela.xxx.workers.dev`) e `SENTINELA_PUBLISH_TOKEN` (o mesmo valor de `PUBLISH_TOKEN`).

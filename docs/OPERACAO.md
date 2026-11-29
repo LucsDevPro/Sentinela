@@ -480,7 +480,7 @@ essas planilhas, então os números publicados não mudam.
 ## Lançar atestado pelo GitHub (formulário pré-preenchido)
 
 **Jeito mais fácil:** abra `atestado.html` no site publicado
-(`https://lucsdevpro.github.io/sentinelaprime/atestado.html`), escolha o agente e as
+(`https://lucsdevpro.github.io/Sentinela/atestado.html`), escolha o agente e as
 datas (já vêm com hoje) e clique em **Abrir formulário já preenchido**. O GitHub abre com
 tudo preenchido; basta clicar em *Submit new issue*.
 
