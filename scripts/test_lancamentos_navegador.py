@@ -25,7 +25,12 @@ NOMES = {"1": {"nome": "Ana Souza", "equipe": "Equipe 1"}, "2": {"nome": "Bruno 
 def pend(i, ini, fim): return {"tipo": "possiveis_ferias", "id_agente": i, "nome_agente": NOMES[str(i)]["nome"], "equipe": NOMES[str(i)]["equipe"], "inicio": ini, "fim": fim, "status": "pendente", "motivo": None}
 def dets0(): return [pend(1, "03/11/2026", "11/11/2026"), pend(2, "10/11/2026", "27/11/2026"), pend(3, "26/10/2026", "06/11/2026"),
                      {**pend(4, "01/10/2026", "10/10/2026"), "status": "confirmada", "motivo": "Férias", "validada_por": "Maria"}]
-SUG = [{"id_agente": 1, "nome": "Ana Souza", "equipe": "Equipe 1", "inicio": "20/11/2026", "fim": "20/11/2026", "sugestao": "Falta", "dias": [{"dia": "20/11/2026", "turnos": ["Manhã", "Tarde"]}]}]
+def sug(i, dias):
+    return {"id_agente": i, "nome": NOMES[str(i)]["nome"], "equipe": NOMES[str(i)]["equipe"], "inicio": dias[0][0], "fim": dias[-1][0], "sugestao": "teste",
+            "dias": [{"dia": d, "turnos": ["Manhã", "Tarde"] if tt == "T" else ["Manhã"]} for d, tt in dias]}
+SUG = [sug(1, [("20/11/2026", "T")]),                                                           # Ana: 1 dia inteiro
+       sug(2, [("10/11/2026", "T"), ("11/11/2026", "T"), ("12/11/2026", "T")]), sug(2, [("16/11/2026", "M")]),   # Bruno: 3 dias inteiros + 1 só manhã
+       sug(3, [("06/11/2026", "T"), ("09/11/2026", "T")]), sug(3, [("18/11/2026", "T")])]       # Carla: sex+seg (fim de semana no meio) + 1 dia
 CONT = [{"status": "aberta", "id_agente": 2, "mes": "Novembro/2026", "criterio": "Assiduidade", "codigo": "C1", "texto": "Estive em curso"}]
 
 from playwright.sync_api import sync_playwright
@@ -55,7 +60,7 @@ with sync_playwright() as p:
     pg.add_init_script("sessionStorage.setItem('pinSentinela','1234')")
     pg.goto(U + "validar.html"); pg.wait_for_timeout(1500)
     cont = lambda aba: pg.inner_text(f".abas button[data-aba={aba}] .cont")
-    checar("abas mostram contadores: férias 3 pendentes, dias 1, contestações 1", cont("ferias") == "3" and cont("dias") == "1" and cont("contest") == "1", f"{cont('ferias')}/{cont('dias')}/{cont('contest')}")
+    checar("abas mostram contadores: férias 3 pendentes, dias 5 períodos, contestações 1", cont("ferias") == "3" and cont("dias") == "5" and cont("contest") == "1", f"{cont('ferias')}/{cont('dias')}/{cont('contest')}")
     checar("bloco «Aguardando decisão» lista as 3 pendentes antes das já decididas", pg.locator("#listaPend .card").count() == 3 and pg.is_visible("#blocoPend") and "Aguardando decisão" in pg.inner_text("#listaPend .card >> nth=0"))
     # confirmar uma
     pg.locator("#listaPend .card").filter(has_text="Ana Souza").get_by_role("button", name="Confirmar férias").click(); pg.wait_for_timeout(500)
@@ -92,9 +97,28 @@ with sync_playwright() as p:
     # falta tem desfazer
     pg.click(".abas button[data-aba=dias]"); pg.wait_for_timeout(500)
     pg.get_by_role("button", name="Falta", exact=True).first.click(); pg.wait_for_timeout(500)
-    checar("falta registrada tem «Desfazer» e o contador de dias baixa", "Desfazer" in pg.inner_text("#toast") and pg.locator(".abas button[data-aba=dias] .cont").is_hidden())
+    checar("falta registrada tem «Desfazer» e o contador de dias baixa de 5 para 4", "Desfazer" in pg.inner_text("#toast") and pg.inner_text(".abas button[data-aba=dias] .cont") == "4")
     pg.click("#toast .toast-btn"); pg.wait_for_timeout(500)
-    checar("«Desfazer» da falta manda falta_remover e a sugestão volta", enviados[-1]["acao"] == "falta_remover" and pg.locator(".abas button[data-aba=dias] .cont").is_visible())
+    checar("«Desfazer» da falta manda falta_remover e o período volta (5)", enviados[-1]["acao"] == "falta_remover" and pg.inner_text(".abas button[data-aba=dias] .cont") == "5")
+    # ---- Dias sem trabalho: por agente, botões prontos, sem digitar
+    pg.click(".abas button[data-aba=dias]"); pg.wait_for_timeout(500)
+    cards = pg.locator("#listaDias .ag-dias")
+    checar("dias sem trabalho: um cartão por agente (3), mais dias primeiro, com o resumo", cards.count() == 3 and "3 agente(s)" in pg.inner_text("#infoDias") and "5 período(s)" in pg.inner_text("#infoDias"), pg.inner_text("#infoDias"))
+    bruno = cards.filter(has_text="Bruno Lima"); carla = cards.filter(has_text="Carla Prado")
+    checar("dias sem trabalho: sexta + segunda (fim de semana no meio) viram UM período de 2 dias", "sex 06/11 a seg 09/11" in carla.inner_text() and "2 dia(s)" in carla.inner_text(), carla.inner_text()[:200])
+    checar("dias sem trabalho: dia inteiro tem Atestado/Folga/Falta; só manhã tem «Meia atestado»/«Meia folga»", bruno.locator(".linha-dias").nth(0).get_by_role("button", name="Atestado", exact=True).count() == 1 and bruno.locator(".linha-dias").filter(has_text="só manhã").get_by_role("button", name="Meia folga").count() == 1)
+    n0 = len(enviados); bruno.locator(".linha-dias").filter(has_text="10/11").get_by_role("button", name="Atestado", exact=True).click(); pg.wait_for_timeout(500)
+    e = {k: v for k, v in enviados[-1].items() if k != "pin"}
+    checar("um toque em «Atestado» lança ausência justificada do período inteiro (sem digitar nada)", len(enviados) - n0 == 1 and e == {"acao": "lancar", "tipo": "ausencia_justificada", "id_agente": 2, "inicio": "10/11/2026", "fim": "12/11/2026"}, str(e))
+    checar("o período some, o contador baixa e dá para desfazer", "Desfazer" in pg.inner_text("#toast") and pg.inner_text(".abas button[data-aba=dias] .cont") == "4" and not cards.filter(has_text="Bruno Lima").locator(".linha-dias").filter(has_text="10/11").count())
+    n0 = len(enviados); pg.locator("#listaDias .ag-dias").filter(has_text="Bruno Lima").get_by_role("button", name="Meia folga").click(); pg.wait_for_timeout(500)
+    e = {k: v for k, v in enviados[-1].items() if k != "pin"}
+    checar("meio turno: «Meia folga» já leva o turno certo (Manhã)", e == {"acao": "lancar", "tipo": "meia_folga", "turno": "Manhã", "id_agente": 2, "inicio": "16/11/2026", "fim": "16/11/2026"}, str(e))
+    pg.select_option("#equipeDias", "Equipe 2"); pg.wait_for_timeout(200)
+    checar("filtro por equipe mostra só a Equipe 2", pg.locator("#listaDias .ag-dias").count() == 1 and "Carla" in pg.inner_text("#listaDias"))
+    n0 = len(enviados); pg.get_by_role("button", name="Todos Folga").click(); pg.wait_for_timeout(1400)
+    checar("«Todos Folga» do agente lança todos os períodos dele de uma vez", len(enviados) - n0 == 2 and all(x["tipo"] == "folga" for x in enviados[n0:]) and {x["inicio"] for x in enviados[n0:]} == {"06/11/2026", "18/11/2026"}, str(enviados[n0:]))
+    pg.select_option("#equipeDias", "")
     # histórico com desfazer
     log.clear(); log.append({"quando": "2026-11-28T12:00:00Z", "quem": "Maria", "status": "ok", "dados": {"acao": "lancar", "tipo": "folga", "id_agente": 2, "inicio": "05/11/2026", "fim": "05/11/2026"}, "resumo": ""})
     log.append({"quando": "2026-11-28T12:01:00Z", "quem": "Maria", "status": "ok", "dados": {"acao": "ferias_nao", "id_agente": 2, "inicio": "05/11/2026", "fim": "06/11/2026"}, "resumo": ""})
@@ -148,6 +172,9 @@ with sync_playwright() as p:
     pm.click(".abas button[data-aba=novo]"); pm.fill("#nvAgIn", "ana"); pm.wait_for_timeout(200)
     li = pm.evaluate("(() => { const l = document.querySelector('#nvAgInLista li[role=option]'); return l ? l.getBoundingClientRect().height : 0 })()")
     checar("celular: sugestão de agente é alvo de toque grande (≥ 44 px)", li >= 44, str(li))
+    pm.click(".abas button[data-aba=dias]"); pm.wait_for_timeout(500)
+    bb = pm.evaluate("[...document.querySelectorAll('#listaDias .botoes-prontos button')].map(b => [b.getBoundingClientRect().width | 0, b.getBoundingClientRect().height | 0])")
+    checar("celular: botões prontos de «Dias sem trabalho» têm ≥ 44 px de altura, 2 por linha e nada estoura a tela", bb and all(h >= 44 and w >= 120 for w, h in bb) and pm.evaluate("document.documentElement.scrollWidth") <= 392, str(bb[:3]))
     pm.click(".abas button[data-aba=cal]"); pm.wait_for_timeout(300)
     dia = pm.evaluate("(() => { const r = document.querySelector('#calGrade .cal-dia').getBoundingClientRect(); return [r.width | 0, r.height | 0] })()")
     checar("celular: dias do calendário são alvos de toque grandes e cabem na tela", dia[1] >= 44 and dia[0] >= 40 and pm.evaluate("document.documentElement.scrollWidth") <= 392, str(dia))

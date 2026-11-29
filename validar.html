@@ -60,10 +60,14 @@
 
     <div id="aba-dias" hidden>
       <p class="mut" id="infoDias">Carregando…</p>
-      <label for="buscaDias">Buscar agente ou equipe</label>
-      <input id="buscaDias" placeholder="Digite parte do nome">
+      <p class="mut dias-legenda">Dias úteis em que o agente <b>não tem lançamento no e-Visita</b> e que nenhum evento coletivo (chuva, reunião, treinamento, parada), feriado, férias ou cronograma explica. Toque no que foi: <b>Atestado</b> (registra como ausência justificada, sem CID), <b>Folga</b> ou <b>Falta</b>. Dá para desfazer logo em seguida.</p>
+      <div class="linha dias-filtros">
+        <div><label for="buscaDias">Buscar agente</label><input id="buscaDias" placeholder="Digite parte do nome"></div>
+        <div><label for="equipeDias">Equipe</label><select id="equipeDias"><option value="">Todas</option></select></div>
+        <div><label for="ordemDias">Ordem</label><select id="ordemDias"><option value="dias">Mais dias primeiro</option><option value="nome">Nome (A-Z)</option><option value="antigo">Mais antigo primeiro</option></select></div>
+      </div>
       <div id="listaDias"></div>
-      <div class="acoes"><button id="maisDias" hidden>Mostrar mais</button></div>
+      <div class="acoes"><button id="maisDias" hidden>Mostrar mais agentes</button></div>
     </div>
 
     <div id="aba-novo" hidden>

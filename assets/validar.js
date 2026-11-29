@@ -190,7 +190,7 @@ function atualizarContadores() {
 }
 async function carregarContadoresRemotos() {   // em segundo plano: não segura a tela
   const [a, b] = await Promise.allSettled([api('/sugestoes'), api('/contestacoes')]);
-  if (a.status === 'fulfilled') { sugestoes = a.value.itens || []; contagem.dias = sugestoes.length; }
+  if (a.status === 'fulfilled') { sugestoes = a.value.itens || []; gerado = a.value.gerado_em || ''; contagem.dias = chavesDe().length; }
   if (b.status === 'fulfilled') contagem.contest = (b.value.itens || []).filter(i => i.status === 'aberta').length;
   atualizarContadores();
 }
@@ -296,69 +296,119 @@ function abrirAjuste(sub, e, falta) {
 }
 
 /* ---------- aba Dias sem trabalho ---------- */
-let sugestoes = [], mostrar = 20;
+let sugestoes = [], mostrar = 15;
+const resolvidos = new Set();   // períodos já classificados nesta sessão (a lista oficial só atualiza na próxima rodada do site)
 async function carregarDias() {
   $('infoDias').textContent = 'Carregando…';
   try {
     const j = await api('/sugestoes');
-    sugestoes = j.itens || [];
-    $('infoDias').textContent = sugestoes.length
-      ? `${sugestoes.length} período(s) sem trabalho para classificar (lista de ${j.gerado_em || 'data desconhecida'}). Enquanto não classificar, o dia conta como falta.`
-      : 'Nada para classificar agora.';
-    contagem.dias = sugestoes.length; atualizarContadores(); mostrar = 20; desenharDias();
+    sugestoes = j.itens || []; resolvidos.clear(); gerado = j.gerado_em || '';
+    const eq = [...new Set(sugestoes.map(s => s.equipe).filter(Boolean))].sort();
+    $('equipeDias').replaceChildren(el('option', { value: '' }, 'Todas'), ...eq.map(e => el('option', { value: e }, e)));
+    mostrar = 15; desenharDias();
   } catch (e) { $('infoDias').textContent = ''; $('listaDias').replaceChildren(el('div', { class: 'erro' }, e.message)); }
 }
-$('buscaDias').addEventListener('input', () => { mostrar = 20; desenharDias(); });
-$('maisDias').onclick = () => { mostrar += 20; desenharDias(); };
-function desenharDias() {
-  const busca = $('buscaDias').value.trim().toLowerCase();
-  const itens = sugestoes.filter(s => !busca || (s.nome + ' ' + s.equipe).toLowerCase().includes(busca));
-  const lista = $('listaDias'); lista.replaceChildren();
-  for (const s of itens.slice(0, mostrar)) lista.append(cartaoDia(s, itens));
-  $('maisDias').hidden = itens.length <= mostrar;
+let gerado = '';
+['buscaDias', 'equipeDias', 'ordemDias'].forEach(id => $(id).addEventListener(id === 'buscaDias' ? 'input' : 'change', () => { mostrar = 15; desenharDias(); }));
+$('maisDias').onclick = () => { mostrar += 15; desenharDias(); };
+
+const SEM = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+const diaSem = br => SEM[paraDate(br).getDay()];
+/* Quebra o período sugerido em «linhas»: dias seguidos (fim de semana no meio não separa) com os mesmos turnos sem lançamento.
+   Assim «dia inteiro» e «só a manhã» ficam separados e cada linha tem os botões certos (inteiro × meio). */
+function linhasDe(s) {
+  const dias = s.dias.slice().sort((a, b) => paraDate(a.dia) - paraDate(b.dia)), out = [];
+  const fds = d => [0, 6].includes(d.getDay());
+  for (const d of dias) {
+    const sig = d.turnos.join('+'), u = out[out.length - 1];
+    let junta = false;
+    if (u && u.sig === sig) {
+      const a = paraDate(u.fim), b = paraDate(d.dia); let t = new Date(a); t.setDate(t.getDate() + 1); junta = true;
+      for (; t < b; t.setDate(t.getDate() + 1)) if (!fds(t)) { junta = false; break; }
+    }
+    if (junta) { u.fim = d.dia; u.n++; } else out.push({ s, id: s.id_agente, nome: s.nome, equipe: s.equipe, ini: d.dia, fim: d.dia, n: 1, sig, turnos: d.turnos });
+  }
+  return out.map(l => ({ ...l, key: `${l.id}|${l.ini}|${l.fim}`, inteiro: l.turnos.length === 2, turno: l.turnos.length === 1 ? l.turnos[0] : null }));
 }
-function cartaoDia(s, todos) {
-  const chips = s.dias.map(d => el('span', { class: 'chip' }, `${d.dia.slice(0, 5)} ${d.turnos.length === 2 ? '(dia todo)' : '(' + d.turnos[0].toLowerCase() + ')'}`));
-  const sub = el('div', { class: 'sub', hidden: true });
-  const cartao = el('div', { class: 'card' },
-    el('h2', {}, s.nome), el('div', { class: 'mut' }, `${s.equipe} · ${s.inicio === s.fim ? s.inicio : s.inicio + ' a ' + s.fim} · ${s.dias.length} dia(s)`),
-    el('div', { class: 'mut' }, 'Sugestão: ' + s.sugestao), el('div', {}, chips), sub);
-  const unicoTurno = s.dias.every(d => d.turnos.length === 1 && d.turnos[0] === s.dias[0].turnos[0]) ? s.dias[0].turnos[0] : 'Manhã';
-  const remover = () => { sugestoes = sugestoes.filter(x => x !== s); cartao.remove(); contagem.dias = sugestoes.length; atualizarContadores(); };
-  const acoes = el('div', { class: 'acoes' });
-  [['ausencia_justificada', 'Ausência justificada'], ['folga', 'Folga'], ['meia_folga', 'Meia folga']].forEach(([tipo, rotulo]) =>
-    acoes.append(el('button', { onclick: () => abrirClassificar(sub, s, tipo, unicoTurno, remover) }, rotulo)));
-  acoes.append(el('button', { class: 'bad', onclick: async () => {
-    if (!confirm(`Confirmar FALTA para ${s.nome} em ${s.inicio === s.fim ? s.inicio : s.inicio + ' a ' + s.fim}?`)) return;
-    if (await enviar({ acao: 'falta', id_agente: s.id_agente, inicio: s.inicio, fim: s.fim }, 'Falta registrada ✔', { dec: { acao: 'falta_remover', id_agente: s.id_agente, inicio: s.inicio, fim: s.fim }, ok: 'Falta desfeita ✔', depois: () => { if (!sugestoes.includes(s)) { sugestoes.push(s); contagem.dias = sugestoes.length; atualizarContadores(); if (!$('aba-dias').hidden) desenharDias(); } } })) { remover(); contagem.dias = sugestoes.length; atualizarContadores(); }
-  } }, 'Falta'));
-  cartao.append(acoes);
-  const doAgente = todos.filter(x => x.id_agente === s.id_agente);
-  if (doAgente.length > 1 && doAgente[0] === s) {
-    cartao.append(el('div', { class: 'acoes' }, el('button', { class: 'bad', onclick: async () => {
-      if (!confirm(`Marcar os ${doAgente.length} períodos de ${s.nome} como FALTA?`)) return;
-      for (const x of doAgente) { if (!(await enviar({ acao: 'falta', id_agente: x.id_agente, inicio: x.inicio, fim: x.fim }, 'Falta registrada.'))) break;
-        sugestoes = sugestoes.filter(y => y !== x); }
-      desenharDias();
-    } }, `Todos os ${doAgente.length} períodos de ${s.nome.split(' ')[0]} → Falta`)));
+const chavesDe = () => sugestoes.flatMap(linhasDe).filter(l => !resolvidos.has(l.key));
+function agruparPorAgente(linhas) {
+  const m = new Map();
+  for (const l of linhas) { if (!m.has(l.id)) m.set(l.id, { id: l.id, nome: l.nome, equipe: l.equipe, linhas: [], sug: l.s.sugestao }); m.get(l.id).linhas.push(l); }
+  for (const g of m.values()) { g.linhas.sort((a, b) => paraDate(a.ini) - paraDate(b.ini)); g.total = g.linhas.reduce((t, l) => t + l.n, 0); }
+  return [...m.values()];
+}
+function desenharDias() {
+  const linhas = chavesDe(); contagem.dias = linhas.length; atualizarContadores();
+  const busca = norm($('buscaDias').value.trim()), eq = $('equipeDias').value, ordem = $('ordemDias').value;
+  let ags = agruparPorAgente(linhas).filter(g => (!busca || norm(g.nome + ' ' + g.equipe).includes(busca)) && (!eq || g.equipe === eq));
+  ags.sort(ordem === 'nome' ? (a, b) => a.nome.localeCompare(b.nome, 'pt-BR') : ordem === 'antigo' ? (a, b) => paraDate(a.linhas[0].ini) - paraDate(b.linhas[0].ini) : (a, b) => b.total - a.total || a.nome.localeCompare(b.nome, 'pt-BR'));
+  const totalAg = agruparPorAgente(linhas).length;
+  $('infoDias').textContent = linhas.length
+    ? `${totalAg} agente(s) · ${linhas.length} período(s) · ${linhas.reduce((t, l) => t + l.n, 0)} dia(s) para conferir${gerado ? ` (lista de ${gerado})` : ''}. Enquanto não classificar, o dia conta como falta.`
+    : 'Nada para classificar agora. 🎉';
+  const lista = $('listaDias'); lista.replaceChildren();
+  if (linhas.length && !ags.length) lista.append(el('p', { class: 'mut' }, 'Nenhum agente com esse filtro.'));
+  for (const g of ags.slice(0, mostrar)) lista.append(cartaoAgenteDias(g));
+  $('maisDias').hidden = ags.length <= mostrar;
+}
+const rotuloLinha = l => l.ini === l.fim ? `${diaSem(l.ini)} ${l.ini.slice(0, 5)}` : `${diaSem(l.ini)} ${l.ini.slice(0, 5)} a ${diaSem(l.fim)} ${l.fim.slice(0, 5)}`;
+/* decisão de cada botão pronto: inteiro → tipo cheio; meio turno → versão «meia» com o turno da própria linha */
+const PRONTOS = [['atestado', 'Atestado', 'ausencia_justificada', 'meia_ausencia_justificada'], ['folga', 'Folga', 'folga', 'meia_folga']];
+function decisaoDe(l, tipo) {   // tipo: 'atestado' | 'folga' | 'falta'
+  if (tipo === 'falta') return { acao: 'falta', id_agente: l.id, inicio: l.ini, fim: l.fim };
+  const [, , cheio, meio] = PRONTOS.find(p => p[0] === tipo);
+  return { acao: 'lancar', tipo: l.inteiro ? cheio : meio, id_agente: l.id, inicio: l.ini, fim: l.fim, ...(l.inteiro ? {} : { turno: l.turno }) };
+}
+const contrario = d => d.acao === 'falta' ? { acao: 'falta_remover', id_agente: d.id_agente, inicio: d.inicio, fim: d.fim } : { ...d, acao: 'remover' };
+async function classificarLinha(l, tipo) {
+  const dec = decisaoDe(l, tipo);
+  const rot = tipo === 'falta' ? 'Falta confirmada' : tipo === 'atestado' ? (l.inteiro ? 'Atestado registrado' : 'Meia ausência registrada') : (l.inteiro ? 'Folga registrada' : 'Meia folga registrada');
+  const ok = await enviar(dec, `${rot} — ${l.nome.split(' ')[0]}, ${rotuloLinha(l)} ✔`, { dec: contrario(dec), ok: 'Desfeito ✔', depois: () => { resolvidos.delete(l.key); desenharDias(); } });
+  if (ok) { resolvidos.add(l.key); desenharDias(); }
+  return ok;
+}
+function cartaoAgenteDias(g) {
+  const cartao = el('div', { class: 'card ag-dias' },
+    el('div', { class: 'ag-cab' }, el('h2', {}, g.nome), el('span', { class: 'badge warn' }, `${g.total} dia(s)`)),
+    el('div', { class: 'mut' }, g.equipe));
+  for (const l of g.linhas) {
+    const sub = el('div', { class: 'sub', hidden: true });
+    const botoes = el('div', { class: 'acoes botoes-prontos' });
+    PRONTOS.forEach(([k, rot]) => botoes.append(el('button', { class: 'pri-leve', title: k === 'atestado' ? 'Registra como Ausência justificada (nunca digite CID)' : '', onclick: () => classificarLinha(l, k) }, l.inteiro ? rot : 'Meia ' + rot.toLowerCase())));
+    botoes.append(el('button', { class: 'bad', onclick: () => classificarLinha(l, 'falta') }, 'Falta'));
+    botoes.append(el('button', { class: 'link-btn', 'aria-expanded': 'false', onclick: ev => { sub.hidden = !sub.hidden; ev.currentTarget.setAttribute('aria-expanded', String(!sub.hidden)); if (!sub.hidden && !sub.dataset.ok) { sub.dataset.ok = 1; abrirAjusteDias(sub, l); } } }, 'Ajustar dias…'));
+    cartao.append(el('div', { class: 'linha-dias' },
+      el('div', { class: 'ld-info' }, el('b', {}, rotuloLinha(l)), ' ', el('span', { class: 'mut' }, `${l.n} dia(s)`), ' ',
+        el('span', { class: 'badge' + (l.inteiro ? '' : ' warn') }, l.inteiro ? 'dia todo' : 'só ' + l.turno.toLowerCase()),
+        l.n >= 7 ? el('span', { class: 'badge bad' }, 'pode ser férias (aba Férias)') : null), botoes, sub));
+  }
+  if (g.linhas.length > 1) {
+    const todos = el('div', { class: 'acoes todos' }, el('span', { class: 'mut' }, `Os ${g.linhas.length} períodos de ${g.nome.split(' ')[0]}:`));
+    [['atestado', 'Todos Atestado'], ['folga', 'Todos Folga'], ['falta', 'Todos Falta']].forEach(([k, rot]) => todos.append(el('button', { class: k === 'falta' ? 'bad mini' : 'mini', onclick: async () => {
+      if (!confirm(`${rot.replace('Todos', 'Marcar todos os ' + g.linhas.length + ' períodos de ' + g.nome + ' como')}?\n\n` + g.linhas.map(l => '• ' + rotuloLinha(l) + (l.inteiro ? '' : ' (só ' + l.turno.toLowerCase() + ')')).join('\n'))) return;
+      for (const l of g.linhas) { if (!(await classificarLinha(l, k))) break; await new Promise(r => setTimeout(r, 400)); }
+    } }, rot)));
+    cartao.append(todos);
   }
   return cartao;
 }
-function abrirClassificar(sub, s, tipo, turnoPadrao, aoTerminar) {
-  const ini = el('input', { type: 'date', value: isoData(s.inicio) }), fim = el('input', { type: 'date', value: isoData(s.fim) });
-  const turno = el('select', {}, el('option', { selected: turnoPadrao === 'Manhã' }, 'Manhã'), el('option', { selected: turnoPadrao === 'Tarde' }, 'Tarde'));
-  const meio = tipo.startsWith('meia');
+/* «Ajustar dias…»: para quando só parte dos dias foi o motivo, ou para escolher outro tipo (ex.: meia folga num dia inteiro) */
+function abrirAjusteDias(sub, l) {
+  const ini = el('input', { type: 'date', value: isoData(l.ini) }), fim = el('input', { type: 'date', value: isoData(l.fim) });
+  const tipo = el('select', {}, ...['ausencia_justificada', 'folga', 'meia_folga', 'meia_ausencia_justificada'].map(t => el('option', { value: t, selected: t === (l.inteiro ? 'ausencia_justificada' : 'meia_ausencia_justificada') }, t === 'ausencia_justificada' ? 'Atestado / ausência justificada' : t === 'meia_ausencia_justificada' ? 'Meia ausência justificada' : TIPOS[t])));
+  const turno = el('select', {}, el('option', { selected: l.turno !== 'Tarde' }, 'Manhã'), el('option', { selected: l.turno === 'Tarde' }, 'Tarde'));
+  const boxTurno = el('div', { hidden: !tipo.value.startsWith('meia') }, el('label', {}, 'Turno'), turno);
+  tipo.onchange = () => { boxTurno.hidden = !tipo.value.startsWith('meia'); };
   const btn = el('button', { class: 'pri', onclick: async () => {
     if (!ini.value || !fim.value || fim.value < ini.value) return toast('Confira as datas.', true);
     btn.disabled = true;
-    const ok = await enviar({ acao: 'lancar', tipo, id_agente: s.id_agente, inicio: brData(ini.value), fim: brData(fim.value), ...(meio ? { turno: turno.value } : {}) },
-      `${TIPOS[tipo]} enviada. Atualizando o site…`);
-    btn.disabled = false; if (ok) aoTerminar();
-  } }, `Confirmar ${TIPOS[tipo].toLowerCase()}`);
-  sub.hidden = false;
-  sub.replaceChildren(el('p', { class: 'mut' }, 'Ajuste as datas se precisar (por exemplo, se só parte dos dias foi folga).' + (tipo === 'ausencia_justificada' ? ' Não digite CID nem diagnóstico.' : '')),
+    const dec = { acao: 'lancar', tipo: tipo.value, id_agente: l.id, inicio: brData(ini.value), fim: brData(fim.value), ...(tipo.value.startsWith('meia') ? { turno: turno.value } : {}) };
+    const ok = await enviar(dec, `${TIPOS[tipo.value]} registrada ✔`, { dec: contrario(dec), ok: 'Desfeito ✔' });
+    btn.disabled = false; if (ok) { sub.hidden = true; toast(`${TIPOS[tipo.value]} registrada ✔ Os dias que sobrarem seguem na lista até a próxima atualização.`); }
+  } }, 'Lançar');
+  sub.replaceChildren(el('p', { class: 'mut' }, 'Escolha só os dias que foram esse motivo. Não digite CID nem diagnóstico.'),
     el('div', { class: 'linha' }, el('div', {}, el('label', {}, 'Primeiro dia'), ini), el('div', {}, el('label', {}, 'Último dia'), fim)),
-    meio ? el('div', {}, el('label', {}, 'Turno'), turno) : null, el('div', { class: 'acoes' }, btn));
+    el('div', {}, el('label', {}, 'O que foi'), tipo), boxTurno, el('div', { class: 'acoes' }, btn));
 }
 
 /* ---------- aba Novo lançamento ---------- */

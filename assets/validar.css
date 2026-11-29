@@ -90,3 +90,13 @@ header.topo .tema-btn + a{margin-left:0}
   .cal-dia.sel,.cal-dia.sel.ex{background:var(--pri);color:var(--pri-tx);border-color:var(--pri);font-weight:700} .cal-dia.ancora{box-shadow:0 0 0 3px var(--info)}
   .cal-leg{margin:10px 0;font-size:.82rem} .cal-ex{color:var(--ok);font-weight:700} .cal-fp{color:var(--warn);font-weight:700} .cal-sel{background:var(--pri);color:var(--pri-tx);font-weight:700;padding:0 6px;border-radius:4px}
   #calResumo{margin-top:10px}
+
+  /* aba «Dias sem trabalho»: um cartão por agente, uma linha por período, botões prontos (sem digitar nada) */
+  .dias-legenda{margin:6px 0 10px} .dias-filtros>*{flex:1 1 180px}
+  .ag-dias{padding:12px} .ag-cab{display:flex;align-items:center;justify-content:space-between;gap:8px} .ag-cab h2{margin:0}
+  .linha-dias{border-top:1px solid var(--bd);margin-top:10px;padding-top:10px}
+  .ld-info{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+  .botoes-prontos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px} .botoes-prontos button{flex:none;min-height:48px;padding:6px 8px;font-weight:600}
+  button.pri-leve{background:var(--info-bg);color:var(--info);border-color:var(--info)} button.link-btn{background:transparent;border-style:dashed;color:var(--mut);font-weight:400}
+  .ag-dias .todos{border-top:1px dashed var(--bd);margin-top:12px;padding-top:10px;align-items:center} .ag-dias .todos .mut{flex:1 1 100%} .ag-dias .todos button{flex:1 1 120px}
+  @media (max-width:520px){ .botoes-prontos{grid-template-columns:repeat(2,minmax(0,1fr))} .botoes-prontos button{min-height:52px;font-size:1.02rem} }
