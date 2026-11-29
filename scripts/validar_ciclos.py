@@ -29,6 +29,15 @@ import coletar_evisita as C  # noqa: E402
 SEMANAS_A_FRENTE_AVISO = 3
 
 
+def _rotulo(h):
+    """Rótulo da semana para a mensagem. Semanas de um ano cujo offset ainda não foi validado (ex.: 2027) não têm
+    «Semana NN/AAAA»: cai para só o intervalo de datas, em vez de derrubar a conferência justo quando ela precisa avisar."""
+    try:
+        return C.sem.rotulo_semana_html(h)
+    except ValueError:
+        return f"{C.sem.data_inicio_semana_html(h).strftime('%d/%m/%Y')} a {C.sem.data_fim_semana_html(h).strftime('%d/%m/%Y')}"
+
+
 def conferir(hoje=None):
     """Devolve (erros, avisos) — listas de mensagens."""
     atual = C.semana_atual(hoje)
@@ -43,7 +52,7 @@ def conferir(hoje=None):
             problemas.append("fora de MESES_OFICIAIS (não entra em nenhuma página mensal)")
         if not problemas:
             continue
-        msg = f"Semana {h} ({C.sem.rotulo_semana_html(h)}): " + "; ".join(problemas)
+        msg = f"Semana {h} ({_rotulo(h)}): " + "; ".join(problemas)
         (erros if h <= atual else avisos).append(msg)
     return erros, avisos
 

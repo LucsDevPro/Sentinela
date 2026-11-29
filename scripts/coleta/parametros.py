@@ -94,6 +94,7 @@ MESES_OFICIAIS = [
     #   Julho 163 (padrão) / PE 154 · Agosto 163 / PE 155 · Setembro 164 / PE 156
     (327, 330, "Outubro/2026"),   # Tratamento 164 / PE 157 (arquivar quando fechar, na semana 330)
     (331, 334, "Novembro/2026"),  # Tratamento 165 / PE 158
+    (335, 339, "Dezembro/2026"),  # Tratamento 165 / PE 159 (5 semanas: 29/11 a 02/01/2027; conferido na URL do e-Visita)
 ]
 
 # A partir desta semana o id_ciclo de Tratamento NÃO pode mais cair no
@@ -270,12 +271,14 @@ ID_ATIVIDADE_PONTO_ESTRATEGICO = 3   # 3 = Ponto Estratégico (vs 4 = Tratamento
 # errado pro site.
 #   - ciclo 4: semanas 327-330 (04/10 a 31/10/2026, Outubro)  -> id_ciclo 157
 #   - ciclo 5: semanas 331-334 (Novembro/2026)                 -> id_ciclo 158
+#   - ciclo 6: semanas 335-339 (Dezembro/2026)                 -> id_ciclo 159
 CICLOS_PONTO_ESTRATEGICO = [
     (313, 317, 154),
     (318, 321, 155),
     (322, 326, 156),
     (327, 330, 157),
     (331, 334, 158),
+    (335, 339, 159),
 ]
 
 def ciclo_para_semana(semana, ciclos=CICLOS_PONTO_ESTRATEGICO):
@@ -303,6 +306,7 @@ CICLOS_TRATAMENTO = [
     (322, 326, 164),
     (327, 330, 164),
     (331, 334, 165),
+    (335, 339, 165),   # o e-Visita manteve o id_ciclo 165 de Tratamento em Dezembro
 ]
 
 def ciclo_tratamento_configurado(html_id):

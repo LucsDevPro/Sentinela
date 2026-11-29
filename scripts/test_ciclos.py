@@ -24,9 +24,17 @@ def check(cond, msg):
 erros, avisos = V.conferir(date(2026, 10, 26))
 check(not erros and not avisos, "26/10/2026: Outubro e Novembro cadastrados — sem erro e sem aviso")
 erros, avisos = V.conferir(date(2026, 11, 10))
-check(not erros and any("Semana 335" in a for a in avisos), "10/11/2026: só avisa que Dezembro (semana 335) ainda não tem ciclo")
+check(not erros and not avisos, "10/11/2026: Dezembro (semanas 335-339, Tratamento 165 / PE 159) cadastrado — sem erro e sem aviso")
 erros, avisos = V.conferir(date(2026, 11, 30))
-check(any("Semana 335" in e for e in erros), "30/11/2026: semana 335 já começou sem ciclo — ERRO (falharia o workflow)")
+check(not erros and not avisos, "30/11/2026: semana 335 já começou e tem ciclo — sem erro")
+check(C.ciclo_tratamento_configurado(335) == 165 and C.ciclo_tratamento_configurado(339) == 165 and C.ciclo_para_semana(335) == 159 and C.ciclo_para_semana(339) == 159,
+      "Dezembro: semanas 335 e 339 → Tratamento 165, Ponto Estratégico 159 (conferido na URL do e-Visita)")
+check(C._grupo_mes_oficial(335) == C._grupo_mes_oficial(339) and "Dezembro" in str(C._grupo_mes_oficial(337)), "semanas 335 a 339 entram no mês Dezembro/2026")
+check(C.ciclo_tratamento_configurado(340) is None and C.ciclo_para_semana(340) is None, "a semana 340 (Janeiro/2027) ainda não tem ciclo")
+erros, avisos = V.conferir(date(2026, 12, 14))
+check(not erros and any("Semana 340" in a for a in avisos), "14/12/2026: avisa com antecedência que Janeiro (semana 340) ainda não tem ciclo — e não quebra por ser 2027")
+erros, avisos = V.conferir(date(2027, 1, 4))
+check(any("Semana 340" in e for e in erros), "04/01/2027: semana 340 já começou sem ciclo — ERRO")
 
 # resumo da coleta no GitHub
 with tempfile.NamedTemporaryFile("w+", suffix=".md", delete=False) as tmp:
