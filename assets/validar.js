@@ -30,10 +30,58 @@ const isoData = br => { const [d, m, a] = br.split('/'); return `${a}-${m}-${d}`
 const paraDate = br => { const [d, m, a] = br.split('/').map(Number); return new Date(a, m - 1, d); };
 const hoje = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 const diasEntre = (ini, fim) => Math.round((paraDate(fim) - paraDate(ini)) / 86400000) + 1;
-function toast(msg, erro) {
+/* msg; erro=true deixa vermelho; desfazer = {dec, rotulo} mostra um botão que envia a decisão contrária por 12 s */
+function toast(msg, erro, desfazer) {
   const t = $('toast'); t.textContent = msg; t.style.display = 'block'; t.style.background = erro ? 'var(--bad)' : '';
-  t.style.color = erro ? '#fff' : ''; clearTimeout(toast.t); toast.t = setTimeout(() => { t.style.display = 'none'; }, erro ? 7000 : 4500);
+  t.style.color = erro ? '#fff' : '';
+  if (desfazer) t.append(' ', el('button', { class: 'toast-btn', onclick: async () => {
+    t.style.display = 'none';
+    const decs = desfazer.lote || [desfazer.dec];   // lote: uma remoção por lançamento feito
+    let n = 0;
+    for (const d of decs) { if (!(await enviar(d, decs.length > 1 ? `Desfazendo ${n + 1} de ${decs.length}…` : (desfazer.ok || 'Desfeito ✔')))) break; n++; if (decs.length > 1) await new Promise(r => setTimeout(r, 400)); }
+    if (decs.length > 1) toast(n === decs.length ? (desfazer.ok || 'Desfeito ✔') : `Desfiz ${n} de ${decs.length}.`, n !== decs.length);
+    desfazer.depois && desfazer.depois();
+  } }, desfazer.rotulo || 'Desfazer'));
+  clearTimeout(toast.t); toast.t = setTimeout(() => { t.style.display = 'none'; }, erro ? 7000 : desfazer ? 12000 : 4500);
 }
+const norm = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+/* Seletor de agente por digitação (substitui a lista longa): input + sugestões; ↑ ↓ Enter Esc; toque ≥ 44 px.
+   opcoes.multi → cada escolha chama aoEscolher(id) e o campo limpa (para montar um lote). */
+function seletorAgente(caixa, idInput, opcoes) {
+  opcoes = opcoes || {};
+  let escolhido = '', ativo = -1, itens = [];
+  const entrada = el('input', { id: idInput, type: 'text', autocomplete: 'off', placeholder: 'Digite parte do nome…', role: 'combobox', 'aria-expanded': 'false', 'aria-autocomplete': 'list', 'aria-controls': idInput + 'Lista' });
+  const lista = el('ul', { class: 'combo-lista', id: idInput + 'Lista', role: 'listbox', hidden: true });
+  const info = el('div', { class: 'mut combo-info' });
+  caixa.replaceChildren(entrada, lista, info);
+  function fechar() { lista.hidden = true; entrada.setAttribute('aria-expanded', 'false'); ativo = -1; }
+  function escolher(id) {
+    if (opcoes.multi) { entrada.value = ''; fechar(); opcoes.aoEscolher(id); return; }
+    escolhido = String(id); entrada.value = nomeDe(id); info.textContent = equipeDe(id); fechar();
+  }
+  function abrir() {
+    const q = norm(entrada.value).split(/\s+/).filter(Boolean);
+    itens = Object.keys(nomes).filter(id => q.length && q.every(t => norm(nomeDe(id) + ' ' + equipeDe(id)).includes(t)))
+      .sort((a, b) => nomeDe(a).localeCompare(nomeDe(b), 'pt-BR')).slice(0, 8);
+    lista.replaceChildren(...itens.map((id, i) => el('li', { role: 'option', 'data-id': id, 'aria-selected': 'false', onmousedown: ev => { ev.preventDefault(); escolher(id); } },
+      el('b', {}, nomeDe(id)), ' ', el('span', { class: 'mut' }, equipeDe(id)))));
+    if (q.length && !itens.length) lista.append(el('li', { class: 'vazio' }, 'Nenhum agente com esse nome.'));
+    lista.hidden = !q.length; entrada.setAttribute('aria-expanded', String(!!q.length)); ativo = -1;
+  }
+  const marcar = () => [...lista.querySelectorAll('li[role=option]')].forEach((li, i) => { li.classList.toggle('ativo', i === ativo); li.setAttribute('aria-selected', String(i === ativo)); });
+  entrada.addEventListener('input', () => { escolhido = ''; info.textContent = ''; abrir(); });
+  entrada.addEventListener('keydown', ev => {
+    if (ev.key === 'ArrowDown') { ev.preventDefault(); if (lista.hidden) abrir(); ativo = Math.min(itens.length - 1, ativo + 1); marcar(); }
+    else if (ev.key === 'ArrowUp') { ev.preventDefault(); ativo = Math.max(0, ativo - 1); marcar(); }
+    else if (ev.key === 'Enter') { if (!lista.hidden && itens.length) { ev.preventDefault(); escolher(itens[ativo >= 0 ? ativo : 0]); } }
+    else if (ev.key === 'Escape') fechar();
+  });
+  entrada.addEventListener('blur', () => setTimeout(fechar, 120));
+  return { valor: () => escolhido, limpar: () => { escolhido = ''; entrada.value = ''; info.textContent = ''; fechar(); }, foco: () => entrada.focus() };
+}
+const selNv = seletorAgente($('nvAg'), 'nvAgIn', { multi: true, aoEscolher: id => adicionarLote([id]) });
+const selAj = seletorAgente($('ajAg'), 'ajAgIn');
 const nomeDe = id => (nomes[String(id)] || {}).nome || `Agente ${id}`;
 const equipeDe = id => (nomes[String(id)] || {}).equipe || '';
 
@@ -47,9 +95,37 @@ async function api(caminho, corpo) {
   if (!r.ok) throw new Error(j.erro || `Erro ${r.status}`);
   return j;
 }
-async function enviar(dec, okMsg) {
-  try { await api('/acao', dec); toast(okMsg || 'Enviado! O site atualiza em alguns minutos.'); return true; }
+async function enviar(dec, okMsg, desfazer) {
+  try { await api('/acao', dec); toast(okMsg || 'Registrado ✔ O painel atualiza em 2 a 5 minutos.', false, desfazer); acompanhar(); return true; }
   catch (e) { toast(e.message, true); return false; }
+}
+
+/* Faixa «enviados»: depois de lançar, mostra se o GitHub já aplicou (consulta /log a cada 10 s, até 6 min).
+   Evita lançar duas vezes por achar que não funcionou. */
+let desde = 0, vigia = null;
+function acompanhar() {
+  if (!desde) desde = Date.now() - 5000;
+  clearTimeout(vigia); vigia = setTimeout(vigiar, 4000); atualizarFaixa([], true);
+}
+async function vigiar() {
+  let log = [];
+  try { log = ((await api('/log')).log || []).filter(l => l.quem === quem && new Date(l.quando).getTime() >= desde); } catch (e) {}
+  const aberto = atualizarFaixa(log, false);
+  if (aberto && Date.now() - desde < 360000) vigia = setTimeout(vigiar, 10000);
+  else if (!aberto) desde = 0;
+}
+function atualizarFaixa(log, inicio) {
+  const f = $('faixaEnvio');
+  const ok = log.filter(l => l.status === 'ok').length, erro = log.filter(l => l.status === 'erro');
+  const espera = Math.max(log.length - ok - erro.length, inicio ? 1 : 0);
+  f.hidden = false; f.className = erro.length ? 'erro' : '';
+  const partes = [];
+  if (espera) partes.push(`⏳ ${espera} aguardando o GitHub aplicar`);
+  if (ok) partes.push(`✅ ${ok} aplicado(s)`);
+  if (erro.length) partes.push(`❌ ${erro.length} com erro: ${erro.map(l => l.msg || 'erro').join(' | ')}`);
+  f.replaceChildren(el('span', {}, partes.join(' · ') + (espera ? ' (o painel atualiza em 2 a 5 minutos)' : '')), ' ', el('button', { class: 'fx', 'aria-label': 'Fechar aviso', onclick: () => { f.hidden = true; if (!espera) desde = 0; } }, '✕'));
+  if (!espera && !erro.length) { clearTimeout(atualizarFaixa.t); atualizarFaixa.t = setTimeout(() => { f.hidden = true; }, 9000); }
+  return espera > 0;
 }
 
 /* ---------- entrada ---------- */
@@ -67,7 +143,8 @@ async function entrar(p, silencioso) {
   const j = await api('/log');
   quem = j.quem; try { sessionStorage.setItem('pinSentinela', pin); } catch (e) {}
   $('quem').textContent = quem; $('entrada').hidden = true; $('app').hidden = false;
-  await carregarBase(); mostrarAba('ferias');
+  await carregarBase();
+  const h = (location.hash || '').slice(1); mostrarAba(document.getElementById('aba-' + h) ? h : 'ferias');
 }
 $('btnEntrar').onclick = async () => {
   $('erroPin').hidden = true;
@@ -80,15 +157,12 @@ $('btnSair').onclick = () => { try { sessionStorage.removeItem('pinSentinela'); 
 async function carregarBase() {
   try { nomes = await (await fetch('data/agentes_nomes.json?' + Date.now())).json(); } catch (e) { nomes = {}; }
   try { dets = await (await fetch('data/deteccoes_pendentes.json?' + Date.now())).json(); } catch (e) { dets = []; }
-  const ag = $('nvAg');
-  ag.innerHTML = '<option value="">Escolha…</option>';
-  Object.keys(nomes).sort((a, b) => nomeDe(a).localeCompare(nomeDe(b), 'pt-BR'))
-    .forEach(id => ag.append(el('option', { value: id }, `${nomeDe(id)} — ${equipeDe(id)}`)));
   $('nvIni').value = $('nvFim').value = hoje();
-  $('ajAg').innerHTML = ag.innerHTML; $('ajData').value = hoje(); $('pdIni').value = $('pdFim').value = hoje();
+  $('ajData').value = hoje(); $('pdIni').value = $('pdFim').value = hoje();
   const eq = [...new Set(Object.values(nomes).map(a => a.equipe).filter(Boolean))].sort();
+  $('nvEquipe').replaceChildren(el('option', { value: '' }, 'Escolha a equipe…'), ...eq.map(e => el('option', { value: e }, e)));
   $('pdAlvo').replaceChildren(el('option', { value: 'todos' }, 'Todas as equipes'), ...eq.map(e => el('option', { value: e }, e)));
-  atualizarDicaNovo();
+  atualizarDicaNovo(); atualizarContadores(); carregarContadoresRemotos();
 }
 
 /* ---------- abas ---------- */
@@ -99,11 +173,70 @@ function mostrarAba(nome) {
   if (nome === 'ajuste') carregarAjustes(); if (nome === 'parada') carregarParadas();
   if (nome === 'contest') carregarContest(); if (nome === 'fechar') carregarFechar();
 }
-document.querySelectorAll('.abas button').forEach(b => b.onclick = () => mostrarAba(b.dataset.aba));
+document.querySelectorAll('.abas button').forEach(b => b.onclick = () => { mostrarAba(b.dataset.aba); try { history.replaceState(null, '', '#' + b.dataset.aba); } catch (e) {} });
+
+/* ---------- contadores nas abas (o que está esperando decisão) ---------- */
+const contagem = { ferias: 0, dias: null, contest: null };
+function atualizarContadores() {
+  contagem.ferias = dets.filter(e => e.tipo === 'possiveis_ferias' && e.status === 'pendente').length;
+  const rot = { ferias: 'pendente(s)', dias: 'para classificar', contest: 'aberta(s)' };
+  for (const [aba, n] of Object.entries(contagem)) {
+    const b = document.querySelector(`.abas button[data-aba=${aba}]`), c = b && b.querySelector('.cont');
+    if (!c) continue;
+    c.hidden = !n; c.textContent = n || ''; b.setAttribute('aria-label', n ? `${b.firstChild.textContent}, ${n} ${rot[aba]}` : b.firstChild.textContent);
+  }
+}
+async function carregarContadoresRemotos() {   // em segundo plano: não segura a tela
+  const [a, b] = await Promise.allSettled([api('/sugestoes'), api('/contestacoes')]);
+  if (a.status === 'fulfilled') { sugestoes = a.value.itens || []; contagem.dias = sugestoes.length; }
+  if (b.status === 'fulfilled') contagem.contest = (b.value.itens || []).filter(i => i.status === 'aberta').length;
+  atualizarContadores();
+}
 
 /* ---------- aba Férias ---------- */
 $('buscaFerias').addEventListener('input', desenharFerias);
+const marcadas = new Set();   // pendentes selecionadas para confirmar de uma vez (chave = id|início|fim)
+const chave = e => `${e.id_agente}|${e.inicio}|${e.fim}`;
+function desenharPendentes() {
+  const busca = $('buscaFerias').value.trim().toLowerCase();
+  const pend = dets.filter(e => e.tipo === 'possiveis_ferias' && e.status === 'pendente' && (!busca || (e.nome_agente || '').toLowerCase().includes(busca)))
+    .sort((a, b) => paraDate(a.inicio) - paraDate(b.inicio));
+  const sem = !dets.some(e => e.tipo === 'possiveis_ferias' && e.status === 'pendente');
+  $('blocoPend').hidden = sem; $('nPend').textContent = pend.length;
+  $('tituloFerias').hidden = sem;
+  const lista = $('listaPend'); lista.replaceChildren();
+  for (const e of pend) {
+    const cx = el('input', { type: 'checkbox', 'aria-label': `Selecionar ${e.nome_agente}`, checked: marcadas.has(chave(e)), onchange: () => { cx.checked ? marcadas.add(chave(e)) : marcadas.delete(chave(e)); sincronizarSelecao(); } });
+    const c = cartaoFerias(e); c.prepend(el('label', { class: 'chk' }, cx, ' Selecionar')); lista.append(c);
+  }
+  sincronizarSelecao();
+}
+function sincronizarSelecao() {
+  const pend = dets.filter(e => e.tipo === 'possiveis_ferias' && e.status === 'pendente');
+  const n = pend.filter(e => marcadas.has(chave(e))).length;
+  $('pendConfirmar').disabled = !n; $('pendConfirmar').textContent = n ? `Confirmar ${n} selecionada(s)` : 'Confirmar selecionadas';
+  $('pendTodas').checked = !!pend.length && n === pend.length;
+}
+$('pendTodas').onchange = () => {
+  const pend = dets.filter(e => e.tipo === 'possiveis_ferias' && e.status === 'pendente');
+  pend.forEach(e => $('pendTodas').checked ? marcadas.add(chave(e)) : marcadas.delete(chave(e))); desenharPendentes();
+};
+$('pendConfirmar').onclick = async () => {
+  const alvo = dets.filter(e => e.tipo === 'possiveis_ferias' && e.status === 'pendente' && marcadas.has(chave(e)));
+  if (!alvo.length) return;
+  if (!confirm(`Confirmar como FÉRIAS os ${alvo.length} período(s) selecionado(s)?\n\n` + alvo.map(e => `• ${e.nome_agente}: ${e.inicio} a ${e.fim}`).join('\n'))) return;
+  $('pendConfirmar').disabled = true; let feitos = 0;
+  for (const e of alvo) {
+    toast(`Confirmando ${feitos + 1} de ${alvo.length}…`);
+    if (!(await enviar({ acao: 'ferias_confirmar', id_agente: e.id_agente, inicio: e.inicio, fim: e.fim }, `Confirmando ${feitos + 1} de ${alvo.length}…`))) break;
+    e.status = 'confirmada'; e.validada_por = quem; marcadas.delete(chave(e)); feitos++;
+    await new Promise(r => setTimeout(r, 400));   // respeita o limite de pedidos por minuto do Worker
+  }
+  toast(feitos === alvo.length ? `${feitos} período(s) de férias confirmado(s) ✔` : `Confirmei ${feitos} de ${alvo.length}; o resto ficou pendente.`, feitos !== alvo.length);
+  atualizarContadores(); desenharFerias();
+};
 function desenharFerias() {
+  desenharPendentes();
   const busca = $('buscaFerias').value.trim().toLowerCase();
   const corte = new Date(); corte.setDate(corte.getDate() - 90);
   let itens = dets.filter(e => e.tipo === 'possiveis_ferias' && (e.status === 'confirmada' || e.status === 'falta'));
@@ -117,9 +250,11 @@ function desenharFerias() {
   for (const e of itens.slice(0, 60)) lista.append(cartaoFerias(e));
 }
 function cartaoFerias(e) {
-  const falta = e.status === 'falta';
+  const falta = e.status === 'falta', pend = e.status === 'pendente';
   const badges = [];
+  if (pend) badges.push(el('span', { class: 'badge warn' }, 'Aguardando decisão'));
   if (falta) badges.push(el('span', { class: 'badge bad' }, 'Conta como falta'));
+  else if (pend) { /* só o selo acima */ }
   else if (e.validada_por) badges.push(el('span', { class: 'badge ok' }, `Validada por ${e.validada_por}`));
   else badges.push(el('span', { class: 'badge' }, e.ajustado_manual ? 'Ajustada pela coordenação' : 'Confirmada automaticamente'));
   if (e.revisao_classificacao_necessaria && !falta) badges.push(el('span', { class: 'badge warn' }, 'Conferir: outro agente da equipe também ausente'));
@@ -131,12 +266,14 @@ function cartaoFerias(e) {
   const acoes = el('div', { class: 'acoes' });
   const dec = extra => ({ id_agente: e.id_agente, inicio: e.inicio, fim: e.fim, ...extra });
   if (!falta) {
-    acoes.append(el('button', { class: 'pri', onclick: async () => { if (await enviar(dec({ acao: 'ferias_confirmar' }), 'Férias validadas.')) cartao.remove(); } }, '✅ Está certo'));
+    acoes.append(el('button', { class: 'pri', onclick: async () => {
+      if (await enviar(dec({ acao: 'ferias_confirmar' }), pend ? 'Férias confirmadas ✔' : 'Férias validadas ✔')) { e.status = 'confirmada'; e.validada_por = quem; marcadas.delete(chave(e)); atualizarContadores(); desenharFerias(); }
+    } }, pend ? '✅ Confirmar férias' : '✅ Está certo'));
   }
   acoes.append(el('button', { onclick: () => abrirAjuste(sub, e, falta) }, falta ? '↩️ Era férias' : 'Ajustar datas'));
   if (!falta) acoes.append(el('button', { class: 'bad', onclick: async () => {
     if (!confirm(`Os dias de ${e.nome_agente} (${e.inicio} a ${e.fim}) deixam de ser férias e passam a contar como FALTA. Confirmar?`)) return;
-    if (await enviar(dec({ acao: 'ferias_nao' }), 'Marcado como falta. Atualizando o site…')) cartao.remove();
+    if (await enviar(dec({ acao: 'ferias_nao' }), 'Marcado como falta ✔')) { e.status = 'falta'; marcadas.delete(chave(e)); atualizarContadores(); desenharFerias(); }
   } }, '❌ Não é férias'));
   cartao.append(acoes); return cartao;
 }
@@ -150,7 +287,7 @@ function abrirAjuste(sub, e, falta) {
     if (!ini.value || !fim.value || fim.value < ini.value) return toast('Confira as datas.', true);
     if (diasEntre(brData(ini.value), brData(fim.value)) > 30) return toast('Férias têm no máximo 30 dias corridos.', true);
     btn.disabled = true;
-    if (await enviar({ acao: 'ferias_ajustar', id_agente: e.id_agente, inicio: brData(ini.value), fim: brData(fim.value) }, 'Férias ajustadas. Atualizando o site…')) sub.hidden = true;
+    if (await enviar({ acao: 'ferias_ajustar', id_agente: e.id_agente, inicio: brData(ini.value), fim: brData(fim.value) }, 'Férias ajustadas ✔')) { sub.hidden = true; if (e.status === 'pendente') { marcadas.delete(chave(e)); e.status = 'confirmada'; e.inicio = brData(ini.value); e.fim = brData(fim.value); e.validada_por = quem; atualizarContadores(); desenharFerias(); } }
     btn.disabled = false;
   } }, 'Salvar período');
   sub.replaceChildren(aviso, el('div', { class: 'linha' }, el('div', {}, el('label', {}, 'Primeiro dia'), ini), el('div', {}, el('label', {}, 'Último dia'), fim)), el('div', { class: 'acoes' }, btn));
@@ -166,7 +303,7 @@ async function carregarDias() {
     $('infoDias').textContent = sugestoes.length
       ? `${sugestoes.length} período(s) sem trabalho para classificar (lista de ${j.gerado_em || 'data desconhecida'}). Enquanto não classificar, o dia conta como falta.`
       : 'Nada para classificar agora.';
-    mostrar = 20; desenharDias();
+    contagem.dias = sugestoes.length; atualizarContadores(); mostrar = 20; desenharDias();
   } catch (e) { $('infoDias').textContent = ''; $('listaDias').replaceChildren(el('div', { class: 'erro' }, e.message)); }
 }
 $('buscaDias').addEventListener('input', () => { mostrar = 20; desenharDias(); });
@@ -185,13 +322,13 @@ function cartaoDia(s, todos) {
     el('h2', {}, s.nome), el('div', { class: 'mut' }, `${s.equipe} · ${s.inicio === s.fim ? s.inicio : s.inicio + ' a ' + s.fim} · ${s.dias.length} dia(s)`),
     el('div', { class: 'mut' }, 'Sugestão: ' + s.sugestao), el('div', {}, chips), sub);
   const unicoTurno = s.dias.every(d => d.turnos.length === 1 && d.turnos[0] === s.dias[0].turnos[0]) ? s.dias[0].turnos[0] : 'Manhã';
-  const remover = () => { sugestoes = sugestoes.filter(x => x !== s); cartao.remove(); };
+  const remover = () => { sugestoes = sugestoes.filter(x => x !== s); cartao.remove(); contagem.dias = sugestoes.length; atualizarContadores(); };
   const acoes = el('div', { class: 'acoes' });
   [['ausencia_justificada', 'Ausência justificada'], ['folga', 'Folga'], ['meia_folga', 'Meia folga']].forEach(([tipo, rotulo]) =>
     acoes.append(el('button', { onclick: () => abrirClassificar(sub, s, tipo, unicoTurno, remover) }, rotulo)));
   acoes.append(el('button', { class: 'bad', onclick: async () => {
     if (!confirm(`Confirmar FALTA para ${s.nome} em ${s.inicio === s.fim ? s.inicio : s.inicio + ' a ' + s.fim}?`)) return;
-    if (await enviar({ acao: 'falta', id_agente: s.id_agente, inicio: s.inicio, fim: s.fim }, 'Falta registrada.')) remover();
+    if (await enviar({ acao: 'falta', id_agente: s.id_agente, inicio: s.inicio, fim: s.fim }, 'Falta registrada ✔', { dec: { acao: 'falta_remover', id_agente: s.id_agente, inicio: s.inicio, fim: s.fim }, ok: 'Falta desfeita ✔', depois: () => { if (!sugestoes.includes(s)) { sugestoes.push(s); contagem.dias = sugestoes.length; atualizarContadores(); if (!$('aba-dias').hidden) desenharDias(); } } })) { remover(); contagem.dias = sugestoes.length; atualizarContadores(); }
   } }, 'Falta'));
   cartao.append(acoes);
   const doAgente = todos.filter(x => x.id_agente === s.id_agente);
@@ -228,32 +365,83 @@ function atualizarDicaNovo() {
 }
 $('nvTipo').onchange = atualizarDicaNovo;
 $('nvIni').onchange = () => { if (!$('nvFim').value || $('nvFim').value < $('nvIni').value) $('nvFim').value = $('nvIni').value; };
+/* Lote: a mesma coisa para vários agentes (ou a equipe inteira) de uma vez. Máximo 30 por vez (limite de pedidos do Worker). */
+const lote = new Map();   // id → nome
+const MAX_LOTE = 30;
+function adicionarLote(ids) {
+  for (const id of ids) { if (lote.size >= MAX_LOTE) { toast(`No máximo ${MAX_LOTE} agentes por vez.`, true); break; } lote.set(String(id), nomeDe(id)); }
+  desenharLote();
+}
+function desenharLote() {
+  const c = $('nvLote'); c.hidden = !lote.size;
+  c.replaceChildren(el('div', { class: 'mut' }, `${lote.size} agente(s) neste lançamento:`),
+    ...[...lote].map(([id, nome]) => el('span', { class: 'chip lote-chip' }, nome, el('button', { type: 'button', class: 'fx', 'aria-label': `Tirar ${nome}`, onclick: () => { lote.delete(id); desenharLote(); } }, '✕'))),
+    lote.size > 1 ? el('button', { type: 'button', class: 'link', onclick: () => { lote.clear(); desenharLote(); } }, 'Limpar lista') : null);
+  $('nvBtn').textContent = lote.size > 1 ? `Lançar para ${lote.size} agentes` : 'Lançar';
+}
+$('nvEquipeBtn').onclick = () => {
+  const eq = $('nvEquipe').value; if (!eq) return toast('Escolha a equipe.', true);
+  adicionarLote(Object.keys(nomes).filter(id => equipeDe(id) === eq));
+};
 $('nvBtn').onclick = async () => {
-  const tipo = $('nvTipo').value, id = $('nvAg').value, ini = $('nvIni').value, fim = $('nvFim').value;
-  if (!id) return toast('Escolha o agente.', true);
+  const tipo = $('nvTipo').value, ini = $('nvIni').value, fim = $('nvFim').value;
+  const pendente = selNv.valor();                       // quem foi escolhido mas ainda não entrou na lista
+  if (pendente) { adicionarLote([pendente]); selNv.limpar(); }
+  const ids = [...lote.keys()];
+  if (!ids.length) return toast('Escolha o agente (digite parte do nome) ou a equipe.', true);
   if (!ini || !fim || fim < ini) return toast('Confira as datas.', true);
   if (tipo === 'ferias' && diasEntre(brData(ini), brData(fim)) > 30) return toast('Férias têm no máximo 30 dias corridos.', true);
+  const periodo = ini === fim ? brData(ini) : `${brData(ini)} a ${brData(fim)}`;
+  if (ids.length > 1 && !confirm(`Lançar ${TIPOS[tipo].toUpperCase()} em ${periodo} para ${ids.length} agentes?\n\n` + ids.map(nomeDe).join(', '))) return;
   $('nvBtn').disabled = true;
-  const ok = await enviar({ acao: 'lancar', tipo, id_agente: Number(id), inicio: brData(ini), fim: brData(fim), ...(tipo.startsWith('meia') ? { turno: $('nvTurno').value } : {}) },
-    `${TIPOS[tipo]} enviada. Atualizando o site…`);
-  $('nvBtn').disabled = false; if (ok) { $('nvAg').value = ''; }
+  const mk = id => ({ acao: 'lancar', tipo, id_agente: Number(id), inicio: brData(ini), fim: brData(fim), ...(tipo.startsWith('meia') ? { turno: $('nvTurno').value } : {}) });
+  const feitos = [], falhas = [];
+  for (const id of ids) {
+    if (ids.length > 1) toast(`Lançando ${feitos.length + 1} de ${ids.length}…`);
+    const dec = mk(id);
+    // Desfazer individual só quando é um lançamento único (em lote há o botão «Desfazer todos»); férias não têm remoção aqui
+    const unico = ids.length === 1 && tipo !== 'ferias' ? { dec: { ...dec, acao: 'remover' }, ok: 'Lançamento desfeito ✔' } : undefined;
+    if (await enviar(dec, ids.length > 1 ? `Lançando ${feitos.length + 1} de ${ids.length}…` : `${TIPOS[tipo]} registrada ✔ O painel atualiza em 2 a 5 minutos.`, unico)) feitos.push(id);
+    else { falhas.push(id); break; }                  // o aviso de erro já apareceu; para por aqui para não repetir o mesmo erro
+    if (ids.length > 1) await new Promise(r => setTimeout(r, 400));
+  }
+  $('nvBtn').disabled = false;
+  if (ids.length > 1) {
+    if (falhas.length) toast(`Lancei ${feitos.length} de ${ids.length}. Parou em ${nomeDe(falhas[0])}; o resto não foi enviado.`, true);
+    else toast(`${feitos.length} lançamento(s) registrado(s) ✔`, false, tipo === 'ferias' ? undefined : { rotulo: 'Desfazer todos', ok: 'Lote desfeito ✔', lote: feitos.map(id => ({ ...mk(id), acao: 'remover' })) });
+  }
+  if (feitos.length) { feitos.forEach(id => lote.delete(String(id))); desenharLote(); selNv.limpar(); }
 };
 
 /* ---------- aba Histórico ---------- */
 $('histAtualizar').onclick = carregarHist;
+/* «Desfazer» no Histórico: só para o que tem decisão contrária simples (lançamento que não é férias, e falta) e já foi aplicado. */
+function botaoDesfazerLog(d, l) {
+  if (l.status !== 'ok' || !d.id_agente) return null;
+  let dec = null;
+  if (d.acao === 'lancar' && d.tipo && d.tipo !== 'ferias') dec = { ...d, acao: 'remover' };
+  else if (d.acao === 'falta') dec = { acao: 'falta_remover', id_agente: d.id_agente, inicio: d.inicio, fim: d.fim };
+  if (!dec) return null;
+  delete dec.pin; delete dec.quem;
+  return el('button', { class: 'bad mini', onclick: async ev => {
+    if (!confirm(`Desfazer: ${nomeDe(d.id_agente)}, ${d.inicio === d.fim ? d.inicio : d.inicio + ' a ' + d.fim}?`)) return;
+    ev.target.disabled = true;
+    if (await enviar(dec, 'Desfeito ✔')) ev.target.replaceWith(el('span', { class: 'mut' }, 'desfeito')); else ev.target.disabled = false;
+  } }, 'Desfazer');
+}
 async function carregarHist() {
   const alvo = $('listaHist'); alvo.replaceChildren(el('p', { class: 'mut' }, 'Carregando…'));
   try {
     const j = await api('/log'); const log = j.log || [];
     if (!log.length) return alvo.replaceChildren(el('p', { class: 'mut' }, 'Nenhuma decisão registrada ainda.'));
     const ACOES = { ferias_confirmar: 'Férias validadas', ferias_nao: 'Não é férias', ferias_ajustar: 'Férias ajustadas', lancar: 'Lançamento', remover: 'Lançamento removido', falta: 'Falta', falta_remover: 'Falta desfeita', ajuste: 'Ajuste de pontos', ajuste_remover: 'Ajuste desfeito', parada: 'Equipe parada', parada_remover: 'Parada removida', fechar_mes: 'Mês fechado', reabrir_mes: 'Mês reaberto', contestacao_responder: 'Contestação respondida' };
-    const tb = el('table', {}, el('thead', {}, el('tr', {}, ...['Quando', 'Quem', 'O quê', 'Situação'].map(t => el('th', {}, t)))));
+    const tb = el('table', {}, el('thead', {}, el('tr', {}, ...['Quando', 'Quem', 'O quê', 'Situação', ''].map(t => el('th', {}, t)))));
     const corpo = el('tbody');
     for (const l of log.slice(0, 100)) {
       const d = l.dados || {}; const q = new Date(l.quando);
       const oque = l.resumo && !d.id_agente ? `${ACOES[d.acao] || d.acao}: ${l.resumo.split(': ').slice(1).join(': ')}` : `${ACOES[d.acao] || d.acao}${d.tipo ? ' — ' + (TIPOS[d.tipo] || d.tipo) + (d.turno ? ' (' + d.turno.toLowerCase() + ')' : '') : ''}: ${nomeDe(d.id_agente)}, ${d.inicio}${d.fim !== d.inicio ? ' a ' + d.fim : ''}`;
       const sit = l.status === 'ok' ? '✅ Aplicado' : l.status === 'erro' ? '❌ ' + (l.msg || 'Erro') : '⏳ Aguardando';
-      corpo.append(el('tr', {}, el('td', {}, q.toLocaleDateString('pt-BR') + ' ' + q.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })), el('td', {}, l.quem), el('td', {}, oque), el('td', {}, sit)));
+      corpo.append(el('tr', {}, el('td', {}, q.toLocaleDateString('pt-BR') + ' ' + q.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })), el('td', {}, l.quem), el('td', {}, oque), el('td', {}, sit), el('td', {}, botaoDesfazerLog(d, l))));
     }
     tb.append(corpo); alvo.replaceChildren(el('div', { class: 'card', style: 'overflow-x:auto' }, tb));
   } catch (e) { alvo.replaceChildren(el('div', { class: 'erro' }, e.message)); }
@@ -263,15 +451,15 @@ async function carregarHist() {
 const lerPublico = async c => { try { return await (await fetch(c + '?' + Date.now())).json(); } catch (e) { return []; } };
 const fmtPts = n => (n > 0 ? '+' : '') + String(n).replace('.', ',');
 $('ajBtn').onclick = async () => {
-  const id = $('ajAg').value, data = $('ajData').value, pts = Number($('ajPts').value.replace(',', '.')), mot = $('ajMot').value.trim();
-  if (!id) return toast('Escolha o agente.', true);
+  const id = selAj.valor(), data = $('ajData').value, pts = Number($('ajPts').value.replace(',', '.')), mot = $('ajMot').value.trim();
+  if (!id) return toast('Escolha o agente (digite parte do nome e toque no resultado).', true);
   if (!data) return toast('Escolha o dia.', true);
   if (!pts || Math.abs(pts) > 20) return toast('Pontos: diferente de zero e no máximo 20 (para mais ou para menos).', true);
   if (mot.length < 3) return toast('Escreva o motivo.', true);
   if (!confirm(`Confirmar?\n\n${nomeDe(id)}\nDia ${brData(data)}\n${fmtPts(pts)} ponto(s)\nMotivo: ${mot}\n\nO motivo aparecerá no Extrato.`)) return;
   $('ajBtn').disabled = true;
   const ok = await enviar({ acao: 'ajuste', id_agente: Number(id), data: brData(data), pontos: pts, motivo: mot }, 'Ajuste enviado. Atualizando o site…');
-  $('ajBtn').disabled = false; if (ok) { $('ajMot').value = ''; $('ajPts').value = ''; setTimeout(carregarAjustes, 1500); }
+  $('ajBtn').disabled = false; if (ok) { $('ajMot').value = ''; $('ajPts').value = ''; selAj.limpar(); setTimeout(carregarAjustes, 1500); }
 };
 async function carregarAjustes() {
   const lista = (await lerPublico('data/ajustes_ranking.json')).slice().reverse().slice(0, 40);
@@ -353,7 +541,7 @@ async function carregarContest() {
   const alvo = $('listaContest'); alvo.replaceChildren(el('p', { class: 'mut' }, 'Carregando…'));
   try {
     const j = await api('/contestacoes'); const itens = j.itens || [];
-    const abertas = itens.filter(i => i.status === 'aberta');
+    const abertas = itens.filter(i => i.status === 'aberta'); contagem.contest = abertas.length; atualizarContadores();
     alvo.replaceChildren(el('p', { class: 'mut' }, abertas.length ? `${abertas.length} pedido(s) esperando resposta.` : 'Nenhum pedido esperando resposta.'));
     for (const c of abertas) alvo.append(cartaoContest(c));
     const resp = itens.filter(i => i.status !== 'aberta').slice(0, 15);
@@ -376,7 +564,7 @@ function cartaoContest(c) {
     if (resp.value.trim().length < 3) return toast('Escreva uma resposta curta.', true);
     const corpo = { acao: 'contestacao_responder', codigo: c.codigo, decisao, resposta: resp.value.trim() };
     if (decisao === 'aceitar' && pts.value !== '') Object.assign(corpo, { pontos: Number(pts.value.replace(',', '.')), data: brData(data.value), motivo: mot.value.trim() });
-    if (await enviar(corpo, decisao === 'aceitar' ? 'Pedido aceito.' : 'Pedido recusado.')) cartao.remove();
+    if (await enviar(corpo, decisao === 'aceitar' ? 'Pedido aceito ✔' : 'Pedido recusado ✔')) { cartao.remove(); contagem.contest = Math.max(0, (contagem.contest || 1) - 1); atualizarContadores(); }
   }
   sub.append(campos, extra);
   cartao.append(el('div', { class: 'acoes' },

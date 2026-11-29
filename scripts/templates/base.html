@@ -88,11 +88,9 @@
       <a class="menu-link" href="{{ projecao_href }}">Tela de Reunião<svg class="ico" aria-hidden="true"><use href="#i-externo"/></svg></a>
       <a class="menu-link" href="{{ transparencia_href }}">Como é calculado<svg class="ico" aria-hidden="true"><use href="#i-externo"/></svg></a>
     </div>
-    <details class="menu-grupo menu-coord">
-      <summary class="menu-titulo">Coordenação</summary>
-      {% for rot, href in ferramentas_href %}<a class="menu-link" href="{{ href }}">{{ rot }}<svg class="ico" aria-hidden="true"><use href="#i-externo"/></svg></a>
-      {% endfor %}
-    </details>
+    <div class="menu-grupo"><div class="menu-titulo">Coordenação</div>
+      <a class="menu-link" href="{{ lancamentos_href }}">Lançamentos{% if atencao and atencao.pendentes %}<span class="menu-cont" title="Férias aguardando decisão">{{ atencao.pendentes|length }}</span>{% else %}<svg class="ico" aria-hidden="true"><use href="#i-externo"/></svg>{% endif %}</a>
+    </div>
   </nav>
   <main class="conteudo">
   {% include "sections/visao_geral.html" %}

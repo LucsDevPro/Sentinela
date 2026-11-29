@@ -3,7 +3,7 @@
 Formato: `L<linha> função(args) — resumo`. Constantes ficam no fim de cada arquivo (`NOME@linha`).
 Use `grep -n "def nome" arquivo` ou `sed -n 'A,Bp'` pra ler só o trecho.
 
-## scripts/aplicar_decisao.py (332 linhas)
+## scripts/aplicar_decisao.py (334 linhas)
 
 - L56 `_ler(caminho, padrao)`
 - L63 `_gravar(caminho, dados)`
@@ -38,7 +38,7 @@ Constantes: _MODULOS@50
 
 Constantes: PASTA_HISTORICO@23, PASTA_BACKUP@24, CAMINHO_DETECCOES@25
 
-## scripts/generate_dashboard.py (1634 linhas)
+## scripts/generate_dashboard.py (1632 linhas)
 
 - L56 `carregar_outras_atividades()` — Lê data/outras_atividades.json (equipes/atividades fora do e-Visita,
 - L108 `resolver_home_xlsx()`
@@ -187,7 +187,7 @@ Constantes: ICONES@12, MAPA@59, SO_REMOVER@66, _EMOJIS@68, _RX_EMOJI@69, _RX_BLO
 
 Constantes: CAMINHO@11, NOMES@12
 
-## scripts/lancar_ausencia.py (159 linhas)
+## scripts/lancar_ausencia.py (162 linhas)
 
 - L28 `_d(txt)`
 - L32 `_f(d)`
@@ -195,7 +195,7 @@ Constantes: CAMINHO@11, NOMES@12
 - L44 `_entrada(base, id_agente, ini, fim, status, motiv)`
 - L56 `parse_ferias(corpo, nomes)`
 - L82 `aplicar_ferias(lista, req, info_agente, quem)` — Altera `lista` (deteccoes) in-place. Devolve a mensagem de resultado.
-- L131 `processar(corpo, labels, caminho_cron, caminho_nom)`
+- L134 `processar(corpo, labels, caminho_cron, caminho_nom)`
 
 Constantes: CAMINHO_DETECCOES@22, LIMITE_FERIAS_DIAS@23, ACAO_DEFINIR@24, ACAO_CANCELAR@25
 
@@ -268,10 +268,10 @@ Constantes: RAIZ@16
 
 Constantes: AQUI@20, RAIZ@22, TIPOS@24
 
-## scripts/rodar_navegador.py (69 linhas)
+## scripts/rodar_navegador.py (70 linhas)
 
-- L27 `rodar(suite, rapido, timeout)`
-- L38 `main(argv)`
+- L28 `rodar(suite, rapido, timeout)`
+- L39 `main(argv)`
 
 Constantes: AQUI@19, SUITES@20
 

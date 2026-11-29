@@ -87,24 +87,27 @@ def aplicar_ferias(lista, req, info_agente, quem="issue"):
     base = {"nome_agente": nome, "equipe": equipe}
 
     if req["acao"] == ACAO_CANCELAR:
-        tocadas = [e for e in ferias if e.get("status") == "confirmada"
+        # confirmada OU pendente (detectada, ainda sem decisão): «Não é férias» também vale para a pendente
+        tocadas = [e for e in ferias if e.get("status") in ("confirmada", "pendente")
                    and _d(e["inicio"]) <= fim and ini <= _d(e["fim"])]
         if not tocadas:
-            return False, "ℹ️ Não encontrei férias confirmadas desse agente nesse período — nada foi alterado."
+            return False, "ℹ️ Não encontrei férias (confirmadas ou pendentes) desse agente nesse período — nada foi alterado."
         for e in tocadas:
             e_ini, e_fim = _d(e["inicio"]), _d(e["fim"])
             lista.remove(e)
-            if e_ini < ini:      # sobra à esquerda continua férias
-                lista.append(_entrada(e, id_ag, e_ini, ini - timedelta(days=1), "confirmada", "Férias", quem))
-            if e_fim > fim:      # sobra à direita continua férias
-                lista.append(_entrada(e, id_ag, fim + timedelta(days=1), e_fim, "confirmada", "Férias", quem))
+            sobra = e.get("status")   # o que sobra fora do período cancelado mantém a situação que tinha
+            motivo_sobra = "Férias" if sobra == "confirmada" else e.get("motivo")
+            if e_ini < ini:      # sobra à esquerda
+                lista.append(_entrada(e, id_ag, e_ini, ini - timedelta(days=1), sobra, motivo_sobra, quem))
+            if e_fim > fim:      # sobra à direita
+                lista.append(_entrada(e, id_ag, fim + timedelta(days=1), e_fim, sobra, motivo_sobra, quem))
             c_ini, c_fim = max(e_ini, ini), min(e_fim, fim)
             lista.append(_entrada(e, id_ag, c_ini, c_fim, "falta", "Falta (férias canceladas pela coordenação)", quem))
         return True, (f"✅ Férias canceladas de **{nome}** em {_f(ini)} a {_f(fim)}: "
                       "esses dias passam a contar como falta.")
 
     # definir/ajustar: o período informado é o FINAL das férias
-    tocadas = [e for e in ferias if e.get("status") == "confirmada"
+    tocadas = [e for e in ferias if e.get("status") in ("confirmada", "pendente")   # a pendente é substituída pela decisão
                and _d(e["inicio"]) <= fim + timedelta(days=1) and ini <= _d(e["fim"]) + timedelta(days=1)]
     alvo_antigo = None
     if tocadas:

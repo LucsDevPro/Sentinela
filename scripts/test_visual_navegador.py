@@ -532,7 +532,8 @@ with sync_playwright() as p:
     secoes = pm.evaluate("[...document.querySelectorAll('.section')].map(x => x.id)")
     nav_ids = [i for _, l in gr for i in l]
     checar("menu: 4 grupos (+ Coordenação) e TODA seção da página tem a sua aba", [t for t, _ in gr][:4] == ["Monitoramento", "Controle", "Análises", "Especiais"] and sorted(nav_ids) == sorted(secoes), f"{gr} x {secoes}")
-    checar("menu: atalhos para as páginas especiais e ferramentas existem", pm.evaluate("[...document.querySelectorAll('#menuLateral .menu-link')].map(a => a.textContent.trim())").__len__() >= 9)
+    links = pm.evaluate("[...document.querySelectorAll('#menuLateral .menu-link')].map(a => a.textContent.trim() + '|' + a.getAttribute('href'))")
+    checar("menu: atalhos para as páginas especiais e UM só para a coordenação (Lançamentos)", len(links) == 5 and any(l.startswith("Lançamentos") and "validar.html" in l for l in links) and not any("editor" in l for l in links), str(links))
     pm.set_viewport_size({"width": 390, "height": 800}); pm.reload(); pm.wait_for_timeout(1200)   # recarrega: os gráficos (Chart.js) guardam a largura antiga e alargariam a página só nesta troca de tamanho em plena tela
     checar("celular: menu começa fechado (fora da tela e fora do Tab), botão «Menu» mostra a seção atual", not pm.is_visible("#menuLateral") and pm.is_visible("#menuToggle") and pm.inner_text("#menuAtual") == "Visão Geral")
     pm.click("#menuToggle"); pm.wait_for_timeout(350)

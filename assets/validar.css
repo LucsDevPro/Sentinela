@@ -48,3 +48,32 @@
 header.topo{padding-left:0;padding-right:0}
 header.topo .marca{max-width:760px;padding:0 16px}
 header.topo .tema-btn + a{margin-left:0}
+
+  /* contadores nas abas, sticky para a coordenação ver o que falta de qualquer lugar da página */
+  .abas{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0;margin:6px 0 10px;scrollbar-width:thin}
+  .cont{display:inline-block;min-width:1.5em;margin-left:6px;padding:0 6px;border-radius:99px;background:var(--bad);color:#fff;font-size:.78rem;line-height:1.5;font-weight:700}
+  .abas button[aria-selected="true"] .cont{background:#fff;color:var(--bad)}
+  /* seletor de agente por digitação */
+  .combo{position:relative} .combo-info{margin:4px 0 0;min-height:1.2em}
+  .combo-lista{position:absolute;z-index:8;left:0;right:0;margin:2px 0 0;padding:4px;list-style:none;background:var(--card);border:1px solid var(--bd);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);max-height:340px;overflow:auto}
+  .combo-lista li{min-height:46px;padding:8px 10px;border-radius:8px;cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+  .combo-lista li.ativo,.combo-lista li:hover{background:var(--info-bg)} .combo-lista li.vazio{cursor:default;color:var(--mut)}
+  /* lote */
+  .lote{margin-top:8px} .lote-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 4px 2px 8px;font-size:.88rem}
+  .fx{min-height:32px;min-width:32px;padding:0;border:0;background:transparent;color:inherit;font-size:1rem;line-height:1}
+  button.link{min-height:44px;border:0;background:transparent;color:var(--info);text-decoration:underline;padding:0 8px}
+  button.mini{min-height:36px;padding:4px 10px;font-size:.85rem}
+  /* seleção em massa das férias pendentes */
+  .chk{display:flex;align-items:center;gap:8px;margin:0;font-weight:600;min-height:44px} .chk input{width:22px;min-height:22px;height:22px;flex:none}
+  .sel-lote{align-items:center;justify-content:space-between} .sel-lote button{flex:0 1 auto}
+  /* faixa de acompanhamento dos envios e botão dentro do aviso */
+  #faixaEnvio{position:fixed;left:12px;right:12px;bottom:76px;max-width:520px;margin:auto;z-index:8;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-left:4px solid var(--info);border-radius:10px;padding:8px 10px;display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:.9rem;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+  #faixaEnvio.erro{border-left-color:var(--bad)}
+  #toast .toast-btn{min-height:36px;margin-left:8px;padding:2px 12px;font-weight:700;background:transparent;color:inherit;border:1px solid currentColor}
+  main{padding-bottom:140px}
+  @media (max-width:520px){
+    .acoes button{flex:1 1 100%}                 /* botões de ação em linha inteira: alvo grande para o polegar */
+    .sel-lote{flex-direction:column;align-items:stretch}
+    .linha>*{flex:1 1 100%}
+    .abas button{flex:0 0 auto;padding:10px 12px}
+  }

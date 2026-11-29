@@ -1595,11 +1595,9 @@ def main():
     ctx["projecao_href"] = os.path.relpath(ROOT / "projecao.html", OUT_PATH.parent).replace(os.sep, "/")
     ctx["album_href"] = os.path.relpath(ROOT / "album.html", OUT_PATH.parent).replace(os.sep, "/")
     ctx["comparar_href"] = os.path.relpath(ROOT / "comparar.html", OUT_PATH.parent).replace(os.sep, "/")
-    # Menu «Coordenação»: páginas de edição que já existiam (cada uma com o seu PIN/Worker), só passam a ter atalho.
-    ctx["ferramentas_href"] = [(rot, os.path.relpath(ROOT / arq, OUT_PATH.parent).replace(os.sep, "/")) for rot, arq in (
-        ("Validar e fechar mês", "validar.html"), ("Editor de cronograma", "cronograma_editor.html"),
-        ("Editor de detecções", "deteccao_editor.html"), ("Simular pesos", "pesos.html"),
-        ("Resumo do mês", "resumo.html"), ("Editor da página inicial", "home_editor.html"))]
+    # Menu «Coordenação»: um só atalho, para a página de lançamentos (PIN + Worker). Os editores de colar JSON ficam na
+    # aba «?» da própria página, como ferramentas avançadas.
+    ctx["lancamentos_href"] = os.path.relpath(ROOT / "validar.html", OUT_PATH.parent).replace(os.sep, "/")
     ctx["sprite"] = icones.sprite()
     try:
         ctx["xlsx_href"] = os.path.relpath(XLSX_PATH, OUT_PATH.parent).replace(os.sep, "/") if Path(XLSX_PATH).exists() else ""

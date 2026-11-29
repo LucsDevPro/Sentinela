@@ -277,11 +277,13 @@ def aplicar(dec, caminho_cron=CAMINHO_CRONOGRAMA, caminho_nomes=CAMINHO_NOMES, c
         lista = _ler(caminho_det, [])
         if acao == "ferias_confirmar":
             tocadas = [e for e in lista if e.get("tipo") == "possiveis_ferias" and e.get("id_agente") == id_ag
-                       and e.get("status") == "confirmada"
+                       and e.get("status") in ("confirmada", "pendente")   # pendente = detectada e ainda sem decisão (a coordenação confirma aqui)
                        and lau._d(e["inicio"]) <= fim and ini <= lau._d(e["fim"])]
             if not tocadas:
-                return False, "❌ Não encontrei férias confirmadas desse agente nesse período."
+                return False, "❌ Não encontrei férias (confirmadas ou pendentes) desse agente nesse período."
             for e in tocadas:
+                if e.get("status") == "pendente":
+                    e["status"] = "confirmada"; e["motivo"] = "Férias"; e["decidido_via"] = quem
                 e["validada_por"] = quem
                 e["validada_em"] = datetime.now().strftime("%d/%m/%Y %H:%M")
                 e.pop("revisao_classificacao_necessaria", None)

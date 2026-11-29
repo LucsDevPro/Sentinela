@@ -32,12 +32,12 @@
   <section id="app" hidden>
     <p class="mut">Olá, <b id="quem"></b>. <button id="btnSair" style="min-height:32px;padding:2px 10px;font-size:.85rem">Sair</button></p>
     <div class="abas" role="tablist">
-      <button role="tab" data-aba="ferias" aria-selected="true">Férias</button>
-      <button role="tab" data-aba="dias" aria-selected="false">Dias sem trabalho</button>
+      <button role="tab" data-aba="ferias" aria-selected="true">Férias<span class="cont" hidden></span></button>
+      <button role="tab" data-aba="dias" aria-selected="false">Dias sem trabalho<span class="cont" hidden></span></button>
       <button role="tab" data-aba="novo" aria-selected="false">Novo lançamento</button>
       <button role="tab" data-aba="ajuste" aria-selected="false">Ajuste de pontos</button>
       <button role="tab" data-aba="parada" aria-selected="false">Equipe parada</button>
-      <button role="tab" data-aba="contest" aria-selected="false">Contestações</button>
+      <button role="tab" data-aba="contest" aria-selected="false">Contestações<span class="cont" hidden></span></button>
       <button role="tab" data-aba="fechar" aria-selected="false">Fechar mês</button>
       <button role="tab" data-aba="hist" aria-selected="false">Histórico</button>
       <button role="tab" data-aba="ajuda" aria-selected="false" aria-label="Ajuda" title="Ajuda" style="flex:0 0 52px">?</button>
@@ -45,6 +45,13 @@
 
     <div id="aba-ferias">
       <label for="buscaFerias">Buscar agente</label>
+      <div id="blocoPend" hidden>
+        <h2>Aguardando decisão <span class="badge warn" id="nPend"></span></h2>
+        <p class="mut">O sistema detectou estes períodos sem lançamento e acha que são férias. Enquanto você não decidir, eles seguem contando como turno sem lançamento.</p>
+        <div class="acoes sel-lote"><label class="chk"><input type="checkbox" id="pendTodas"> Selecionar todas</label><button class="pri" id="pendConfirmar" disabled>Confirmar selecionadas</button></div>
+        <div id="listaPend"></div>
+      </div>
+      <h2 id="tituloFerias">Férias já decididas</h2>
       <input id="buscaFerias" placeholder="Digite parte do nome">
       <p class="mut" id="infoFerias"></p>
       <div id="listaFerias"></div>
@@ -69,8 +76,12 @@
           <option value="ferias">Férias (até 30 dias)</option>
         </select>
         <p class="mut" id="nvDica"></p>
-        <label for="nvAg">Agente</label>
-        <select id="nvAg"><option value="">Escolha…</option></select>
+        <label for="nvAgIn">Agente (digite parte do nome)</label>
+        <div id="nvAg" class="combo"></div>
+        <div id="nvLote" class="lote" hidden></div>
+        <div class="linha" style="margin-top:8px"><div><label for="nvEquipe" style="margin-top:0">Ou a equipe inteira</label>
+          <select id="nvEquipe"><option value="">Escolha a equipe…</option></select></div>
+          <div style="flex:0 0 auto;align-self:flex-end"><button type="button" id="nvEquipeBtn">Adicionar equipe</button></div></div>
         <div id="nvTurnoBox" hidden><label for="nvTurno">Turno</label>
           <select id="nvTurno"><option>Manhã</option><option>Tarde</option></select></div>
         <div class="linha">
@@ -85,7 +96,7 @@
       <div class="card">
         <h2>Ajuste de pontos</h2>
         <p class="mut">Soma ou desconta pontos de um agente num dia (por exemplo, instabilidade do e-Visita). O motivo aparece no Extrato dele, então escreva curto e <b>nunca</b> informe saúde ou atestado.</p>
-        <label for="ajAg">Agente</label><select id="ajAg"><option value="">Escolha…</option></select>
+        <label for="ajAgIn">Agente (digite parte do nome)</label><div id="ajAg" class="combo"></div>
         <div class="linha">
           <div><label for="ajData">Dia</label><input type="date" id="ajData"></div>
           <div><label for="ajPts">Pontos (+ soma, − desconta)</label><input type="number" id="ajPts" step="0.5" min="-20" max="20" inputmode="decimal" placeholder="ex.: 2 ou -1,5"></div>
@@ -155,6 +166,7 @@
         <p><b>Contestações:</b> pedidos dos agentes. Aceite (e dê pontos, se for o caso) ou recuse com uma resposta curta. O agente vê a resposta usando o código dele.</p>
         <p><b>Fechar mês:</b> só libera com a lista toda marcada. Depois de fechado, o mês não muda sozinho.</p>
         <p class="mut">Depois de qualquer ação, o site se atualiza sozinho em alguns minutos. Em “Histórico” você vê se já foi aplicado. Nunca escreva CID, diagnóstico ou atestado: o site é público.</p>
+        <p class="mut"><b>Ferramentas avançadas</b> (edição em lote de arquivos, só se precisar): <a href="cronograma_editor.html">Cronograma</a> · <a href="deteccao_editor.html">Detecções (colar JSON)</a> · <a href="home_editor.html">Página inicial</a> · <a href="pesos.html">Simular pesos</a> · <a href="resumo.html">Resumo do mês</a>.</p>
         <p class="mut">Dica: no celular, use “Adicionar à tela inicial” para instalar como aplicativo. O PIN só fica guardado enquanto o app está aberto.</p>
       </div>
     </div>
@@ -165,6 +177,7 @@
     </div>
   </section>
 </main>
+<div id="faixaEnvio" role="status" aria-live="polite" hidden></div>
 <div id="toast" role="status"></div>
 
 <script src="assets/validar.js"></script>

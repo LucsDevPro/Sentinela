@@ -4,7 +4,7 @@
 Cada suíte já usa porta livre e pasta temporária próprias, então não colidem. Tempo total ≈ o da mais lenta
 (em vez da soma). Em máquina fraca, use --jobs 1 ou 2: com a CPU disputada, testes de hover/animação oscilam.
 
-  python3 scripts/rodar_navegador.py                  # as três suítes, em paralelo
+  python3 scripts/rodar_navegador.py                  # as suítes, em paralelo
   python3 scripts/rodar_navegador.py --jobs 2         # no máximo 2 ao mesmo tempo
   python3 scripts/rodar_navegador.py cartinhas        # só as que casam com o filtro
   python3 scripts/rodar_navegador.py --rapido         # passa --rapido às suítes que aceitam (cartinhas)
@@ -21,6 +21,7 @@ SUITES = [  # (nome, arquivo, aceita --rapido)
     ("visual", "test_visual_navegador.py", False),
     ("cartinhas", "test_cartinhas_navegador.py", True),
     ("sessao10", "test_sessao10_navegador.py", False),
+    ("lancamentos", "test_lancamentos_navegador.py", False),
 ]
 
 

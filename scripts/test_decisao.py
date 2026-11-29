@@ -203,9 +203,34 @@ def teste_sugestoes():
     checar("Sugestões: nunca carrega CID/diagnóstico", "cid" not in json.dumps(itens).lower())
 
 
+def teste_ferias_pendentes():
+    """Detecção ainda PENDENTE: a coordenação confirma («Está certo»), recusa («Não é férias») ou ajusta as datas."""
+    pend = {"tipo": "possiveis_ferias", "id_agente": 85, "nome_agente": "Adriano Teste", "equipe": "Equipe 1",
+            "inicio": "26/10/2026", "fim": "06/11/2026", "duracao": 9, "status": "pendente", "motivo": None,
+            "revisao_classificacao_necessaria": True}
+    A, _, lerd = ambiente(extra_det=[dict(pend)])
+    ok, msg = A(**base(acao="ferias_confirmar", inicio="26/10/2026", fim="06/11/2026"))
+    e = [x for x in lerd() if x["inicio"] == "26/10/2026"][0]
+    checar("Pendente + «Está certo» vira férias confirmada, com quem validou",
+           ok and e["status"] == "confirmada" and e["motivo"] == "Férias" and e.get("validada_por") == "Maria" and "revisao_classificacao_necessaria" not in e, msg + str(e))
+    A, _, lerd = ambiente(extra_det=[dict(pend)])
+    ok, msg = A(**base(acao="ferias_nao", inicio="26/10/2026", fim="06/11/2026"))
+    st = sorted((x["inicio"], x["fim"], x["status"]) for x in lerd() if x["inicio"].endswith("/2026") and x["inicio"].startswith(("26/10", "27/10")))
+    checar("Pendente + «Não é férias» vira falta (a pendente some)", ok and ("26/10/2026", "06/11/2026", "falta") in st and not any(x["status"] == "pendente" for x in lerd()), msg + str(st))
+    A, _, lerd = ambiente(extra_det=[dict(pend)])
+    ok, msg = A(**base(acao="ferias_nao", inicio="30/10/2026", fim="06/11/2026"))
+    st = sorted((x["inicio"], x["fim"], x["status"]) for x in lerd() if x["inicio"].startswith(("26/10", "30/10")))
+    checar("«Não é férias» só em parte da pendente: o resto continua pendente", ok and ("26/10/2026", "29/10/2026", "pendente") in st and ("30/10/2026", "06/11/2026", "falta") in st, msg + str(st))
+    A, _, lerd = ambiente(extra_det=[dict(pend)])
+    ok, msg = A(**base(acao="ferias_ajustar", inicio="27/10/2026", fim="05/11/2026"))
+    st = [(x["inicio"], x["fim"], x["status"]) for x in lerd() if x["inicio"].startswith(("26/10", "27/10"))]
+    checar("Ajustar datas de uma pendente a substitui por férias confirmada nas novas datas", ok and st == [("27/10/2026", "05/11/2026", "confirmada")], msg + str(st))
+
+
 if __name__ == "__main__":
     teste_lancamentos()
     teste_decisoes_de_ferias()
+    teste_ferias_pendentes()
     teste_meio_turno_no_motor()
     teste_sugestoes()
     print()

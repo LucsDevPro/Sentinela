@@ -27,7 +27,8 @@
         {% else %}<p class="table-hint">Todas as áreas do mês anterior foram visitadas.</p>{% endfor %}</div>
       <div class="at-col"><h4>Detecções pendentes ({{ atencao.pendentes|length }})</h4>
         {% for d in atencao.pendentes %}<div class="at-item"><b>{{ d.agente }}</b> <span class="at-meta">{{ d.tipo }} · {{ d.periodo }}</span></div>
-        {% else %}<p class="table-hint">Nada aguardando confirmação.</p>{% endfor %}</div>
+        {% else %}<p class="table-hint">Nada aguardando confirmação.</p>{% endfor %}
+        {% if atencao.pendentes %}<a class="at-acao" href="{{ lancamentos_href }}#ferias">Decidir agora →</a>{% endif %}</div>
     </div>
   </details>
   {% endif %}

@@ -129,10 +129,7 @@ header h1 span { color: #2BA8E8; font-weight: 600; }
 .menu-grupo { padding: 4px 0 8px; }
 .menu-grupo + .menu-grupo { border-top: 1px solid var(--border-soft); padding-top: 10px; }
 .menu-titulo { font-size: .68rem; letter-spacing: .09em; text-transform: uppercase; font-weight: 700; color: var(--text3); padding: 2px 12px 6px; }
-details.menu-coord > summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
-details.menu-coord > summary::-webkit-details-marker { display: none; }
-details.menu-coord > summary::after { content: "▸"; font-size: .8rem; transition: transform .15s; }
-details.menu-coord[open] > summary::after { transform: rotate(90deg); }
+.menu-cont { min-width: 1.5em; padding: 0 6px; border-radius: 99px; background: var(--red, #c0392b); color: #fff; font-size: .75rem; font-weight: 700; text-align: center; }
 .nav-tab, .menu-link { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; text-align: left; box-sizing: border-box;
   padding: 9px 12px; margin: 1px 0; border: 0; border-left: 3px solid transparent; border-radius: 8px; background: transparent;
   font: inherit; font-size: .88rem; font-weight: 600; color: var(--text2); cursor: pointer; text-decoration: none; transition: color .15s, background .15s; }
@@ -686,3 +683,5 @@ body{background:radial-gradient(ellipse at 50% -18%,rgba(33,105,167,.08),transpa
 
 /* Painéis recolhíveis nunca ficam mais largos que a tela: a rolagem fica dentro do .table-wrap (antes a tabela de férias/atestado empurrava a página para o lado no celular) */
 .painel, .painel > .p-corpo { min-width: 0; max-width: 100%; box-sizing: border-box; }
+
+.at-acao { display: inline-block; margin-top: 8px; font-weight: 700; font-size: .85rem; }
