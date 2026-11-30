@@ -404,6 +404,7 @@ const presentationToggle = document.getElementById('togglePresentationMode');
 if (presentationToggle) {
   presentationToggle.addEventListener('change', () => {
     document.body.classList.toggle('modo-apresentacao', presentationToggle.checked);
+    if (window.atualizarGraficosApresentacao) window.atualizarGraficosApresentacao();
   });
 }
 function buildGenericFilters(section) {

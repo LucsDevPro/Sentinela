@@ -1,5 +1,8 @@
 # Registro de decisões (mais recente primeiro)
 
+## 29/11/2026 (7) — Modo apresentação também esconde nomes nos gráficos
+- Bug: o gráfico «% de Visitas Rápidas por Agente» (e os demais de barras por agente: Custos, Ranking, Pendências, Ausências) continuava mostrando nomes, porque o nome é desenhado no canvas e o blur em CSS não alcança. Agora o plugin `anonimo` (`assets/tema.js`) troca os rótulos por «Agente N» nos gráficos com `indexAxis: 'y'` (inclusive no tooltip) e restaura ao desligar; `bootstrap.js` chama `atualizarGraficosApresentacao()` no toggle. Teste em `test_visual_navegador.py`. `sw.js` v9.
+
 ## 29/11/2026 (6) — Hall da Glória: cartinhas flutuando
 - `assets/album.css` (final): cada cartinha (`.slot .c-conj`) sobe e desce devagar (6–14 px) com leve inclinação (±0,35°), ritmo e fase diferentes por posição (nth-child) e maior no pódio; a sombra no chão (`.slot::after`) encolhe quando a carta sobe. Usa `translate`/`rotate` (não conflita com o `transform` do pódio nem com o tilt do mouse), pausa no hover, e fica desligado em «reduzir movimento», na impressão e no recorte (`body.imp-recorte`). `sw.js` v8.
 

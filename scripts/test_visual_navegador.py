@@ -106,7 +106,14 @@ with sync_playwright() as p:
         pg.click("text=Planilha (CSV")
     t2 = open(d2.value.path(), "rb").read().decode("utf-8")
     checar("modo apresentação: CSV sai sem nomes", nome1 not in t2 and "Agente 1" in t2)
+    # gráficos de barras por agente (canvas: o CSS não borra) trocam os nomes por «Agente N» e voltam ao desligar
+    rot = "Object.values(Chart.instances).filter(c => c.options.indexAxis === 'y').map(c => c.data.labels)"
+    ligado = pg.evaluate(rot)
+    checar("modo apresentação: gráficos por agente (ex.: % de Visitas Rápidas) mostram «Agente N», sem nomes",
+           len(ligado) >= 2 and all(all(str(x).startswith("Agente ") for x in l) for l in ligado), str(ligado[:1])[:120])
     pg.uncheck("#togglePresentationMode")
+    desl = pg.evaluate(rot)
+    checar("ao desligar o modo, os gráficos voltam a mostrar os nomes", any(not str(x).startswith("Agente ") for l in desl for x in l))
 
     # ---- tela de reunião
     pr = ctx.new_page(); errp = []; pr.on("pageerror", lambda e: errp.append(str(e)))

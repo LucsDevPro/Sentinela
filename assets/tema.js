@@ -137,10 +137,26 @@
     }
   };
 
+  /* Modo apresentação: nos gráficos de barras horizontais (um agente por barra) troca os nomes por «Agente N» — o CSS não alcança texto desenhado no canvas.
+     Guarda os nomes originais no próprio gráfico e os devolve ao desligar. O tooltip usa os mesmos rótulos. */
+  var pluginAnonimo = {
+    id: 'anonimo',
+    beforeUpdate: function (ch) {
+      if (!ch.options || ch.options.indexAxis !== 'y' || !ch.data || !ch.data.labels) return;
+      var on = document.body.classList.contains('modo-apresentacao');
+      if (on && !ch.$nomes) { ch.$nomes = ch.data.labels.slice(); ch.data.labels = ch.$nomes.map(function (_, i) { return 'Agente ' + (i + 1); }); }
+      else if (!on && ch.$nomes) { ch.data.labels = ch.$nomes; ch.$nomes = null; }
+    }
+  };
+  window.atualizarGraficosApresentacao = function () {   // chamado ao ligar/desligar o modo
+    if (!window.Chart || !Chart.instances) return;
+    Object.keys(Chart.instances).forEach(function (k) { try { Chart.instances[k].update('none'); } catch (e) {} });
+  };
+
   var registrado = false;
   function padroes() {
     if (!window.Chart) return;
-    if (!registrado) { Chart.register(pluginValores, pluginCentro); registrado = true; }
+    if (!registrado) { Chart.register(pluginValores, pluginCentro, pluginAnonimo); registrado = true; }
     var D = Chart.defaults, txt = css('--text2', '#455879'), grade = css('--grid', 'rgba(69,88,121,0.16)');
     D.font.family = "'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
     D.color = txt; D.borderColor = grade;
