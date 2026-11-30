@@ -16,7 +16,7 @@
   </div>
 
   {% if atencao and atencao.total %}
-  <details class="atencao" id="quadroAtencao" open>
+  <details class="atencao" id="quadroAtencao">
     <summary><h3>⚠️ O que pede atenção ({{ atencao.total }})</h3></summary>
     <div class="at-grid">
       <div class="at-col"><h4>Agentes que caíram de nível ({{ atencao.quedas|length }})</h4>

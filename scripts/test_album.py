@@ -173,7 +173,7 @@ checar("raio premium: a Lendária recebe raios, arcos e clarão e a Elite só ra
        and ".carta.t-elite .c-estrelas" in cc and ".carta.b-100.top1 .c-estrelas" in cc and ".carta.b-100.top3 .c-estrelas" in cc)
 checar("raios, arcos e clarão são absolutos dentro do cartão (a regra `.carta > *` não pode pô-los no fluxo)",
        ".carta > .c-estrelas,\n.carta > .c-arcos,\n.carta > .c-flash { position: absolute; }" in cc)
-checar("rodapé do cartão do 1º mês cabe no escudo (texto curto «1º mês», não «sem mês anterior»)", "' 1º mês'" in cj and "sem mês anterior" not in cj and "replace('1º mês'" in ler("assets/album.js"))
+checar("rodapé do cartão do 1º mês cabe no escudo (texto curto «1º mês», não «sem mês anterior»)", "' 1º mês'" in cj and "sem mês anterior" not in cj and "1º mês/" in ler("assets/album.js"))
 checar("compactação: o conteúdo do cartão cabe nos 392 px (estatísticas, nome e foto menores que no refinamento)", ".carta .c-foto { width: 108px; height: 108px;" in cc and ".c-stats > div { padding: 4px 9px;" in cc)
 
 print()

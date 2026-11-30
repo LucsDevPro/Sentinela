@@ -685,3 +685,8 @@ body{background:radial-gradient(ellipse at 50% -18%,rgba(33,105,167,.08),transpa
 .painel, .painel > .p-corpo { min-width: 0; max-width: 100%; box-sizing: border-box; }
 
 .at-acao { display: inline-block; margin-top: 8px; font-weight: 700; font-size: .85rem; }
+
+/* «O que pede atenção»: começa recolhido (clique para abrir); seta indica que expande; no modo apresentação os nomes ficam borrados */
+.atencao > summary::before { content: "▸"; display: inline-block; margin-right: 6px; transition: transform .15s; }
+.atencao[open] > summary::before { transform: rotate(90deg); }
+body.modo-apresentacao .atencao .at-item b { filter: blur(6px); }

@@ -1,5 +1,8 @@
 # Registro de decisões (mais recente primeiro)
 
+## 30/11/2026 (3) — «O que pede atenção» começa recolhido
+- O quadro da home (`visao_geral.html`) deixa de abrir sozinho: mostra só o título com a contagem e uma seta; um clique abre. No modo apresentação os nomes de agentes dentro dele ficam borrados.
+
 ## 30/11/2026 (2) — Hall da Glória premium
 - Rodapé da carta com `padding: 0 9%` (os cantos do escudo cortavam «5 meses») e «NOTA» sem encostar. Cabeçalho cerimonial (título dourado, fio com losango, subtítulo serifado); fundo com luz de palco e granulação (só escuro); barra de filtros enxuta e **fixa** ≥ 900 px com os níveis dentro; aviso das fotos movido para «Mais ações»; pódio com feixe de luz e degraus numerados; grade em **seções por nível** (`.grupo`, cabeçalho na cor do nível); inclinação 3D com reflexo (só mouse, `assets/album.js` no fim); entrada em sequência (pódio primeiro, depois a grade); celular: pódio em carrossel com encaixe e grade em 2 colunas. Tudo desligado em «reduzir movimento», impressão e recorte. `sw.js` v13. Obs.: sem testes novos específicos; as 4 suítes de navegador passaram.
 
