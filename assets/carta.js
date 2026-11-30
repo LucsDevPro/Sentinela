@@ -48,7 +48,7 @@
   /* EVO compara notas LIMITADAS A 100: a nota bruta passa de 100 (ex.: 100,3 / 107,9 / 109,3) e o que sobra acima do teto é bônus, não oscilação. */
   var TETO = function (v) { return Math.min(100, v); };
   /* PONTUALIDADE (PON, substitui a CON em 29/11/2026): quantos turnos trabalhados tiveram horário fora do padrão (início da manhã/tarde tarde demais ou fim da manhã/tarde cedo demais).
-     PON = 100 − 100 × ocorrências ÷ turnos trabalhados (2 por dia trabalhado). As ocorrências saem do `detalhe` do mês (critério, quantidade, peso, pontos); sem detalhe, estima pelos pontos
+     PON = 100 − 100 × ocorrências ÷ marcações de horário (4 por dia trabalhado: início e fim da manhã e da tarde). As ocorrências saem do `detalhe` do mês (critério, quantidade, peso, pontos); sem detalhe, estima pelos pontos
      perdidos (peso 0,3). Sem dia trabalhado, 99. */
   var PADRAO_HORARIO = /^(Início manhã após|Fim manhã antes|Início tarde após|Fim tarde antes)/;
   function ocorrenciasHorario(m) {
@@ -56,7 +56,7 @@
     return (m.perdas || []).reduce(function (t, x) { return t + (PADRAO_HORARIO.test(x.c) ? Math.abs(x.p) / 0.3 : 0); }, 0);
   }
   function pontualidade(meses) {
-    var oc = 0, tn = 0; meses.forEach(function (m) { oc += ocorrenciasHorario(m); tn += (m.trab || 0) * 2; });
+    var oc = 0, tn = 0; meses.forEach(function (m) { oc += ocorrenciasHorario(m); tn += (m.trab || 0) * 4; });
     return tn ? Math.max(0, Math.min(99, Math.round(100 - 100 * oc / tn))) : 99;
   }
   var BANDA = 20;   // distância máxima entre a nota e cada medida do cartão
