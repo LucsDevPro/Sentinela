@@ -323,3 +323,17 @@ body.modo-apresentacao .aviso-fotos{display:none}
 @media (max-width:640px){.mais{grid-column:1 / -1}.mais .menu{left:0;right:0;min-width:0}}
 @media print{.mais{display:none!important}}
 .mais .menu .tg{flex-direction:row;align-items:center;gap:10px;text-transform:none;letter-spacing:0;font-size:.88rem;font-weight:400;color:var(--mut)}
+
+/* ===== Cartinhas flutuando (29/11/2026): sobem e descem devagar, levemente inclinadas, cada uma no seu ritmo; a sombra no chão encolhe quando a carta sobe.
+   Usa as propriedades `translate`/`rotate` (independentes do `transform` do pódio e do tilt do mouse) e fica desligado em «reduzir movimento», na impressão e no recorte. */
+@keyframes flutua{0%,100%{translate:0 0;rotate:-.35deg}50%{translate:0 calc(var(--amp,8px)*-1);rotate:.35deg}}
+@keyframes flutua-sombra{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.8);opacity:.55}}
+@media (prefers-reduced-motion:no-preference){
+  .slot:not(.slot-esq) .c-conj{animation:flutua var(--dur,5.2s) ease-in-out var(--atraso,0s) infinite;will-change:translate,rotate}
+  .slot::after{animation:flutua-sombra var(--dur,5.2s) ease-in-out var(--atraso,0s) infinite}
+  .slot:nth-child(4n+1){--dur:5.2s;--atraso:-.4s} .slot:nth-child(4n+2){--dur:6s;--atraso:-2.1s} .slot:nth-child(4n+3){--dur:5.6s;--atraso:-3.3s} .slot:nth-child(4n){--dur:6.4s;--atraso:-1.2s}
+  .podio .slot.p1{--amp:14px;--dur:6s;--atraso:0s} .podio .slot.p2{--amp:10px;--dur:5.4s;--atraso:-1.8s} .podio .slot.p3{--amp:10px;--dur:5.8s;--atraso:-3.4s}
+  .slot:hover .c-conj,.slot:focus-visible .c-conj{animation-play-state:paused}
+}
+@media print{.slot .c-conj,.slot::after{animation:none!important}}
+body.imp-recorte .slot .c-conj,body.imp-recorte .slot::after{animation:none!important}

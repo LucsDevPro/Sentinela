@@ -1,5 +1,8 @@
 # Registro de decisões (mais recente primeiro)
 
+## 29/11/2026 (6) — Hall da Glória: cartinhas flutuando
+- `assets/album.css` (final): cada cartinha (`.slot .c-conj`) sobe e desce devagar (6–14 px) com leve inclinação (±0,35°), ritmo e fase diferentes por posição (nth-child) e maior no pódio; a sombra no chão (`.slot::after`) encolhe quando a carta sobe. Usa `translate`/`rotate` (não conflita com o `transform` do pódio nem com o tilt do mouse), pausa no hover, e fica desligado em «reduzir movimento», na impressão e no recorte (`body.imp-recorte`). `sw.js` v8.
+
 ## 29/11/2026 (5) — Cartinha: CON e EVO comparam notas limitadas a 100
 - Bug: o top 3 aparecia com CON 79. A nota bruta passa de 100 (ex.: Suely 100,3 / 107,9 / 109,3) e o desvio-padrão desses bônus virava «inconsistência» (CON ≈ 80); o piso da banda (nota − 20) mostrava 79. Agora `medidas` e `anual` em `assets/carta.js` aplicam `TETO` (100) às notas antes do desvio (CON) e da variação (EVO): quem tira 100 todo mês tem CON 99. Quem oscila de verdade (ex.: 106,5 → 84,0) continua com CON baixo. `sw.js` v7.
 
