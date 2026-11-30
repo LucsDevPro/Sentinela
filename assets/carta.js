@@ -45,6 +45,9 @@
     if (id == null || !u || u.pontos == null || u.pontos < 99.95) return u ? u.pos : null;
     return mapaPos(u.mes)[String(id)] || u.pos;
   }
+  /* CON/EVO comparam notas LIMITADAS A 100: a nota bruta passa de 100 (ex.: 100,3 / 107,9 / 109,3) e o que sobra acima do teto é bônus, não oscilação. Sem o teto,
+     quem tirou 100 todo mês levava CON ~80 (e o piso da banda o mostrava como 79). */
+  var TETO = function (v) { return Math.min(100, v); };
   var BANDA = 20;   // distância máxima entre a nota e cada medida do cartão
   function medidas(ms, id) {
     var u = ms[ms.length - 1]; if (!u || u.pontos == null) return null;
@@ -53,9 +56,9 @@
     var notas = ms.map(function (m) { return m.pontos; }).filter(function (v) { return v != null; });
     var media = notas.reduce(function (t, v) { return t + v; }, 0) / notas.length;
     // Consistência: desvio-padrão das notas dos TRÊS ÚLTIMOS meses do período mostrado (hoje, agosto a outubro; acompanha o mês escolhido). Quanto menor a variação, maior o CON (máx. 99).
-    var rec = notas.slice(-3), mrec = rec.reduce(function (t, v) { return t + v; }, 0) / rec.length;
+    var rec = notas.slice(-3).map(TETO), mrec = rec.reduce(function (t, v) { return t + v; }, 0) / rec.length;
     var dp = rec.length > 1 ? Math.sqrt(rec.reduce(function (t, v) { return t + Math.pow(v - mrec, 2); }, 0) / rec.length) : 0;
-    var delta = ant && ant.pontos != null ? u.pontos - ant.pontos : null;
+    var delta = ant && ant.pontos != null ? TETO(u.pontos) - TETO(ant.pontos) : null;
     /* COERÊNCIA COM A NOTA: as seis medidas nunca ficam mais de BANDA pontos longe da nota do cartão (um 100 não tem medida 50; um 40 não tem medida 95).
        Antes disso as definições já acompanham a nota: EVO parte da nota (não de 50) e POS usa o lugar pela nota (empate em 100 = mesmo lugar). */
     var nr = cl(u.pontos), gb = function (v) { return Math.max(Math.max(0, nr - BANDA), Math.min(Math.min(99, nr + BANDA), v)); };
@@ -389,9 +392,9 @@
       if (ms.length < minMeses) return;
       var soma = function (c) { return ms.reduce(function (t, m) { return t + (m[c] || 0); }, 0); }, notas = ms.map(function (m) { return m.pontos; });
       var media = Math.round(notas.reduce(function (t, n) { return t + n; }, 0) / notas.length * 10) / 10;
-      var rec = notas.slice(-3), mr = rec.reduce(function (t, n) { return t + n; }, 0) / rec.length;
+      var rec = notas.slice(-3).map(TETO), mr = rec.reduce(function (t, n) { return t + n; }, 0) / rec.length;
       var dp = rec.length > 1 ? Math.sqrt(rec.reduce(function (t, n) { return t + Math.pow(n - mr, 2); }, 0) / rec.length) : 0;
-      var evo = notas.length > 1 ? cl(media + 5 * (notas[notas.length - 1] - notas[notas.length - 2])) : cl(media);
+      var evo = notas.length > 1 ? cl(media + 5 * (TETO(notas[notas.length - 1]) - TETO(notas[notas.length - 2]))) : cl(media);
       var u = { mes: 'Média', pontos: media, trab: soma('trab'), esp: soma('esp'), turnos_sem: soma('turnos_sem'), con: cl(100 - 5 * dp), evo: evo, pos: 0, total: 0, n: ms.length };
       u.meses = ms;   // os meses reais que compõem a média: o detalhamento do «Melhor do ano» sai deles (só leitura; a fórmula acima não muda)
       lista.push({ x: x, ms: [u], u: u, meses: ms });

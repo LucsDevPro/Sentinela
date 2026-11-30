@@ -1,5 +1,8 @@
 # Registro de decisões (mais recente primeiro)
 
+## 29/11/2026 (5) — Cartinha: CON e EVO comparam notas limitadas a 100
+- Bug: o top 3 aparecia com CON 79. A nota bruta passa de 100 (ex.: Suely 100,3 / 107,9 / 109,3) e o desvio-padrão desses bônus virava «inconsistência» (CON ≈ 80); o piso da banda (nota − 20) mostrava 79. Agora `medidas` e `anual` em `assets/carta.js` aplicam `TETO` (100) às notas antes do desvio (CON) e da variação (EVO): quem tira 100 todo mês tem CON 99. Quem oscila de verdade (ex.: 106,5 → 84,0) continua com CON baixo. `sw.js` v7.
+
 ## 29/11/2026 (4) — «Dias sem trabalho» por agente, com botões prontos
 - Pedido: a coordenação precisa ver, por agente, os dias sem lançamento nem visita no e-Visita (só o que NÃO é evento coletivo: chuva, reunião, feriado, férias detectadas e cronograma já saem da lista) e classificar sem digitar. Aba `validar.html` → Dias sem trabalho: um cartão por agente, uma linha por período (dias seguidos com o mesmo turno; fim de semana no meio não quebra). Botões: **Atestado** (= ausência justificada, sem CID), **Folga**, **Falta**, «Ajustar dias…»; em dia de só um turno viram «Meia atestado/Meia folga» com o turno já preenchido; «Todos Atestado/Folga/Falta» por agente (com confirmação). Envio com um toque + «Desfazer». Filtros por nome/equipe/ordem; contador da aba = períodos pendentes. Celular: botões em 2 colunas, ≥ 48 px. `sw.js` CASCA v5. Teste: `test_lancamentos_navegador.py`.
 
