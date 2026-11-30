@@ -100,3 +100,11 @@ header.topo .tema-btn + a{margin-left:0}
   button.pri-leve{background:var(--info-bg);color:var(--info);border-color:var(--info)} button.link-btn{background:transparent;border-style:dashed;color:var(--mut);font-weight:400}
   .ag-dias .todos{border-top:1px dashed var(--bd);margin-top:12px;padding-top:10px;align-items:center} .ag-dias .todos .mut{flex:1 1 100%} .ag-dias .todos button{flex:1 1 120px}
   @media (max-width:520px){ .botoes-prontos{grid-template-columns:repeat(2,minmax(0,1fr))} .botoes-prontos button{min-height:52px;font-size:1.02rem} }
+
+  /* tela inteira: ocupa a largura disponível e distribui as listas em colunas conforme a resolução */
+  main{max-width:none;padding:16px clamp(12px,2.5vw,40px)}
+  header.topo .marca{max-width:none;padding:0 clamp(0px,2.5vw,40px)}
+  #listaPend,#listaFerias,#listaDias{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:0 14px;align-items:start}
+  #listaPend>*,#listaFerias>*,#listaDias>*{min-width:0}
+  @media (min-width:900px){ .abas{overflow:visible} .abas button{flex:0 1 auto;min-width:130px} .dias-filtros{max-width:900px} #buscaFerias{max-width:420px} }
+  @media (min-width:1600px){ body{font-size:17px} }
