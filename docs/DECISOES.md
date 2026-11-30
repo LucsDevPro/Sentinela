@@ -1,5 +1,8 @@
 # Registro de decisões (mais recente primeiro)
 
+## 29/11/2026 (8) — Cartinha: PON (pontualidade) substitui CON (consistência)
+- Pedido da coordenação. PON = 100 − 100 × (turnos com horário fora do padrão ÷ turnos trabalhados, 2 por dia): conta as ocorrências de «Início manhã após 08h30», «Fim manhã antes de 10h00», «Início tarde após 14h30» e «Fim tarde antes de 16h00» do `detalhe` do mês (fallback pelos pontos perdidos ÷ 0,3). Na carta «Média», usa todos os meses. Máx. 99; sem dia trabalhado = 99; segue a banda de ±20 da nota. Código: `pontualidade` em `assets/carta.js`; legenda em `assets/agente.js`. Ordem das medidas igual (ASS, TUR, PON, EVO, POS, MED). `sw.js` v10.
+
 ## 29/11/2026 (7) — Modo apresentação também esconde nomes nos gráficos
 - Bug: o gráfico «% de Visitas Rápidas por Agente» (e os demais de barras por agente: Custos, Ranking, Pendências, Ausências) continuava mostrando nomes, porque o nome é desenhado no canvas e o blur em CSS não alcança. Agora o plugin `anonimo` (`assets/tema.js`) troca os rótulos por «Agente N» nos gráficos com `indexAxis: 'y'` (inclusive no tooltip) e restaura ao desligar; `bootstrap.js` chama `atualizarGraficosApresentacao()` no toggle. Teste em `test_visual_navegador.py`. `sw.js` v9.
 

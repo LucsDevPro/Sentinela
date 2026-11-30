@@ -5,7 +5,7 @@
   var CID = 0, REG = {};
   var f1 = function (n) { return Number(n).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); };
   var SV = function (n) { return '<svg class="ico" aria-hidden="true"><use href="#i-' + n + '"/></svg>'; };
-  var NOMES = { ASS: 'Assiduidade', TUR: 'Turnos cobertos', CON: 'Consistência', EVO: 'Evolução', POS: 'Posição', MED: 'Média dos meses' };
+  var NOMES = { ASS: 'Assiduidade', TUR: 'Turnos cobertos', PON: 'Pontualidade', EVO: 'Evolução', POS: 'Posição', MED: 'Média dos meses' };
   /* Nota "bruta": até 18/11/2026 a nota oficial era limitada a 100 (meses congelados antes disso ainda trazem 100); aqui se recalcula 100 + critérios (ex.: 110,6) para quem está em 100. Sem teto, a nota oficial já é a real.
      Entre quem está no teto, o ranking do cartão e do álbum ordena pela bruta (depois a média dos meses anteriores, depois a posição oficial). */
   var r1 = function (n) { return Math.round(n * 10) / 10; };
@@ -45,9 +45,20 @@
     if (id == null || !u || u.pontos == null || u.pontos < 99.95) return u ? u.pos : null;
     return mapaPos(u.mes)[String(id)] || u.pos;
   }
-  /* CON/EVO comparam notas LIMITADAS A 100: a nota bruta passa de 100 (ex.: 100,3 / 107,9 / 109,3) e o que sobra acima do teto é bônus, não oscilação. Sem o teto,
-     quem tirou 100 todo mês levava CON ~80 (e o piso da banda o mostrava como 79). */
+  /* EVO compara notas LIMITADAS A 100: a nota bruta passa de 100 (ex.: 100,3 / 107,9 / 109,3) e o que sobra acima do teto é bônus, não oscilação. */
   var TETO = function (v) { return Math.min(100, v); };
+  /* PONTUALIDADE (PON, substitui a CON em 29/11/2026): quantos turnos trabalhados tiveram horário fora do padrão (início da manhã/tarde tarde demais ou fim da manhã/tarde cedo demais).
+     PON = 100 − 100 × ocorrências ÷ turnos trabalhados (2 por dia trabalhado). As ocorrências saem do `detalhe` do mês (critério, quantidade, peso, pontos); sem detalhe, estima pelos pontos
+     perdidos (peso 0,3). Sem dia trabalhado, 99. */
+  var PADRAO_HORARIO = /^(Início manhã após|Fim manhã antes|Início tarde após|Fim tarde antes)/;
+  function ocorrenciasHorario(m) {
+    if (m.detalhe && m.detalhe.length) return m.detalhe.reduce(function (t, x) { return t + (PADRAO_HORARIO.test(x[0]) ? (x[1] || 0) : 0); }, 0);
+    return (m.perdas || []).reduce(function (t, x) { return t + (PADRAO_HORARIO.test(x.c) ? Math.abs(x.p) / 0.3 : 0); }, 0);
+  }
+  function pontualidade(meses) {
+    var oc = 0, tn = 0; meses.forEach(function (m) { oc += ocorrenciasHorario(m); tn += (m.trab || 0) * 2; });
+    return tn ? Math.max(0, Math.min(99, Math.round(100 - 100 * oc / tn))) : 99;
+  }
   var BANDA = 20;   // distância máxima entre a nota e cada medida do cartão
   function medidas(ms, id) {
     var u = ms[ms.length - 1]; if (!u || u.pontos == null) return null;
@@ -55,15 +66,12 @@
     var cl = function (v) { return Math.max(0, Math.min(99, Math.round(v))); };
     var notas = ms.map(function (m) { return m.pontos; }).filter(function (v) { return v != null; });
     var media = notas.reduce(function (t, v) { return t + v; }, 0) / notas.length;
-    // Consistência: desvio-padrão das notas dos TRÊS ÚLTIMOS meses do período mostrado (hoje, agosto a outubro; acompanha o mês escolhido). Quanto menor a variação, maior o CON (máx. 99).
-    var rec = notas.slice(-3).map(TETO), mrec = rec.reduce(function (t, v) { return t + v; }, 0) / rec.length;
-    var dp = rec.length > 1 ? Math.sqrt(rec.reduce(function (t, v) { return t + Math.pow(v - mrec, 2); }, 0) / rec.length) : 0;
     var delta = ant && ant.pontos != null ? TETO(u.pontos) - TETO(ant.pontos) : null;
     /* COERÊNCIA COM A NOTA: as seis medidas nunca ficam mais de BANDA pontos longe da nota do cartão (um 100 não tem medida 50; um 40 não tem medida 95).
        Antes disso as definições já acompanham a nota: EVO parte da nota (não de 50) e POS usa o lugar pela nota (empate em 100 = mesmo lugar). */
     var nr = cl(u.pontos), gb = function (v) { return Math.max(Math.max(0, nr - BANDA), Math.min(Math.min(99, nr + BANDA), v)); };
     var st = [['ASS', u.esp ? cl(u.trab / u.esp * 100) : 0], ['TUR', u.esp ? cl(100 - (u.turnos_sem || 0) / (u.esp * 2) * 100) : 0],
-      ['CON', u.con != null ? u.con : cl(100 - 5 * dp)], ['EVO', u.evo != null ? u.evo : delta == null ? cl(u.pontos) : cl(u.pontos + 5 * delta)],
+      ['PON', u.pon != null ? u.pon : pontualidade([u])], ['EVO', u.evo != null ? u.evo : delta == null ? cl(u.pontos) : cl(u.pontos + 5 * delta)],
       ['POS', u.total > 1 ? cl((u.total - posPorNota(u, id)) / (u.total - 1) * 100) : 99], ['MED', cl(media)]].map(function (x) { return [x[0], gb(x[1])]; });
     // Escala única, pela nota ARREDONDADA (a que aparece no cartão): a cor do cartão e a borda seguem a mesma faixa.
     // Sete níveis + Ferro (22/11/2026): LENDÁRIA = só o TOP 3 com nota ≥ 100 (raios dourados) | demais ≥ 100 = ELITE (ametista) | 90-99 PLATINA (ciano) | 80-89 OURO | 70-79 PRATA | 60-69 BRONZE | 30-59 AÇO | abaixo de 30 FERRO.
@@ -392,10 +400,8 @@
       if (ms.length < minMeses) return;
       var soma = function (c) { return ms.reduce(function (t, m) { return t + (m[c] || 0); }, 0); }, notas = ms.map(function (m) { return m.pontos; });
       var media = Math.round(notas.reduce(function (t, n) { return t + n; }, 0) / notas.length * 10) / 10;
-      var rec = notas.slice(-3).map(TETO), mr = rec.reduce(function (t, n) { return t + n; }, 0) / rec.length;
-      var dp = rec.length > 1 ? Math.sqrt(rec.reduce(function (t, n) { return t + Math.pow(n - mr, 2); }, 0) / rec.length) : 0;
       var evo = notas.length > 1 ? cl(media + 5 * (TETO(notas[notas.length - 1]) - TETO(notas[notas.length - 2]))) : cl(media);
-      var u = { mes: 'Média', pontos: media, trab: soma('trab'), esp: soma('esp'), turnos_sem: soma('turnos_sem'), con: cl(100 - 5 * dp), evo: evo, pos: 0, total: 0, n: ms.length };
+      var u = { mes: 'Média', pontos: media, trab: soma('trab'), esp: soma('esp'), turnos_sem: soma('turnos_sem'), pon: pontualidade(ms), evo: evo, pos: 0, total: 0, n: ms.length };
       u.meses = ms;   // os meses reais que compõem a média: o detalhamento do «Melhor do ano» sai deles (só leitura; a fórmula acima não muda)
       lista.push({ x: x, ms: [u], u: u, meses: ms });
     });
