@@ -88,7 +88,7 @@ else {
   $('bResumo').onclick = () => { const m = $('fMes').value; location.href = 'resumo.html' + (m && m !== ANO ? '?mes=' + encodeURIComponent(m) : ''); };   // «Melhor do ano»: abre o mês mais recente
   $('bReuniao').onclick = () => { const m = $('fMes').value; location.href = 'projecao.html' + (m && m !== ANO ? '?mes=' + encodeURIComponent(m) : '') + '#cartinhas'; };
   // ---- Preguiça: materializa as cartinhas adiadas quando chegam perto da tela ----
-  const ADIAR_APOS = 12, MARGEM = '900px 0px';
+  const ADIAR_APOS = 12, MARGEM = '1500px 0px';
   const Preguica = window.Preguica = (() => {
     const fila = new Map(); let io = null;
     const abrir = el => { const f = fila.get(el.dataset.k); if (!f) return; fila.delete(el.dataset.k); if (io) io.unobserve(el);

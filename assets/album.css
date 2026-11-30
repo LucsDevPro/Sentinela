@@ -337,3 +337,18 @@ body.modo-apresentacao .aviso-fotos{display:none}
 }
 @media print{.slot .c-conj,.slot::after{animation:none!important}}
 body.imp-recorte .slot .c-conj,body.imp-recorte .slot::after{animation:none!important}
+
+/* ===== 29/11/2026: esqueleto com cara de cartinha + filtros do celular ===== */
+/* carregando: silhueta de cartão (foto redonda, nome e seis medidas) em vez de um retângulo liso */
+.slot-esq::before{content:"";position:absolute;left:50%;top:21%;width:92px;height:92px;margin-left:-46px;border-radius:50%;background:rgba(255,255,255,.1);box-shadow:0 0 0 4px rgba(255,255,255,.06)}
+.slot-esq::after{content:"";position:absolute;left:12%;right:12%;top:58%;bottom:10%;border-radius:8px;
+  background:
+    linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.12)) 50% 0/46% 12px no-repeat,
+    repeating-linear-gradient(180deg,rgba(255,255,255,.09) 0 22px,transparent 22px 34px) 0 30px/100% calc(100% - 30px) no-repeat}
+@media (max-width:480px){
+  /* Mês em linha cheia (o nome do período é longo e aparecia cortado); equipe e busca lado a lado; «Mais ações» em linha cheia */
+  .barra>label:first-child,.barra>.mais{grid-column:1/-1}
+  .barra>label:first-child select{text-overflow:ellipsis}
+  /* nível: rolagem horizontal com esmaecido na borda direita, para mostrar que continua */
+  .niveis{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+}

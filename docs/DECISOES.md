@@ -1,5 +1,8 @@
 # Registro de decisões (mais recente primeiro)
 
+## 29/11/2026 (9) — Hall da Glória: esqueleto das cartas e filtros no celular
+- `assets/album.css`/`album.js`: o esqueleto das cartinhas adiadas ganhou silhueta de cartão (foto redonda, nome e seis medidas) e o carregamento sob demanda começa 1500 px antes (era 900), então quase nunca aparece ao rolar. No celular (≤ 480 px): «Mês» em linha cheia (o texto vinha cortado), «Equipe» e «Buscar» lado a lado, «Mais ações» em linha cheia; as pílulas de nível rolam na horizontal com esmaecido na borda. `sw.js` v11.
+
 ## 29/11/2026 (8) — Cartinha: PON (pontualidade) substitui CON (consistência)
 - Pedido da coordenação. PON = 100 − 100 × (ocorrências de horário fora do padrão ÷ marcações, 4 por dia trabalhado: início e fim de manhã e tarde — com 2 por dia a mediana dos agentes caía para ~34 e o top 3 encostava no piso da banda): conta as ocorrências de «Início manhã após 08h30», «Fim manhã antes de 10h00», «Início tarde após 14h30» e «Fim tarde antes de 16h00» do `detalhe` do mês (fallback pelos pontos perdidos ÷ 0,3). Na carta «Média», usa todos os meses. Máx. 99; sem dia trabalhado = 99; segue a banda de ±20 da nota. Código: `pontualidade` em `assets/carta.js`; legenda em `assets/agente.js`. Ordem das medidas igual (ASS, TUR, PON, EVO, POS, MED). `sw.js` v10.
 
