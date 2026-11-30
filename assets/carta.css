@@ -2299,3 +2299,12 @@ borda violeta-magenta (sem tons quentes: Elite = vinho+rosé {
 .c-conj.c-conj:has(> .carta.t-elite) { filter: drop-shadow(0 0 16px rgba(168,85,247, .42)) drop-shadow(0 14px 16px rgba(0, 0, 0, .38)); }
 .c-conj.c-conj:has(> .carta.b-100) { filter: drop-shadow(0 0 16px rgba(255,212,71, .55)) drop-shadow(0 14px 16px rgba(0, 0, 0, .38)); }
 /* ===== FORMA «FUT» (fim) ===== */
+
+/* ===== Texto do cartão (30/11/2026): mais legível, principalmente no celular ===== */
+.c-conj .carta.carta .c-ovr span{font-size:.8rem;letter-spacing:.2em;margin-top:6px;opacity:.95}        /* «NOTA» não encosta mais no número */
+.c-conj .carta.carta .c-pos small{font-size:.8rem;letter-spacing:.05em;opacity:.95}                      /* «4º de 43» (era «4º · 43», miúdo) */
+.c-conj .carta.carta .c-stats span{font-size:.72rem;letter-spacing:.07em;opacity:.95}                    /* siglas ASS/TUR/PON/EVO/POS/MED maiores e mais fortes */
+.c-conj .carta.carta .c-stats b{font-size:1.08rem}
+.c-conj .carta.carta .c-rodape{font-size:.82rem;font-weight:600}
+/* nome sobre raios claros (Elite e Lendária): halo escuro por trás das letras */
+.c-conj .carta.b-100 .c-nome,.c-conj .carta.t-elite .c-nome{text-shadow:0 1px 2px rgba(0,0,0,.8),0 0 8px rgba(0,0,0,.55),0 0 14px rgba(0,0,0,.35)}

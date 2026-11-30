@@ -147,7 +147,7 @@ else {
     // e viram cartão quando chegam perto da tela (IntersectionObserver). Impressão e testes pedem tudo com Preguica.tudo().
     const slot = (l, cls, adiar) => {
       const qAg = (/^\d+$/.test(l.x.k) ? 'id=' + l.x.k : 'nome=' + encodeURIComponent(l.x.a.nome)) + '&mes=' + encodeURIComponent(mes);
-      const miolo = () => (doAno ? Carta.html(l.x.a, l.ms, l.x.k, true).replace('1º mês', l.u.n + (l.u.n > 1 ? ' meses' : ' mês')) : Carta.html(l.x.a, l.ms, l.x.k)) + acoes(vis.indexOf(l));
+      const miolo = () => (doAno ? Carta.html(l.x.a, l.ms, l.x.k, true).replace(/(<svg[^>]*>[\s\S]*?<\/svg>)?\s*1º mês/, (l.u.n > 1 ? l.u.n + ' meses' : '1 mês')) : Carta.html(l.x.a, l.ms, l.x.k)) + acoes(vis.indexOf(l));
       const abre = `<a class="slot ${cls || ''}${adiar ? ' adiado' : ''}" data-k="${esc(l.x.k)}" href="agente.html?${qAg}" title="Ver evolução de ${esc(l.x.a.nome)} · ${esc(mes)}"><span class="n${l.lugar <= 3 ? ' m' + l.lugar : ''}" aria-label="${l.lugar}º lugar">${l.lugar}º</span>`;
       if (adiar) { Preguica.guardar(l.x.k, miolo); return abre + '<span class="slot-esq" role="img" aria-label="Carregando cartinha de ' + esc(l.x.a.nome) + '"></span></a>'; }
       return abre + miolo() + '</a>';

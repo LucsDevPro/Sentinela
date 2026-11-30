@@ -1,5 +1,8 @@
 # Registro de decisões (mais recente primeiro)
 
+## 30/11/2026 (1) — Texto do cartão mais legível
+- «NOTA» ganhou espaço sob o número; «4º · 43» virou «4º de 43» e maior; siglas e valores das seis medidas e o rodapé aumentaram (`assets/carta.css`, bloco final); nas cartas Elite e Lendária o nome tem halo escuro por cima dos raios; no «Melhor do ano» o rodapé mostra «5 meses» sem o traço (`assets/album.js`). `sw.js` v12.
+
 ## 29/11/2026 (9) — Hall da Glória: esqueleto das cartas e filtros no celular
 - `assets/album.css`/`album.js`: o esqueleto das cartinhas adiadas ganhou silhueta de cartão (foto redonda, nome e seis medidas) e o carregamento sob demanda começa 1500 px antes (era 900), então quase nunca aparece ao rolar. No celular (≤ 480 px): «Mês» em linha cheia (o texto vinha cortado), «Equipe» e «Buscar» lado a lado, «Mais ações» em linha cheia; as pílulas de nível rolam na horizontal com esmaecido na borda. `sw.js` v11.
 
