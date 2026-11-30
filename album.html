@@ -16,7 +16,8 @@
   <div class="hero">
     <p class="hero-tag">Coleção oficial · Sentinela</p>
     <h1><svg class="ico" aria-hidden="true"><use href="#i-trophy"/></svg> Hall da Glória</h1>
-    <p class="sub">As cartinhas dos agentes em destaque — pódio no centro, vitrines ao redor, da maior nota para a menor.</p>
+    <i class="hero-fio" aria-hidden="true"></i>
+    <p class="sub">Os melhores agentes da vigilância, do pódio à última vitrine — da maior nota para a menor.</p>
   </div>
   <div class="abas" role="tablist" aria-label="Seções do Hall da Glória">
     <button type="button" role="tab" id="abaCartas" aria-controls="painelCartas" aria-selected="true"><svg class="ico" aria-hidden="true"><use href="#i-cards"/></svg> Vitrine</button>
@@ -32,6 +33,7 @@
         <details class="mais" id="maisAcoes">
           <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></svg> Mais ações</summary>
           <div class="menu">
+        <p class="aviso-fotos" id="avisoFotos" hidden></p>
         <label class="tg"><input type="checkbox" id="apres"> <span>Modo apresentação (ocultar nomes)</span></label>
         <label class="tg"><input type="checkbox" id="semFoto"> <span>Ocultar fotos</span></label>
         <button type="button" class="bt-acao" id="bImprimir" title="Imprimir as cartinhas que estão na tela (respeita mês, equipe, nível e busca)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2M7 14h10v6H7z"/></svg> Imprimir cartinhas</button>
@@ -44,14 +46,13 @@
         </details>
         <button type="button" class="bt-limpar" id="bLimpar" hidden>Limpar filtros</button>
       </div>
+      <div class="niveis" id="niveis" role="group" aria-label="Atalhos por nível"></div>
     </div>
     <details class="ajuda">
       <summary>Como ler o Hall da Glória</summary>
       <p>Passe o mouse (ou toque) em uma cartinha para ver o detalhamento de como chegou na nota; clique para abrir a evolução do agente. Em «Melhor do ano», a nota é a média das cartinhas de todos os meses. Empates na nota são desempatados pela média dos meses anteriores.</p>
     </details>
-    <div class="niveis" id="niveis" role="group" aria-label="Atalhos por nível"></div>
     <p class="mut" id="resumo" aria-live="polite"></p>
-    <p class="aviso-fotos" id="avisoFotos" hidden></p>
     <p class="aviso-img" id="msgImg" role="status" aria-live="polite" hidden></p>
     <div class="podio" id="podio" hidden></div>
     <div class="album" id="album" aria-busy="true"><div class="estado carregando" role="status"><span class="slot-esq-mini" aria-hidden="true"></span><b>Montando as cartinhas…</b></div></div>

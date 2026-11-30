@@ -145,20 +145,22 @@ else {
     if (!reduz && mesAnim === mes) document.querySelectorAll('#podio .slot[data-k], #album .slot[data-k]').forEach(el => antes.set(el.dataset.k, el.getBoundingClientRect()));
     // Carregamento sob demanda: só as primeiras ADIAR_APOS cartinhas da grade nascem prontas; as demais entram como esqueleto
     // e viram cartão quando chegam perto da tela (IntersectionObserver). Impressão e testes pedem tudo com Preguica.tudo().
-    const slot = (l, cls, adiar) => {
+    const slot = (l, cls, adiar, ordem) => {
       const qAg = (/^\d+$/.test(l.x.k) ? 'id=' + l.x.k : 'nome=' + encodeURIComponent(l.x.a.nome)) + '&mes=' + encodeURIComponent(mes);
       const miolo = () => (doAno ? Carta.html(l.x.a, l.ms, l.x.k, true).replace(/(<svg[^>]*>[\s\S]*?<\/svg>)?\s*1º mês/, (l.u.n > 1 ? l.u.n + ' meses' : '1 mês')) : Carta.html(l.x.a, l.ms, l.x.k)) + acoes(vis.indexOf(l));
-      const abre = `<a class="slot ${cls || ''}${adiar ? ' adiado' : ''}" data-k="${esc(l.x.k)}" href="agente.html?${qAg}" title="Ver evolução de ${esc(l.x.a.nome)} · ${esc(mes)}"><span class="n${l.lugar <= 3 ? ' m' + l.lugar : ''}" aria-label="${l.lugar}º lugar">${l.lugar}º</span>`;
+      const abre = `<a class="slot ${cls || ''}${adiar ? ' adiado' : ''}" style="--i:${ordem || 0}" data-k="${esc(l.x.k)}" href="agente.html?${qAg}" title="Ver evolução de ${esc(l.x.a.nome)} · ${esc(mes)}"><span class="n${l.lugar <= 3 ? ' m' + l.lugar : ''}" aria-label="${l.lugar}º lugar">${l.lugar}º</span>`;
       if (adiar) { Preguica.guardar(l.x.k, miolo); return abre + '<span class="slot-esq" role="img" aria-label="Carregando cartinha de ' + esc(l.x.a.nome) + '"></span></a>'; }
       return abre + miolo() + '</a>';
     };
     // Pódio: só sem filtros (com filtro, o top 3 do mês pode nem estar na lista). No HTML a ordem é 1º, 2º, 3º; o CSS põe o 1º no meio.
     const pod = !eq && !bu && !niv && vis.length >= 3 ? vis.slice(0, 3) : [];
     $('podio').hidden = !pod.length;
-    $('podio').innerHTML = pod.map((l, i) => slot(l, 'p' + (i + 1))).join('');
+    $('podio').innerHTML = '<i class="feixe" aria-hidden="true"></i>' + pod.map((l, i) => slot(l, 'p' + (i + 1)).replace(/<\/a>$/, '<i class="degrau" aria-hidden="true"><b>' + (i + 1) + '</b></i></a>')).join('');
     [['p1', '650ms'], ['p2', '200ms'], ['p3', '0ms']].forEach(([c, t]) => $('podio').querySelectorAll('.slot.' + c + ' .carta').forEach(el => el.style.setProperty('--atraso', t)));
     Preguica.limpar();
-    $('album').innerHTML = vis.length ? vis.slice(pod.length).map((l, i) => slot(l, '', i >= ADIAR_APOS)).join('')
+    // Grade em seções por nível (Elite, Platina…), cada uma com cabeçalho na cor do nível; a ordem é a da nota, então os níveis já vêm agrupados
+    const grupos = []; vis.slice(pod.length).forEach((l, i) => { let g = grupos[grupos.length - 1]; if (!g || g.nivel !== l.nivel) grupos.push(g = { nivel: l.nivel, itens: [] }); g.itens.push([l, i]); });
+    $('album').innerHTML = vis.length ? grupos.map(g => `<section class="grupo" style="--cor:${COR_NIVEL[g.nivel] || 'var(--mut)'}"><h3 class="grupo-t"><i></i><span>${esc(g.nivel.charAt(0) + g.nivel.slice(1).toLowerCase())}</span><small>${g.itens.length} ${g.itens.length === 1 ? 'agente' : 'agentes'}</small></h3><div class="grupo-grade">${g.itens.map(([l, i]) => slot(l, '', i >= ADIAR_APOS, i)).join('')}</div></section>`).join('')
       : estado('vazio', 'Nenhuma cartinha com esses filtros', 'Tente outra equipe, outro nível ou apague a busca.', '<button type="button" class="bt-estado" data-limpar>Limpar filtros</button>');
     Preguica.observar($('album')); $('album').removeAttribute('aria-busy');
     if (antes.size) document.querySelectorAll('#podio .slot[data-k], #album .slot[data-k]').forEach(el => {
@@ -222,3 +224,19 @@ else {
   desenhar();
 }
 document.addEventListener('sentinela:tema', () => {});
+
+/* Inclinação 3D da cartinha seguindo o mouse, com reflexo que acompanha o cursor (só com mouse e sem «reduzir movimento») */
+(() => {
+  if (!window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  let atual = null;
+  const solta = () => { if (atual) { atual.style.removeProperty('--rx'); atual.style.removeProperty('--ry'); atual.style.removeProperty('--mx'); atual.style.removeProperty('--my'); atual.classList.remove('inclina'); atual = null; } };
+  document.addEventListener('pointermove', e => {
+    const c = e.target.closest && e.target.closest('.slot:not(.slot-esq) .c-conj');
+    if (!c) return solta();
+    if (c !== atual) { solta(); atual = c; c.classList.add('inclina'); }
+    const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    c.style.setProperty('--ry', ((x - .5) * 14).toFixed(2) + 'deg'); c.style.setProperty('--rx', ((.5 - y) * 12).toFixed(2) + 'deg');
+    c.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); c.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+  }, { passive: true });
+  document.addEventListener('pointerleave', solta, true);
+})();

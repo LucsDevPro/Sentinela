@@ -2308,3 +2308,7 @@ borda violeta-magenta (sem tons quentes: Elite = vinho+rosé {
 .c-conj .carta.carta .c-rodape{font-size:.82rem;font-weight:600}
 /* nome sobre raios claros (Elite e Lendária): halo escuro por trás das letras */
 .c-conj .carta.b-100 .c-nome,.c-conj .carta.t-elite .c-nome{text-shadow:0 1px 2px rgba(0,0,0,.8),0 0 8px rgba(0,0,0,.55),0 0 14px rgba(0,0,0,.35)}
+
+/* 30/11/2026: rodapé no formato do escudo (os cantos de baixo afunilam: o texto da direita era cortado) e «NOTA» sem encostar */
+.c-conj .carta.carta .c-rodape{padding:0 9%;font-size:.76rem;gap:4px}
+.c-conj .carta.carta .c-ovr span{letter-spacing:.14em;margin-top:3px}

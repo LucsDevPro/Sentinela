@@ -1,5 +1,8 @@
 # Registro de decisões (mais recente primeiro)
 
+## 30/11/2026 (2) — Hall da Glória premium
+- Rodapé da carta com `padding: 0 9%` (os cantos do escudo cortavam «5 meses») e «NOTA» sem encostar. Cabeçalho cerimonial (título dourado, fio com losango, subtítulo serifado); fundo com luz de palco e granulação (só escuro); barra de filtros enxuta e **fixa** ≥ 900 px com os níveis dentro; aviso das fotos movido para «Mais ações»; pódio com feixe de luz e degraus numerados; grade em **seções por nível** (`.grupo`, cabeçalho na cor do nível); inclinação 3D com reflexo (só mouse, `assets/album.js` no fim); entrada em sequência (pódio primeiro, depois a grade); celular: pódio em carrossel com encaixe e grade em 2 colunas. Tudo desligado em «reduzir movimento», impressão e recorte. `sw.js` v13. Obs.: sem testes novos específicos; as 4 suítes de navegador passaram.
+
 ## 30/11/2026 (1) — Texto do cartão mais legível
 - «NOTA» ganhou espaço sob o número; «4º · 43» virou «4º de 43» e maior; siglas e valores das seis medidas e o rodapé aumentaram (`assets/carta.css`, bloco final); nas cartas Elite e Lendária o nome tem halo escuro por cima dos raios; no «Melhor do ano» o rodapé mostra «5 meses» sem o traço (`assets/album.js`). `sw.js` v12.
 
