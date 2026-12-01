@@ -47,13 +47,13 @@
     "visitas_recusados_raw": [],
     "paginas_falhas": []
   },
-  "3037": {
-    "nome_agente": "Evelyn Santana Santos Oliveira",
+  "470": {
+    "nome_agente": "Cris Milene Cardenas da Silva",
     "equipe": "Equipe 1",
-    "imoveis_fechados": 35,
+    "imoveis_fechados": 93,
     "imoveis_recusados": 0,
     "fechados_por_area": {
-      "405 - ALTOS DA GLÓRIA": 35
+      "403 - JARDIM UNIVERSITARIO": 93
     },
     "recusados_por_area": {},
     "visitas_recusados_raw": [],
@@ -66,6 +66,18 @@
     "imoveis_recusados": 0,
     "fechados_por_area": {
       "406 - JARDIM PRIMAVERA": 99
+    },
+    "recusados_por_area": {},
+    "visitas_recusados_raw": [],
+    "paginas_falhas": []
+  },
+  "3037": {
+    "nome_agente": "Evelyn Santana Santos Oliveira",
+    "equipe": "Equipe 1",
+    "imoveis_fechados": 64,
+    "imoveis_recusados": 0,
+    "fechados_por_area": {
+      "405 - ALTOS DA GLÓRIA": 64
     },
     "recusados_por_area": {},
     "visitas_recusados_raw": [],
@@ -107,18 +119,6 @@
     "visitas_recusados_raw": [],
     "paginas_falhas": []
   },
-  "470": {
-    "nome_agente": "Cris Milene Cardenas da Silva",
-    "equipe": "Equipe 1",
-    "imoveis_fechados": 93,
-    "imoveis_recusados": 0,
-    "fechados_por_area": {
-      "403 - JARDIM UNIVERSITARIO": 93
-    },
-    "recusados_por_area": {},
-    "visitas_recusados_raw": [],
-    "paginas_falhas": []
-  },
   "3035": {
     "nome_agente": "Teonilda Florentino Vieira",
     "equipe": "Equipe 2",
@@ -131,18 +131,6 @@
     "visitas_recusados_raw": [],
     "paginas_falhas": []
   },
-  "115": {
-    "nome_agente": "Cicero Isrrael Sanabria",
-    "equipe": "Equipe 2",
-    "imoveis_fechados": 18,
-    "imoveis_recusados": 0,
-    "fechados_por_area": {
-      "412 - COHAB": 18
-    },
-    "recusados_por_area": {},
-    "visitas_recusados_raw": [],
-    "paginas_falhas": []
-  },
   "3127": {
     "nome_agente": "Gisele Olimpia Torres",
     "equipe": "Equipe 2",
@@ -150,6 +138,30 @@
     "imoveis_recusados": 0,
     "fechados_por_area": {
       "421 - JARDIM IPANEMA": 62
+    },
+    "recusados_por_area": {},
+    "visitas_recusados_raw": [],
+    "paginas_falhas": []
+  },
+  "125": {
+    "nome_agente": "Brauher Luiz Alvarenga Gonzalez",
+    "equipe": "Equipe 2",
+    "imoveis_fechados": 103,
+    "imoveis_recusados": 0,
+    "fechados_por_area": {
+      "420 - FERROVIARIA": 103
+    },
+    "recusados_por_area": {},
+    "visitas_recusados_raw": [],
+    "paginas_falhas": []
+  },
+  "115": {
+    "nome_agente": "Cicero Isrrael Sanabria",
+    "equipe": "Equipe 2",
+    "imoveis_fechados": 18,
+    "imoveis_recusados": 0,
+    "fechados_por_area": {
+      "412 - COHAB": 18
     },
     "recusados_por_area": {},
     "visitas_recusados_raw": [],
@@ -179,13 +191,13 @@
     "visitas_recusados_raw": [],
     "paginas_falhas": []
   },
-  "125": {
-    "nome_agente": "Brauher Luiz Alvarenga Gonzalez",
+  "99": {
+    "nome_agente": "Fabiana de Figueredo Vieira",
     "equipe": "Equipe 2",
-    "imoveis_fechados": 103,
+    "imoveis_fechados": 30,
     "imoveis_recusados": 0,
     "fechados_por_area": {
-      "420 - FERROVIARIA": 103
+      "411 - JARDIM AEROPORTO": 30
     },
     "recusados_por_area": {},
     "visitas_recusados_raw": [],
@@ -239,18 +251,6 @@
     "visitas_recusados_raw": [],
     "paginas_falhas": []
   },
-  "99": {
-    "nome_agente": "Fabiana de Figueredo Vieira",
-    "equipe": "Equipe 2",
-    "imoveis_fechados": 30,
-    "imoveis_recusados": 0,
-    "fechados_por_area": {
-      "411 - JARDIM AEROPORTO": 30
-    },
-    "recusados_por_area": {},
-    "visitas_recusados_raw": [],
-    "paginas_falhas": []
-  },
   "151": {
     "nome_agente": "Gilmar Bitencourt Luiz",
     "equipe": "Equipe 2",
@@ -280,6 +280,18 @@
     ],
     "paginas_falhas": []
   },
+  "113": {
+    "nome_agente": "Selba Ramona Afonso",
+    "equipe": "Equipe 3",
+    "imoveis_fechados": 32,
+    "imoveis_recusados": 0,
+    "fechados_por_area": {
+      "431 - PANAMBI": 32
+    },
+    "recusados_por_area": {},
+    "visitas_recusados_raw": [],
+    "paginas_falhas": []
+  },
   "1938": {
     "nome_agente": "Marco Antonio Ayala de Matos Freitas",
     "equipe": "Equipe 3",
@@ -304,13 +316,13 @@
     "visitas_recusados_raw": [],
     "paginas_falhas": []
   },
-  "113": {
-    "nome_agente": "Selba Ramona Afonso",
+  "3128": {
+    "nome_agente": "Rosalina Beniel Vargas",
     "equipe": "Equipe 3",
-    "imoveis_fechados": 32,
+    "imoveis_fechados": 70,
     "imoveis_recusados": 0,
     "fechados_por_area": {
-      "431 - PANAMBI": 32
+      "424 - SÃO JOÃO": 70
     },
     "recusados_por_area": {},
     "visitas_recusados_raw": [],
@@ -328,13 +340,13 @@
     "visitas_recusados_raw": [],
     "paginas_falhas": []
   },
-  "3128": {
-    "nome_agente": "Rosalina Beniel Vargas",
+  "3038": {
+    "nome_agente": "Naime Cristina Freitas",
     "equipe": "Equipe 3",
-    "imoveis_fechados": 70,
+    "imoveis_fechados": 6,
     "imoveis_recusados": 0,
     "fechados_por_area": {
-      "424 - SÃO JOÃO": 70
+      "423 - SANTA IZABEL": 6
     },
     "recusados_por_area": {},
     "visitas_recusados_raw": [],
@@ -376,30 +388,6 @@
     "visitas_recusados_raw": [],
     "paginas_falhas": []
   },
-  "80": {
-    "nome_agente": "Gisele Lopes Justiniano",
-    "equipe": "Equipe 4",
-    "imoveis_fechados": 48,
-    "imoveis_recusados": 0,
-    "fechados_por_area": {
-      "441 - PARQUE DOS IPES": 48
-    },
-    "recusados_por_area": {},
-    "visitas_recusados_raw": [],
-    "paginas_falhas": []
-  },
-  "3038": {
-    "nome_agente": "Naime Cristina Freitas",
-    "equipe": "Equipe 3",
-    "imoveis_fechados": 6,
-    "imoveis_recusados": 0,
-    "fechados_por_area": {
-      "423 - SANTA IZABEL": 6
-    },
-    "recusados_por_area": {},
-    "visitas_recusados_raw": [],
-    "paginas_falhas": []
-  },
   "1943": {
     "nome_agente": "Juliana Patricia Goncalves",
     "equipe": "Equipe 4",
@@ -407,6 +395,18 @@
     "imoveis_recusados": 0,
     "fechados_por_area": {
       "445 - JARDIM IVONE": 23
+    },
+    "recusados_por_area": {},
+    "visitas_recusados_raw": [],
+    "paginas_falhas": []
+  },
+  "80": {
+    "nome_agente": "Gisele Lopes Justiniano",
+    "equipe": "Equipe 4",
+    "imoveis_fechados": 48,
+    "imoveis_recusados": 0,
+    "fechados_por_area": {
+      "441 - PARQUE DOS IPES": 48
     },
     "recusados_por_area": {},
     "visitas_recusados_raw": [],
@@ -448,18 +448,6 @@
     "visitas_recusados_raw": [],
     "paginas_falhas": []
   },
-  "110": {
-    "nome_agente": "Anderson Jose de Santana",
-    "equipe": "Equipe 4",
-    "imoveis_fechados": 59,
-    "imoveis_recusados": 0,
-    "fechados_por_area": {
-      "442 - JARDIM INDEPENDÊNCIA": 59
-    },
-    "recusados_por_area": {},
-    "visitas_recusados_raw": [],
-    "paginas_falhas": []
-  },
   "157": {
     "nome_agente": "Walquiria Araujo Flores",
     "equipe": "Equipe 4",
@@ -467,6 +455,18 @@
     "imoveis_recusados": 0,
     "fechados_por_area": {
       "440 - JARDIM IBIRAPUERA": 71
+    },
+    "recusados_por_area": {},
+    "visitas_recusados_raw": [],
+    "paginas_falhas": []
+  },
+  "110": {
+    "nome_agente": "Anderson Jose de Santana",
+    "equipe": "Equipe 4",
+    "imoveis_fechados": 59,
+    "imoveis_recusados": 0,
+    "fechados_por_area": {
+      "442 - JARDIM INDEPENDÊNCIA": 59
     },
     "recusados_por_area": {},
     "visitas_recusados_raw": [],

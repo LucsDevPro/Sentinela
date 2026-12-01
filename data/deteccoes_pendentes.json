@@ -103,7 +103,7 @@
     "motivo": null,
     "confirmado_automaticamente": false,
     "categoria_coletiva": null,
-    "detectado_em": "29/11/2026 16:18"
+    "detectado_em": "01/12/2026 00:04"
   },
   {
     "tipo": "possiveis_ferias",
@@ -261,7 +261,7 @@
     "motivo": "Falta (agente sem abono automático)",
     "confirmado_automaticamente": true,
     "categoria_coletiva": null,
-    "detectado_em": "27/11/2026 13:47"
+    "detectado_em": "29/11/2026 16:18"
   },
   {
     "tipo": "possiveis_ferias",
@@ -277,7 +277,7 @@
     "motivo": "Falta (agente sem abono automático)",
     "confirmado_automaticamente": true,
     "categoria_coletiva": null,
-    "detectado_em": "29/11/2026 16:18"
+    "detectado_em": "01/12/2026 00:04"
   },
   {
     "tipo": "possiveis_ferias",
@@ -363,8 +363,8 @@
     "nome_agente": "Alana Amanda Fernandes Ovelar",
     "equipe": "Equipe 3",
     "inicio": "18/11/2026",
-    "fim": "27/11/2026",
-    "duracao": 7,
+    "fim": "30/11/2026",
+    "duracao": 8,
     "excesso_30_dias": true,
     "status": "falta",
     "motivo": "Falta (passou de 30 dias de férias)",
@@ -452,7 +452,7 @@
     "motivo": null,
     "confirmado_automaticamente": false,
     "categoria_coletiva": null,
-    "detectado_em": "29/11/2026 16:18"
+    "detectado_em": "01/12/2026 00:04"
   },
   {
     "tipo": "possiveis_ferias",
@@ -504,7 +504,7 @@
     "motivo": null,
     "confirmado_automaticamente": false,
     "categoria_coletiva": null,
-    "detectado_em": "29/11/2026 16:18"
+    "detectado_em": "01/12/2026 00:04"
   },
   {
     "tipo": "possiveis_ferias",
@@ -581,15 +581,15 @@
     "nome_agente": "Rozana Reis da Silva",
     "equipe": "Equipe 4",
     "inicio": "10/11/2026",
-    "fim": "27/11/2026",
-    "duracao": 13,
+    "fim": "30/11/2026",
+    "duracao": 14,
     "revisao_classificacao_necessaria": true,
     "nota_revisao_classificacao": "Esse período se sobrepõe com a ausência de outro agente da mesma equipe. Pode ser coincidência de duas férias individuais, ou pode ser uma paralisação coletiva que a detecção de chuva não pegou (por não ter sido a equipe INTEIRA parada no mesmo dia). Já está confirmado como Férias e excluído da pontuação normalmente — essa marcação é só pra revisar o motivo com calma, não bloqueia nada.",
     "status": "pendente",
     "motivo": null,
     "confirmado_automaticamente": false,
     "categoria_coletiva": null,
-    "detectado_em": "29/11/2026 16:18"
+    "detectado_em": "01/12/2026 00:04"
   },
   {
     "tipo": "paralisacao_coletiva",
