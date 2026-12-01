@@ -483,5 +483,12 @@
     "motivo": "Levantamento de Índice",
     "inicio": "04/11/2026",
     "fim": "09/11/2026"
+  },
+  {
+    "alvo": "agente",
+    "id_agente": 161,
+    "motivo": "Ausência justificada",
+    "inicio": "10/11/2026",
+    "fim": "30/11/2026"
   }
 ]

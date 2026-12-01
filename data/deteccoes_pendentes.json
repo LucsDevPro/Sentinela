@@ -96,14 +96,14 @@
     "equipe": "Equipe 2",
     "inicio": "28/10/2026",
     "fim": "06/11/2026",
-    "duracao": 7,
-    "revisao_classificacao_necessaria": true,
-    "nota_revisao_classificacao": "Esse período se sobrepõe com a ausência de outro agente da mesma equipe. Pode ser coincidência de duas férias individuais, ou pode ser uma paralisação coletiva que a detecção de chuva não pegou (por não ter sido a equipe INTEIRA parada no mesmo dia). Já está confirmado como Férias e excluído da pontuação normalmente — essa marcação é só pra revisar o motivo com calma, não bloqueia nada.",
-    "status": "pendente",
-    "motivo": null,
+    "duracao": 8,
+    "status": "falta",
+    "motivo": "Falta (férias canceladas pela coordenação)",
     "confirmado_automaticamente": false,
+    "ajustado_manual": true,
     "categoria_coletiva": null,
-    "detectado_em": "01/12/2026 00:04"
+    "detectado_em": "01/12/2026 00:33",
+    "decidido_via": "Coordenação"
   },
   {
     "tipo": "possiveis_ferias",
@@ -277,7 +277,7 @@
     "motivo": "Falta (agente sem abono automático)",
     "confirmado_automaticamente": true,
     "categoria_coletiva": null,
-    "detectado_em": "01/12/2026 00:04"
+    "detectado_em": "01/12/2026 00:35"
   },
   {
     "tipo": "possiveis_ferias",
@@ -445,14 +445,14 @@
     "equipe": "Equipe 3",
     "inicio": "26/10/2026",
     "fim": "06/11/2026",
-    "duracao": 9,
-    "revisao_classificacao_necessaria": true,
-    "nota_revisao_classificacao": "Esse período se sobrepõe com a ausência de outro agente da mesma equipe. Pode ser coincidência de duas férias individuais, ou pode ser uma paralisação coletiva que a detecção de chuva não pegou (por não ter sido a equipe INTEIRA parada no mesmo dia). Já está confirmado como Férias e excluído da pontuação normalmente — essa marcação é só pra revisar o motivo com calma, não bloqueia nada.",
-    "status": "pendente",
-    "motivo": null,
+    "duracao": 10,
+    "status": "falta",
+    "motivo": "Falta (férias canceladas pela coordenação)",
     "confirmado_automaticamente": false,
+    "ajustado_manual": true,
     "categoria_coletiva": null,
-    "detectado_em": "01/12/2026 00:04"
+    "detectado_em": "01/12/2026 00:33",
+    "decidido_via": "Coordenação"
   },
   {
     "tipo": "possiveis_ferias",
@@ -498,13 +498,13 @@
     "inicio": "03/11/2026",
     "fim": "11/11/2026",
     "duracao": 7,
-    "revisao_classificacao_necessaria": true,
-    "nota_revisao_classificacao": "Esse período se sobrepõe com a ausência de outro agente da mesma equipe. Pode ser coincidência de duas férias individuais, ou pode ser uma paralisação coletiva que a detecção de chuva não pegou (por não ter sido a equipe INTEIRA parada no mesmo dia). Já está confirmado como Férias e excluído da pontuação normalmente — essa marcação é só pra revisar o motivo com calma, não bloqueia nada.",
-    "status": "pendente",
-    "motivo": null,
+    "status": "falta",
+    "motivo": "Falta (férias canceladas pela coordenação)",
     "confirmado_automaticamente": false,
+    "ajustado_manual": true,
     "categoria_coletiva": null,
-    "detectado_em": "01/12/2026 00:04"
+    "detectado_em": "01/12/2026 00:33",
+    "decidido_via": "Coordenação"
   },
   {
     "tipo": "possiveis_ferias",
@@ -582,14 +582,14 @@
     "equipe": "Equipe 4",
     "inicio": "10/11/2026",
     "fim": "30/11/2026",
-    "duracao": 14,
-    "revisao_classificacao_necessaria": true,
-    "nota_revisao_classificacao": "Esse período se sobrepõe com a ausência de outro agente da mesma equipe. Pode ser coincidência de duas férias individuais, ou pode ser uma paralisação coletiva que a detecção de chuva não pegou (por não ter sido a equipe INTEIRA parada no mesmo dia). Já está confirmado como Férias e excluído da pontuação normalmente — essa marcação é só pra revisar o motivo com calma, não bloqueia nada.",
-    "status": "pendente",
-    "motivo": null,
+    "duracao": 15,
+    "status": "falta",
+    "motivo": "Falta (férias canceladas pela coordenação)",
     "confirmado_automaticamente": false,
+    "ajustado_manual": true,
     "categoria_coletiva": null,
-    "detectado_em": "01/12/2026 00:04"
+    "detectado_em": "01/12/2026 00:33",
+    "decidido_via": "Coordenação"
   },
   {
     "tipo": "paralisacao_coletiva",

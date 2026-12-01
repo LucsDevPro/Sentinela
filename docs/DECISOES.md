@@ -1,5 +1,10 @@
 # Registro de decisões (mais recente primeiro)
 
+## 01/12/2026 — Decisão das 4 férias pendentes de Novembro
+- **Rozana Reis da Silva** (10/11–30/11): não eram férias, é atestado → `ferias_nao` + lançamento «Ausência justificada» 10/11–30/11 (sem desconto no período).
+- **Brauher Luiz Alvarenga Gonzalez** (28/10–06/11), **Patricia Lanjer de Souza Domingues** (26/10–06/11) e **Juliana Patricia Goncalves** (03/11–11/11): não eram férias → `ferias_nao` (os dias contam como falta). Os dias de chuva dentro desses períodos continuam **sem desconto** (paradas coletivas confirmadas das equipes e «Chuva — regra suprema»); só os demais turnos sem lançamento descontam.
+- Aplicado pelo mesmo `aplicar_decisao.py` do Worker, com reprocesso local do cache (consolidação + histórico) e páginas regeneradas.
+
 ## 30/11/2026 (3) — «O que pede atenção» começa recolhido
 - O quadro da home (`visao_geral.html`) deixa de abrir sozinho: mostra só o título com a contagem e uma seta; um clique abre. No modo apresentação os nomes de agentes dentro dele ficam borrados.
 

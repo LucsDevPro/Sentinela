@@ -1,4 +1,4 @@
-﻿VISITAS DUPLICADAS (27 registros) — CONFIRME E EXCLUA NO SISTEMA;;;;;;;;;
+﻿VISITAS DUPLICADAS (35 registros) — CONFIRME E EXCLUA NO SISTEMA;;;;;;;;;
 Agente;Equipe;ID Visita;Área;Quarteirão;Logradouro;Imóvel;Data Chegada;Data Saída;Motivo
 Ana Gabriela Silva Garcete;Equipe 1;17184965;401 - EMÍLIO DIAS BRANDÃO;Q014;Rua JOÃO BREMBATI CALVOSO;1301 - R;24/08/2026 10:57;24/08/2026 11:00;Mesmo horário de chegada + imóvel
 Ana Gabriela Silva Garcete;Equipe 1;17184966;401 - EMÍLIO DIAS BRANDÃO;Q014;Rua JOÃO BREMBATI CALVOSO;1301 - R;24/08/2026 10:57;24/08/2026 11:00;Mesmo horário de chegada + imóvel
@@ -8,8 +8,16 @@ Carlos Alberto Albiero;Equipe 1;17219435;409 - ANDREAZZA;Q001;Rua DIGNO TORRES G
 Carlos Alberto Albiero;Equipe 1;17219436;409 - ANDREAZZA;Q001;Rua DIGNO TORRES GIMENEZ;995 - R;31/08/2026 13:38;31/08/2026 13:41;Mesmo horário de chegada + imóvel
 Claine Luisa Figueiredo Torraca;Equipe 3;17707957;428 - JARDIM COIMBRA;Q030;Rua JOSE XAVIER DE OLIVEIRA;03 - TB;29/09/2026 08:52;29/09/2026 08:52;Mesmo horário de chegada + imóvel
 Claine Luisa Figueiredo Torraca;Equipe 3;17707958;428 - JARDIM COIMBRA;Q030;Rua JOSE XAVIER DE OLIVEIRA;03 - TB;29/09/2026 08:52;29/09/2026 08:58;Mesmo horário de chegada + imóvel
+Claine Luisa Figueiredo Torraca;Equipe 3;18664545;428 - JARDIM COIMBRA;Q035;Alameda Alameda 01 Coimbra;03 - TB;24/11/2026 09:58;24/11/2026 09:58;Mesmo horário de chegada + imóvel
+Claine Luisa Figueiredo Torraca;Equipe 3;18664546;428 - JARDIM COIMBRA;Q035;Alameda Alameda 01 Coimbra;03 - TB;24/11/2026 09:58;24/11/2026 10:03;Mesmo horário de chegada + imóvel
+Claine Luisa Figueiredo Torraca;Equipe 3;18627049;428 - JARDIM COIMBRA;Q038;Rua XAVANTES;04 - TB;23/11/2026 16:00;23/11/2026 16:00;Mesmo horário de chegada + imóvel
+Claine Luisa Figueiredo Torraca;Equipe 3;18627050;428 - JARDIM COIMBRA;Q038;Rua XAVANTES;04 - TB;23/11/2026 16:00;23/11/2026 16:04;Mesmo horário de chegada + imóvel
+Claine Luisa Figueiredo Torraca;Equipe 3;18664541;428 - JARDIM COIMBRA;Q034;Alameda Alameda 01 Coimbra;18 - TB;24/11/2026 09:39;24/11/2026 09:39;Mesmo horário de chegada + imóvel
+Claine Luisa Figueiredo Torraca;Equipe 3;18664542;428 - JARDIM COIMBRA;Q034;Alameda Alameda 01 Coimbra;18 - TB;24/11/2026 09:39;24/11/2026 09:45;Mesmo horário de chegada + imóvel
 Claine Luisa Figueiredo Torraca;Equipe 3;17707975;428 - JARDIM COIMBRA;Q030;Rua JAMELAO;27 - 1 - TB;29/09/2026 10:18;29/09/2026 10:18;Mesmo horário de chegada + imóvel
 Claine Luisa Figueiredo Torraca;Equipe 3;17707976;428 - JARDIM COIMBRA;Q030;Rua JAMELAO;27 - 1 - TB;29/09/2026 10:18;29/09/2026 10:24;Mesmo horário de chegada + imóvel
+Claine Luisa Figueiredo Torraca;Equipe 3;18708928;428 - JARDIM COIMBRA;Q030;Rua JOSE XAVIER DE OLIVEIRA;27 - R;26/11/2026 09:18;26/11/2026 09:18;Mesmo horário de chegada + imóvel
+Claine Luisa Figueiredo Torraca;Equipe 3;18708929;428 - JARDIM COIMBRA;Q030;Rua JOSE XAVIER DE OLIVEIRA;27 - R;26/11/2026 09:18;26/11/2026 09:23;Mesmo horário de chegada + imóvel
 Claine Luisa Figueiredo Torraca;Equipe 3;17708002;428 - JARDIM COIMBRA;Q031;Rua SILVIO VERAO PEREIRA;77 - 1 - TB;29/09/2026 15:50;29/09/2026 15:50;Mesmo horário de chegada + imóvel
 Claine Luisa Figueiredo Torraca;Equipe 3;17708003;428 - JARDIM COIMBRA;Q031;Rua SILVIO VERAO PEREIRA;77 - 1 - TB;29/09/2026 15:50;29/09/2026 15:57;Mesmo horário de chegada + imóvel
 Claine Luisa Figueiredo Torraca;Equipe 3;18145819;433 - ÁREA A - RESIDENCIAL PONTA PORÃ 1;Q021;Rua SUINA;295 - 1 - TB;26/10/2026 10:52;26/10/2026 10:58;Mesmo horário de chegada + imóvel
