@@ -1,5 +1,9 @@
 # Registro de decisões (mais recente primeiro)
 
+## 01/12/2026 — Novembro/2026 fechado; home = Dezembro/2026
+- Verificado turno a turno que os dias de chuva dentro dos períodos de Brauher, Patricia e Juliana **não descontam**: chuva automática (regra suprema) e paradas coletivas confirmadas das equipes (03/11 Eq.2 e Eq.4, 03–04/11 Eq.3), 04–09/11 «Levantamento de Índice» (todos), e 05–30/10 Patricia em «Reunião/Treinamento». Descontaram só: Brauher 29/10 tarde e 30/10 manhã; Juliana 10 e 11/11 (4 turnos); Patricia nenhum no período.
+- `fechar_mes.py fechar "Novembro/2026"` (congelado, com cópia de segurança) e `data/config_home.json` apontando para `semanas_335-339.xlsx` (Dezembro/2026). A conferência de «dias sem trabalho esperando classificação» só é feita pela página validar.html; o fechamento seguiu por decisão da coordenação.
+
 ## 01/12/2026 — Decisão das 4 férias pendentes de Novembro
 - **Rozana Reis da Silva** (10/11–30/11): não eram férias, é atestado → `ferias_nao` + lançamento «Ausência justificada» 10/11–30/11 (sem desconto no período).
 - **Brauher Luiz Alvarenga Gonzalez** (28/10–06/11), **Patricia Lanjer de Souza Domingues** (26/10–06/11) e **Juliana Patricia Goncalves** (03/11–11/11): não eram férias → `ferias_nao` (os dias contam como falta). Os dias de chuva dentro desses períodos continuam **sem desconto** (paradas coletivas confirmadas das equipes e «Chuva — regra suprema»); só os demais turnos sem lançamento descontam.
