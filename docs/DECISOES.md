@@ -1,5 +1,11 @@
 # Registro de decisões (mais recente primeiro)
 
+## 02/12/2026 — Fim dos formulários do GitHub; home com «Pendências de lançamento» e celular mais enxuto
+- Removidos: workflow `lancar-atestado.yml`, `.github/ISSUE_TEMPLATE/*`, `atestado.html` e `gerar_form_atestado.py` (o validar + Worker é o caminho único; `lancar_atestado.py`/`lancar_ausencia.py` ficam, pois o `aplicar_decisao.py` os usa). `OPERACAO.md`/`CLAUDE.md` atualizados.
+- Home: cartão «Pendências de lançamento» (detecções pendentes vêm do JSON público; «dias sem trabalho» e «contestações» vêm do Worker, que a home não acessa: o validar grava só as **contagens**, sem nomes, em `localStorage.pendLancSentinela` e a home as lê, com «conferido há X»). Escondido no modo apresentação.
+- Home: «Agentes em Situação Crítica» mostra os 5 piores e «Ver todos os N» abre o resto; cabeçalho compacto no celular (período e ícones na mesma linha, atalhos em fileira rolável); 5º cartão de KPI ocupa a linha inteira no celular. `sw.js` v14.
+- Testes: `test_sessao10_navegador.py` deixou de supor nível OURO e cor do 1º agente (o Hall agora abre em Dezembro, com poucos agentes).
+
 ## 01/12/2026 — Novembro/2026 fechado; home = Dezembro/2026
 - Verificado turno a turno que os dias de chuva dentro dos períodos de Brauher, Patricia e Juliana **não descontam**: chuva automática (regra suprema) e paradas coletivas confirmadas das equipes (03/11 Eq.2 e Eq.4, 03–04/11 Eq.3), 04–09/11 «Levantamento de Índice» (todos), e 05–30/10 Patricia em «Reunião/Treinamento». Descontaram só: Brauher 29/10 tarde e 30/10 manhã; Juliana 10 e 11/11 (4 turnos); Patricia nenhum no período.
 - `fechar_mes.py fechar "Novembro/2026"` (congelado, com cópia de segurança) e `data/config_home.json` apontando para `semanas_335-339.xlsx` (Dezembro/2026). A conferência de «dias sem trabalho esperando classificação» só é feita pela página validar.html; o fechamento seguiu por decisão da coordenação.

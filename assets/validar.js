@@ -187,11 +187,15 @@ function atualizarContadores() {
     if (!c) continue;
     c.hidden = !n; c.textContent = n || ''; b.setAttribute('aria-label', n ? `${b.firstChild.textContent}, ${n} ${rot[aba]}` : b.firstChild.textContent);
   }
+  // guarda só as CONTAGENS (nunca nomes) para o cartão «Pendências de lançamento» da home, que não tem acesso ao Worker
+  if (contagemRemota) { try { localStorage.setItem('pendLancSentinela', JSON.stringify({ dias: contagem.dias, contest: contagem.contest, ts: Date.now() })); } catch (e) {} }
 }
+let contagemRemota = false;
 async function carregarContadoresRemotos() {   // em segundo plano: não segura a tela
   const [a, b] = await Promise.allSettled([api('/sugestoes'), api('/contestacoes')]);
   if (a.status === 'fulfilled') { sugestoes = a.value.itens || []; gerado = a.value.gerado_em || ''; contagem.dias = chavesDe().length; }
   if (b.status === 'fulfilled') contagem.contest = (b.value.itens || []).filter(i => i.status === 'aberta').length;
+  contagemRemota = a.status === 'fulfilled' && b.status === 'fulfilled';
   atualizarContadores();
 }
 

@@ -561,3 +561,19 @@ function baixarRankingCSV() {
   a.download = 'ranking-sentinela.csv'; document.body.appendChild(a); a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }
+
+/* Cartão «Pendências de lançamento» (home): as contagens de «dias sem trabalho» e «contestações» vêm do Worker, que só o validar acessa;
+   o validar guarda as contagens (sem nomes) no navegador e a home as mostra, com a hora em que foram conferidas. */
+(function () {
+  var box = document.getElementById('pendLanc'); if (!box) return;
+  var d = null; try { d = JSON.parse(localStorage.getItem('pendLancSentinela') || 'null'); } catch (e) {}
+  if (!d) return;
+  ['dias', 'contest'].forEach(function (k) {
+    var a = box.querySelector('[data-pl=' + k + ']'); if (!a || typeof d[k] !== 'number') return;
+    a.querySelector('b').textContent = d[k]; if (d[k] > 0) a.classList.add('tem');
+  });
+  var min = Math.max(0, Math.round((Date.now() - d.ts) / 60000));
+  var qd = min < 60 ? 'há ' + min + ' min' : min < 1440 ? 'há ' + Math.round(min / 60) + ' h' : 'há ' + Math.round(min / 1440) + ' dia(s)';
+  var info = document.getElementById('plInfo'); if (info) info.textContent = 'Conferido no validar ' + qd + (min > 1440 ? ' — abra o validar para atualizar.' : '.');
+})();
+

@@ -1,4 +1,4 @@
-"""Testes do lançamento de atestado por issue (scripts/lancar_atestado.py)."""
+"""Testes do lançamento de atestado (scripts/lancar_atestado.py, usado pelo Worker via aplicar_decisao)."""
 import json, os, sys, tempfile
 sys.path.insert(0, os.path.dirname(__file__))
 import lancar_atestado as la
@@ -34,14 +34,6 @@ with tempfile.TemporaryDirectory() as d:
         antes = open(cron).read()
         ok, msg = la.lancar(c, cron, nomes)
         chk(f"recusa: {nome}", (not ok) and open(cron).read() == antes)
-
-# formulário gerado bate com agentes_nomes.json
-import gerar_form_atestado as g
-with tempfile.TemporaryDirectory() as d:
-    out = os.path.join(d, "a.yml")
-    n = g.gerar("data/agentes_nomes.json", out)
-    chk("formulário lista todos os agentes", n == len(json.load(open("data/agentes_nomes.json"))))
-    chk("formulário sem CID/diagnóstico pedido", "CID" in open(out, encoding="utf-8").read())
 
 print("\n✅ Todos os testes de atestado passaram." if not falhas else f"\n❌ {falhas} falha(s).")
 sys.exit(1 if falhas else 0)

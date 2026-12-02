@@ -132,15 +132,18 @@ with sync_playwright() as p:
     checar("busca por nome", al.locator(".slot").count() >= 1 and al.locator(".slot").count() < len(do_mes))
     al.fill("#fBusca", "zzzzzz"); al.wait_for_timeout(200)
     checar("sem resultado mostra aviso", "Nenhuma cartinha" in al.inner_text("#resumo"))
-    al.fill("#fBusca", ""); al.click("#niveis .nv[data-nivel='OURO']"); al.wait_for_timeout(250)
-    checar("filtro por nível", all("OURO" in t for t in al.eval_on_selector_all(".slot .c-rodape span:first-child", "e=>e.map(x=>x.textContent)")))
+    # o mês aberto (Dezembro) tem poucos agentes e pode não ter todos os níveis: usa o primeiro nível que existir
+    al.fill("#fBusca", ""); al.wait_for_timeout(300)
+    nivel = al.eval_on_selector_all("#niveis .nv[data-nivel]", "e=>e.map(x=>x.dataset.nivel).filter(Boolean)")[0]
+    al.click(f"#niveis .nv[data-nivel='{nivel}']"); al.wait_for_timeout(250)
+    checar("filtro por nível", all(nivel in t for t in al.eval_on_selector_all(".slot .c-rodape span:first-child", "e=>e.map(x=>x.textContent)")))
     al.click("#niveis .nv[data-nivel='']"); al.wait_for_timeout(250)
     n_todos = al.locator(".slot").count(); chips = al.locator("#niveis .nv").count()
     checar("atalhos por nível: «Todos» mostra o total do mês", chips >= 2 and al.inner_text("#niveis .nv[data-nivel='']").split()[-1] == str(n_todos), al.inner_text("#niveis"))
-    ouro = al.locator("#niveis .nv[data-nivel='OURO']")
+    ouro = al.locator(f"#niveis .nv[data-nivel='{nivel}']")
     if ouro.count():
         n_ouro = int(ouro.inner_text().split()[-1]); ouro.click(); al.wait_for_timeout(250)
-        checar("atalho de nível preenche o filtro e mostra só esse nível", al.input_value("#fNivel") == "OURO" and al.locator(".slot").count() == n_ouro and ouro.get_attribute("aria-pressed") == "true", f"{al.input_value('#fNivel')} {al.locator('.slot').count()} x {n_ouro}")
+        checar("atalho de nível preenche o filtro e mostra só esse nível", al.input_value("#fNivel") == nivel and al.locator(".slot").count() == n_ouro and ouro.get_attribute("aria-pressed") == "true", f"{al.input_value('#fNivel')} {al.locator('.slot').count()} x {n_ouro}")
         al.click("#niveis .nv[data-nivel='']"); al.wait_for_timeout(250)
     al.click("#maisAcoes > summary"); al.check("#apres"); al.keyboard.press("Escape")
     checar("modo apresentação borra nomes do álbum", al.evaluate("getComputedStyle(document.querySelector('.slot .c-nome')).filter") != "none")
@@ -166,7 +169,7 @@ with sync_playwright() as p:
     px = im.evaluate("""async () => { const bl = await Carta.png(Object.values(AGENTES_DADOS.agentes)[0], Object.values(AGENTES_DADOS.agentes)[0].meses);
       const bm = await createImageBitmap(bl), c = document.createElement('canvas'); c.width = bm.width; c.height = bm.height; const x = c.getContext('2d'); x.drawImage(bm, 0, 0);
       const g = (a, b) => Array.from(x.getImageData(a, b, 1, 1).data); return { canto: g(3, 3), centro: g(Math.round(bm.width * .5), Math.round(bm.height * .5)), n: g(Math.round(bm.width * .5), Math.round(bm.height * .5) - 120) }; }""")
-    checar("fora da carta o fundo é claro; dentro, a cor da carta", px["canto"][0] > 220 and px["centro"][2] < 200, str(px))
+    checar("fora da carta o fundo é claro; dentro, a cor da carta (difere do fundo, qualquer que seja o nível do 1º agente)", px["canto"][0] > 220 and sum(abs(a - b) for a, b in zip(px["canto"][:3], px["centro"][:3])) > 60, str(px))
     im.evaluate("""() => { window.__chamadas = []; Object.defineProperty(navigator, 'userAgent', { value: 'Mozilla/5.0 (Linux; Android 14) Mobile', configurable: true }); Object.defineProperty(navigator, 'canShare', { value: () => true, configurable: true });
       Object.defineProperty(navigator, 'share', { value: async d => { window.__chamadas.push({ n: d.files.length, tipo: d.files[0].type, nome: d.files[0].name, texto: d.text }); }, configurable: true }); }""")
     im.click("#bZap")

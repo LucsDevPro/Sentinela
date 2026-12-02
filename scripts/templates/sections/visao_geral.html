@@ -15,6 +15,19 @@
     {{ legend_chip("#6B7A8F", "% Pendência", "% Pendência = (Imóveis Fechados + Recusados) ÷ Total Geral") }}
   </div>
 
+  {% if atencao is not none %}
+  <section class="pend-lanc" id="pendLanc" aria-label="Pendências de lançamento">
+    <h3>📝 Pendências de lançamento</h3>
+    <div class="pl-chips">
+      <a class="pl-chip{% if atencao.pendentes %} tem{% endif %}" href="{{ lancamentos_href }}#ferias"><b>{{ atencao.pendentes|length }}</b><span>detecção(ões) de férias/chuva para decidir</span></a>
+      <a class="pl-chip" href="{{ lancamentos_href }}#dias" data-pl="dias"><b>—</b><span>dias sem trabalho para classificar</span></a>
+      <a class="pl-chip" href="{{ lancamentos_href }}#contest" data-pl="contest"><b>—</b><span>contestações abertas</span></a>
+      <a class="pl-chip pl-novo" href="{{ lancamentos_href }}#novo"><b>＋</b><span>Novo lançamento</span></a>
+    </div>
+    <small class="pl-info" id="plInfo">Os números de «dias sem trabalho» e «contestações» aparecem depois que alguém abrir o validar neste aparelho.</small>
+  </section>
+  {% endif %}
+
   {% if atencao and atencao.total %}
   <details class="atencao" id="quadroAtencao">
     <summary><h3>⚠️ O que pede atenção ({{ atencao.total }})</h3></summary>
@@ -34,10 +47,9 @@
   {% endif %}
 
   <h3 style="margin-bottom:6px;font-size:1.05rem;">Agentes em Situação Crítica ({{ crit_count }})</h3>
-  <p class="table-hint" style="margin-top:0">Todos os agentes críticos, do maior para o menor % de visitas rápidas. Clique em um agente para ver mais detalhes.</p>
+  <p class="table-hint" style="margin-top:0">Do maior para o menor % de visitas rápidas — os 5 piores aparecem primeiro. Clique em um agente para ver mais detalhes.</p>
   {% macro det(rot, v, casas=0, suf="") -%}<div class="cd-item"><span class="cd-v">{% if v is number and v == v %}{{ v|br(casas) }}{{ suf }}{% elif v %}{{ v }}{% else %}—{% endif %}</span><span class="cd-l">{{ rot }}</span></div>{%- endmacro %}
-  <div class="criticos-list">
-    {% for r in criticos %}
+  {% macro critico_item(r) -%}
     <details class="critico-item">
       <summary>
         <span class="ci-pct">{{ r.pct_rapidas|br(1) }}%</span>
@@ -54,7 +66,14 @@
       </div>
       <a class="ci-link" href="#" onclick="goToSection('agentes');return false;">Ver na aba Agentes →</a>
     </details>
-    {% endfor %}
+  {%- endmacro %}
+  <div class="criticos-list">
+    {% for r in criticos[:5] %}{{ critico_item(r) }}{% endfor %}
+    {% if criticos|length > 5 %}
+    <details class="crit-resto"><summary class="ver-todos">Ver todos os {{ criticos|length }} agentes críticos (mais {{ criticos|length - 5 }})</summary>
+      {% for r in criticos[5:] %}{{ critico_item(r) }}{% endfor %}
+    </details>
+    {% endif %}
   </div>
 
   <div class="charts-grid">

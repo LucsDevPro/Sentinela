@@ -183,7 +183,7 @@ o `.html` dela, não precisa tocar no Python.
 ├── CLAUDE.md  README.md  requirements.txt  .gitignore  .gitattributes  .env.example
 ├── *.html (raiz)        ← páginas publicadas pelo Pages; NÃO mover (URLs, sw.js, manifest, workflows)
 │   ├── index.html · acumulado.html · transparencia.html (redireciona) · assets/como_calcula.js   ← GERADOS (não editar à mão)
-│   ├── validar.html · agente.html · album.html · comparar.html · contestacao.html · projecao.html · atestado.html
+│   ├── validar.html · agente.html · album.html · comparar.html · contestacao.html · projecao.html
 │   └── home_editor.html · cronograma_editor.html · deteccao_editor.html   ← editores (abrir no navegador)
 ├── sw.js · manifest.webmanifest   ← app instalável no celular (só guarda a "casca" de validar.html)
 ├── historico/            ← páginas HTML de cada mês/semana arquivados (GERADAS)
@@ -199,7 +199,7 @@ o `.html` dela, não precisa tocar no Python.
 ├── scripts/
 │   ├── coletar_evisita.py (fachada) · coleta/ (16 módulos: parâmetros, regras, ranking, planilhas, cache) · generate_dashboard.py · gerar_agentes.py
 │   ├── aplicar_decisao.py · lancar_ausencia.py · lancar_atestado.py · fechar_mes.py · publicar_sugestoes.py
-│   ├── gerar_form_atestado.py · gerar_transparencia.py · gerar_mapa.py · icones.py · meses_arquivados.py
+│   ├── gerar_transparencia.py · gerar_mapa.py · icones.py · meses_arquivados.py
 │   ├── semanas_evisita.py · validar_ciclos.py · validar_json.py · xlsx_scan.py · rodar_testes.py · test_*.py
 │   ├── style.css · bootstrap.js · chart.umd.js
 │   └── templates/ (base.html, macros.html, charts.js, sections/*.html — um arquivo por aba)
@@ -208,8 +208,7 @@ o `.html` dela, não precisa tocar no Python.
 ├── registros/            ← planilha de férias/ausências lançadas em 01/11/2026 + LEIA-ME.txt (sem categorias, repositório público)
 ├── docs/                 ← REGRAS.md, DECISOES.md, MAPA.md (gerado), INSTALACAO.md, OPERACAO.md, REGRAS_DETALHADAS.md
 └── .github/
-    ├── workflows/        ← update-dashboard.yml (dom/seg/ter 07:00 UTC), aplicar-decisao.yml, lancar-atestado.yml
-    └── ISSUE_TEMPLATE/   ← atestado.yml, ferias.yml (gerados por gerar_form_atestado.py), config.yml
+    └── workflows/        ← update-dashboard.yml (dom/seg/ter 07:00 UTC), aplicar-decisao.yml, regenerar-mes.yml
 ```
 
 ## Como funciona dali pra frente
@@ -477,45 +476,21 @@ essas planilhas, então os números publicados não mudam.
 
 ---
 
-## Lançar atestado pelo GitHub (formulário pré-preenchido)
+## Lançar atestado, folga e férias (validar.html)
 
-**Jeito mais fácil:** abra `atestado.html` no site publicado
-(`https://lucsdevpro.github.io/Sentinela/atestado.html`), escolha o agente e as
-datas (já vêm com hoje) e clique em **Abrir formulário já preenchido**. O GitHub abre com
-tudo preenchido; basta clicar em *Submit new issue*.
+Os formulários de issue do GitHub e a página `atestado.html` foram **removidos em 02/12/2026**: o caminho único é a
+página `validar.html` (com PIN) → Worker → `aplicar-decisao.yml`. Lá a coordenação:
 
-Também dá para ir em **Issues → New issue → Lançar atestado**.
+- **Dias sem trabalho:** por agente, com botões prontos (Atestado, Folga, Falta, «Ajustar dias…»), um toque lança.
+- **Novo lançamento / Calendário:** atestado, folga, meia folga, férias para qualquer período.
+- **Férias pendentes:** confirmar, não é férias (vira falta) ou ajustar.
 
-O que acontece depois (`.github/workflows/lancar-atestado.yml`):
-1. Confere agente e datas. Se algo estiver errado, comenta na issue e **não grava nada**.
-2. Acrescenta `{"alvo":"agente","id_agente":N,"motivo":"Atestado",...}` em
-   `data/cronograma_ausencias.json` (repetir o mesmo pedido não duplica).
-3. Faz o commit, dispara a atualização do site (sem recoletar no e-Visita), comenta e fecha a issue.
-
-Regras e cuidados:
-- Só dono, membros e colaboradores do repositório conseguem lançar (outras issues são ignoradas).
-- O formulário **não pede CID nem diagnóstico**; só ficam datas e o rótulo "Atestado".
-  Se o repositório for público, o nome do agente fica visível na issue — prefira repositório privado.
-- Atestado lançado tira os dias de "Turno sem lançamento" e dos dias esperados: **não desconta ponto**.
-- Entrou ou saiu agente? Rode `python scripts/gerar_form_atestado.py` e envie o
-  `.github/ISSUE_TEMPLATE/atestado.yml` atualizado.
-- Para desfazer um lançamento errado, remova a linha em `data/cronograma_ausencias.json`
-  (ou use o `cronograma_editor.html`).
+Regras que continuam valendo: o atestado entra como «Ausência justificada» (nunca CID nem diagnóstico), tira os dias de
+«Turno sem lançamento» e dos dias esperados (**não desconta ponto**); férias ajustadas à mão vencem a detecção; férias
+canceladas viram falta. Entrou/saiu agente? Basta atualizar `data/agentes_nomes.json` (a lista do validar vem dele).
+Para desfazer um lançamento: botão **Desfazer** logo após o envio, o histórico do validar ou `cronograma_editor.html`.
 
 ---
-
-### Lançar, ajustar ou cancelar férias (formulário no GitHub)
-
-Em `atestado.html` escolha **Férias — definir ou ajustar** ou **Férias — cancelar** (ou vá em
-Issues → New issue → "Férias (definir, ajustar ou cancelar)"). O workflow `lancar-atestado.yml`:
-
-- **Definir/ajustar:** o período informado vira o período final das férias (máx. 30 dias). Se já havia férias
-  detectadas tocando o período, são ajustadas; senão cria uma nova. O ajuste fica protegido
-  (`ajustado_manual`): a detecção automática não estica nem encolhe mais.
-- **Cancelar:** os dias informados viram **falta**; o que sobrar fora do período continua como férias.
-- O tipo é reconhecido pelo próprio formulário (não depende de labels existirem no repositório).
-- Entrada de férias ajustada à mão sempre vence a detecção; dias fora dela, sem trabalho, contam como falta.
-- Entrou/saiu agente? Rode `python scripts/gerar_form_atestado.py` e envie os dois `.yml` de `.github/ISSUE_TEMPLATE/`.
 
 ### Cuidado ao copiar para o GitHub
 

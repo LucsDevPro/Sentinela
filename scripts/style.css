@@ -690,3 +690,43 @@ body{background:radial-gradient(ellipse at 50% -18%,rgba(33,105,167,.08),transpa
 .atencao > summary::before { content: "▸"; display: inline-block; margin-right: 6px; transition: transform .15s; }
 .atencao[open] > summary::before { transform: rotate(90deg); }
 body.modo-apresentacao .atencao .at-item b { filter: blur(6px); }
+
+/* ===== Home: cartão «Pendências de lançamento», críticos com «ver todos» e cabeçalho compacto no celular (02/12/2026) ===== */
+.pend-lanc { background: var(--card, #fff); border: 1px solid var(--border, #d9e0ec); border-radius: 12px; padding: 12px 14px; margin: 0 0 16px; }
+.pend-lanc h3 { font-size: 1rem; margin: 0 0 10px; }
+.pl-chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.pl-chip { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 12px; border: 1px solid var(--border, #d9e0ec); border-radius: 10px; text-decoration: none; color: inherit; background: rgba(120, 140, 170, .06); }
+.pl-chip b { font: 700 1.5rem/1 var(--f-num, inherit); min-width: 1.6ch; text-align: center; opacity: .55; }
+.pl-chip span { font-size: .82rem; line-height: 1.25; }
+.pl-chip.tem { border-color: #d98a1f; background: rgba(217, 138, 31, .12); }
+.pl-chip.tem b { opacity: 1; color: #b36b00; }
+.pl-chip.pl-novo b { opacity: 1; color: #1a73e8; }
+.pl-chip:hover, .pl-chip:focus-visible { outline: 2px solid #1a73e8; outline-offset: 1px; }
+.pl-info { display: block; margin-top: 8px; color: var(--muted, #6b7a90); font-size: .75rem; }
+@media (max-width: 900px) { .pl-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .pl-chip { padding: 8px; gap: 8px; } .pl-chip span { font-size: .76rem; } }
+body.modo-apresentacao .pend-lanc { display: none; }
+
+.crit-resto > summary.ver-todos { list-style: none; cursor: pointer; text-align: center; padding: 12px; margin: 10px 0; min-height: 44px; border: 1px dashed currentColor; border-radius: 10px; font-weight: 600; opacity: .85; }
+.crit-resto > summary.ver-todos::-webkit-details-marker { display: none; }
+.crit-resto[open] > summary.ver-todos { opacity: .6; }
+.crit-resto[open] > summary.ver-todos::after { content: " — recolher"; }
+.critico-item > summary .ci-mais { display: inline-block; padding: 8px 4px; }   /* alvo de toque maior para «mais detalhes» */
+
+@media (max-width: 640px) {
+  header { padding: 10px 0 8px; }
+  header .container { gap: 8px; }
+  .header-brand { gap: 10px; }
+  .header-brand img { height: 28px; padding: 3px 6px; }
+  header h1 { font-size: 1.15rem; letter-spacing: .03em; }
+  .header-meta { font-size: .68rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: calc(100vw - 110px); }
+  .header-actions { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+  .header-actions .period-select { grid-column: 1; grid-row: 1; width: 100%; min-width: 0; text-overflow: ellipsis; }
+  .header-actions .htools { grid-column: 2; grid-row: 1; }
+  .header-actions .hnav { grid-column: 1 / -1; grid-row: 2; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .header-actions .hnav::-webkit-scrollbar { display: none; }
+  .header-actions .hnav .hbtn { flex: 0 0 auto; white-space: nowrap; font-size: .78rem; padding: 6px 10px; }
+  .header-actions .hopts { grid-column: 1 / -1; grid-row: 3; display: flex; gap: 8px; font-size: .72rem; }
+  .header-actions .hopts .hopt { padding: 4px 8px; min-height: 32px; }
+}
+@media (max-width: 640px) { .kpi-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; } }   /* o 5º cartão não fica sozinho pela metade */

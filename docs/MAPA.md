@@ -127,12 +127,6 @@ Constantes: ROOT@28, LAZY@29, DIAS_UTEIS_MES_REF@35, META_VISITAS_DIA_REF@36, TE
 
 Constantes: ROOT@12, EQUIPE_BLOQUEIO@16, LABEL_MES_RE@17, _MESES_NUM@133
 
-## scripts/gerar_form_atestado.py (126 linhas)
-
-- L9 `rotulo(id_agente, info)`
-- L14 `gerar(caminho_nomes, saida)`
-- L67 `gerar_ferias(caminho_nomes, saida)`
-
 ## scripts/gerar_forma_carta.py (83 linhas)
 
 - L18 `amostrar()`

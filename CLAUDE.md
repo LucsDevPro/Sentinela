@@ -22,7 +22,7 @@ Editores .html ─▶ Worker Cloudflare ─▶ repository_dispatch ─▶ script
 | Ranking e dias esperados | `coleta/ausencias_ranking.py` → `_preparar_ranking` |
 | Detecção de férias/chuva | `coleta/deteccao.py`; `CONFIRMAR_*_AUTOMATICAMENTE` em `pontos.py` |
 | Cronograma / justificativas | `data/cronograma_ausencias.json`, `coleta/auxiliares.py`, `MOTIVOS_CRONOGRAMA` (`parametros.py`) |
-| Agentes, equipes, ciclos, meses | `coleta/parametros.py`; nomes em `data/agentes_nomes.json`; depois `python3 scripts/gerar_form_atestado.py` |
+| Agentes, equipes, ciclos, meses | `coleta/parametros.py`; nomes em `data/agentes_nomes.json` |
 | Painel Custos | `generate_dashboard.py` (`build_kpi_custos`, `build_custos_*`) + `templates/sections/custos.html` |
 | Visual / abas | `scripts/style.css`, `bootstrap.js`, `templates/charts.js`, `templates/sections/*.html`, `base.html` |
 | Páginas editáveis da raiz | `.html` só tem estrutura; código em `assets/<nome>.js/.css` |
