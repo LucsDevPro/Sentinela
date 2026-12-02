@@ -3,6 +3,31 @@
 const G = window.SENT_GRAF;
 if (window.aplicarTemaGraficos) window.aplicarTemaGraficos();
 
+/* Desenho sob demanda: só o gráfico da aba aberta é criado no carregamento (a home tinha 13 canvas, a maioria em abas escondidas).
+   Os demais ficam em _adiados e são criados quando a aba abre (goToSection) ou antes de imprimir. Ao criar, retinge com o tema atual. */
+const _adiados = [];
+function _graficoVisivel(canvas) {
+  const sec = canvas.closest('.section');
+  return !sec || sec.classList.contains('active');
+}
+function _criarGrafico(canvas, cfg) {
+  const ch = new Chart(canvas, cfg);
+  if (G.retingir) { try { G.retingir(ch); ch.update('none'); } catch (e) {} }
+  return ch;
+}
+function graficoLazy(canvas, cfg) {
+  if (!canvas) return null;
+  if (_graficoVisivel(canvas)) return _criarGrafico(canvas, cfg);
+  _adiados.push({ canvas: canvas, cfg: cfg });
+  return null;
+}
+window.desenharGraficosPendentes = function (todos) {
+  for (let i = _adiados.length - 1; i >= 0; i--) {
+    const a = _adiados[i];
+    if (todos || _graficoVisivel(a.canvas)) { _adiados.splice(i, 1); _criarGrafico(a.canvas, a.cfg); }
+  }
+};
+
 function papelClasse(cls) { return cls.includes('CRÍTICO') ? 'critico' : cls.includes('ATENÇÃO') ? 'atencao' : 'bom'; }
 // `respiro: true` = 2 px da cor do fundo entre segmentos. A borda precisa existir JÁ na criação: o Chart.js não anima de "indefinido" para uma cor.
 function respiro(ds) { return ds.respiro ? Object.assign({ borderColor: G.superficie(), borderWidth: 2 }, ds) : ds; }
@@ -26,7 +51,7 @@ function opcoesAgentes(extra) {
 
 (function () {   // Distribuição por classificação: rosca fina com o total de agentes no centro
   const c = {{ chart_data.class_counts | tojson }};
-  new Chart(document.getElementById('chartClass'), {
+  graficoLazy(document.getElementById('chartClass'), {
     type: 'doughnut',
     data: { labels: ['Normal', 'Atenção', 'Crítico'],
       datasets: [porEstado(['bom', 'atencao', 'critico'], { data: c, respiro: true, hoverOffset: 4 })] },
@@ -35,7 +60,7 @@ function opcoesAgentes(extra) {
   });
 })();
 
-new Chart(document.getElementById('chartTeam'), {
+graficoLazy(document.getElementById('chartTeam'), {
   type: 'bar',
   data: { labels: {{ chart_data.teams | tojson }},
     datasets: [
@@ -50,7 +75,7 @@ new Chart(document.getElementById('chartTeam'), {
 (function(){
   const d = {{ chart_data.agents_pct | tojson }}.slice().sort((a,b) => b.v - a.v);
   sizeForAgents('chartPct', d.length);
-  new Chart(document.getElementById('chartPct'), {
+  graficoLazy(document.getElementById('chartPct'), {
     type: 'bar',
     data: { labels: d.map(a => a.label),
       datasets: [porEstado(d.map(a => papelClasse(a.cls)), { label: '% de visitas rápidas', data: d.map(a => a.v), sufixo: '%', casas: 1 })] },
@@ -62,7 +87,7 @@ new Chart(document.getElementById('chartTeam'), {
 (function () {   // Nota média por equipe no MÊS INTEIRO (a visão semana a semana saiu: cada semana parte de 100 e escondia as perdas acumuladas)
   const C = {{ comparacao_semanal | tojson }};
   const eqs = Object.keys(C.equipes), valores = eqs.map(eq => C.equipes[eq][C.equipes[eq].length - 1]);
-  new Chart(document.getElementById('chartTeamSemanal'), {
+  graficoLazy(document.getElementById('chartTeamSemanal'), {
     type: 'bar',
     data: { labels: eqs, datasets: [serie('serie1', { label: 'Nota média do mês', data: valores, casas: 1 })] },
     options: { responsive: true, maintainAspectRatio: false, layout: { padding: { top: 26 } },
@@ -72,7 +97,7 @@ new Chart(document.getElementById('chartTeam'), {
 })();
 {% endif %}
 
-new Chart(document.getElementById('chartTeamStack'), {
+graficoLazy(document.getElementById('chartTeamStack'), {
   type: 'bar',
   data: { labels: {{ chart_data.teams | tojson }},
     datasets: [
@@ -85,7 +110,7 @@ new Chart(document.getElementById('chartTeamStack'), {
     plugins: { legend: { position: 'bottom' }, valores: { ativo: true, posicao: 'dentro', omitirZero: true } } }
 });
 
-new Chart(document.getElementById('chartTeamStatus'), {
+graficoLazy(document.getElementById('chartTeamStatus'), {
   type: 'bar',
   data: { labels: {{ chart_data.teams | tojson }},
     datasets: [
@@ -101,7 +126,7 @@ new Chart(document.getElementById('chartTeamStatus'), {
 (function(){
   const d = {{ chart_data.custo_data | tojson }}.slice().sort((a,b) => b.v - a.v);
   sizeForAgents('chartCusto', d.length);
-  new Chart(document.getElementById('chartCusto'), {
+  graficoLazy(document.getElementById('chartCusto'), {
     type: 'bar',
     data: { labels: d.map(a => a.label),
       datasets: [porEstado(d.map(a => a.v > {{ custo_faixa_alto }} ? 'critico' : a.v > {{ custo_faixa_medio }} ? 'atencao' : 'bom'),
@@ -114,7 +139,7 @@ new Chart(document.getElementById('chartTeamStatus'), {
 (function(){
   const d = {{ chart_data.horas_data | tojson }}.slice().sort((a,b) => a.v - b.v);
   sizeForAgents('chartHoras', d.length);
-  new Chart(document.getElementById('chartHoras'), {
+  graficoLazy(document.getElementById('chartHoras'), {
     type: 'bar',
     data: { labels: d.map(a => a.label),
       datasets: [porEstado(d.map(a => a.v < {{ horas_uteis_baixo }} ? 'critico' : a.v < {{ horas_uteis_alto }} ? 'atencao' : 'bom'),
@@ -126,7 +151,7 @@ new Chart(document.getElementById('chartTeamStatus'), {
 (function(){
   const d = {{ chart_data.horas_trab_dia_data | tojson }}.slice().sort((a,b) => a.v - b.v);
   sizeForAgents('chartHorasTrabDia', d.length);
-  new Chart(document.getElementById('chartHorasTrabDia'), {
+  graficoLazy(document.getElementById('chartHorasTrabDia'), {
     type: 'bar',
     data: { labels: d.map(a => a.label), datasets: [serie('serie1', { label: 'Horas trabalhadas por dia', data: d.map(a => a.v), sufixo: ' h', casas: 1 })] },
     options: opcoesAgentes()
@@ -136,7 +161,7 @@ new Chart(document.getElementById('chartTeamStatus'), {
 (function(){
   const d = {{ chart_data.horas_trab_semana_data | tojson }}.slice().sort((a,b) => a.v - b.v);
   sizeForAgents('chartHorasTrabSemana', d.length);
-  new Chart(document.getElementById('chartHorasTrabSemana'), {
+  graficoLazy(document.getElementById('chartHorasTrabSemana'), {
     type: 'bar',
     data: { labels: d.map(a => a.label), datasets: [serie('serie1', { label: 'Horas trabalhadas por semana', data: d.map(a => a.v), sufixo: ' h', casas: 1 })] },
     options: opcoesAgentes()
@@ -146,7 +171,7 @@ new Chart(document.getElementById('chartTeamStatus'), {
 {% if chart_data.pend_top15 %}
 (function(){
   const p = {{ chart_data.pend_top15 | map(attribute="pct") | list | tojson }};
-  new Chart(document.getElementById('chartPendTop'), {
+  graficoLazy(document.getElementById('chartPendTop'), {
     type: 'bar',
     data: { labels: {{ chart_data.pend_top15 | map(attribute="label") | list | tojson }},
       datasets: [porEstado(p.map(v => v > 40 ? 'critico' : v > 25 ? 'atencao' : 'bom'), { label: '% de pendência', data: p, sufixo: '%', casas: 1 })] },
@@ -159,7 +184,7 @@ new Chart(document.getElementById('chartTeamStatus'), {
 (function(){
   const d = {{ chart_data.ranking_chart | tojson }};
   sizeForAgents('chartRanking', d.length);
-  new Chart(document.getElementById('chartRanking'), {
+  graficoLazy(document.getElementById('chartRanking'), {
     type: 'bar',
     data: { labels: d.map(x => x.label),
       datasets: [{ label: 'Pontuação final', data: d.map(x => x.v), backgroundColor: d.map(x => x.color), casas: 1 }] },
@@ -171,7 +196,7 @@ new Chart(document.getElementById('chartTeamStatus'), {
 {% if chart_data.pe_trend %}
 (function(){
   const peTrend = {{ chart_data.pe_trend | tojson }};
-  new Chart(document.getElementById('chartPeTrend'), {
+  graficoLazy(document.getElementById('chartPeTrend'), {
     data: { labels: peTrend.map(p => 'Semana ' + p.semana),
       datasets: [
         serie('serie1', { type: 'bar', label: 'Imóveis abertos', data: peTrend.map(p => p.abertos), yAxisID: 'y', order: 2 }),
@@ -186,7 +211,7 @@ new Chart(document.getElementById('chartTeamStatus'), {
 {% endif %}
 
 {% if ausencias_agg.top15 %}
-new Chart(document.getElementById('chartAusTop'), {
+graficoLazy(document.getElementById('chartAusTop'), {
   type: 'bar',
   data: { labels: {{ ausencias_agg.top15 | map(attribute=0) | list | tojson }},
     datasets: [serie('serie1', { label: 'Ausências', data: {{ ausencias_agg.top15 | map(attribute=1) | list | tojson }} })] },

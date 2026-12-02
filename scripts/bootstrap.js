@@ -9,6 +9,7 @@ function goToSection(id) {
   document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === id));
   document.querySelector('.container').scrollIntoView({ behavior: 'smooth' });
   if (id === 'alertas') carregarAlertas();
+  if (window.desenharGraficosPendentes) window.desenharGraficosPendentes();   // gráficos da aba que abriu (ver charts.js)
 }
 /* ===== Carregamento sob demanda (tabelas de alertas e extratos) =====
    Usa <script> (e não fetch) pra funcionar também com o arquivo aberto direto do disco. */
@@ -260,6 +261,7 @@ function printSection(section) {
   window.print();
 }
 function printFullReport() {
+  if (window.desenharGraficosPendentes) window.desenharGraficosPendentes(true);   // todos os gráficos, mesmo de abas fechadas
   // As tabelas de alertas carregam sob demanda: garante que estão na página antes de imprimir.
   carregarAlertas().then(() => {
     printPrepararTabelas();

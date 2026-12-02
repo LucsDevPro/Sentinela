@@ -262,12 +262,14 @@ Constantes: RAIZ@16
 
 Constantes: AQUI@20, RAIZ@22, TIPOS@24
 
-## scripts/rodar_navegador.py (70 linhas)
+## scripts/rodar_navegador.py (115 linhas)
 
-- L28 `rodar(suite, rapido, timeout)`
-- L39 `main(argv)`
+- L42 `escolher_suites(arquivos, suites)` — Suítes a rodar para a lista de arquivos alterados (puro; testado em test_roda…
+- L56 `arquivos_alterados()` — Arquivos mudados no working tree (vs HEAD) + novos; se não houver mudança, os…
+- L66 `rodar(suite, rapido, timeout)`
+- L77 `main(argv)`
 
-Constantes: AQUI@19, SUITES@20
+Constantes: AQUI@20, SUITES@21, AFETA@32, GERADOS@38, INTERFACE@39
 
 ## scripts/rodar_testes.py (71 linhas)
 

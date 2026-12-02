@@ -108,6 +108,10 @@ with sync_playwright() as p:
     checar("modo apresentação: CSV sai sem nomes", nome1 not in t2 and "Agente 1" in t2)
     # gráficos de barras por agente (canvas: o CSS não borra) trocam os nomes por «Agente N» e voltam ao desligar
     rot = "Object.values(Chart.instances).filter(c => c.options.indexAxis === 'y').map(c => c.data.labels)"
+    antes = pg.evaluate("Object.keys(Chart.instances).length")
+    pg.evaluate("window.desenharGraficosPendentes(true)")   # gráficos de abas fechadas só nascem ao abrir a aba (charts.js)
+    depois = pg.evaluate("Object.keys(Chart.instances).length")
+    checar("gráficos de abas fechadas são adiados e nascem ao serem pedidos (desenho sob demanda)", 0 < antes < depois, f"{antes} -> {depois}")
     ligado = pg.evaluate(rot)
     checar("modo apresentação: gráficos por agente (ex.: % de Visitas Rápidas) mostram «Agente N», sem nomes",
            len(ligado) >= 2 and all(all(str(x).startswith("Agente ") for x in l) for l in ligado), str(ligado[:1])[:120])

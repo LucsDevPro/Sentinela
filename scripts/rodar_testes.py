@@ -17,7 +17,7 @@ import time
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TESTES = ["deteccao", "desempate", "ranking", "ciclos", "atestado", "ausencia", "decisao", "regras", "semanal",
-          "coleta", "sessao8", "sessao9", "sessao10", "turno_evento", "regenerar_mes", "resumo", "cache_leitura", "album", "versionar", "areas_agrupadas", "fotos", "pesos", "sincronizar"]
+          "coleta", "sessao8", "sessao9", "sessao10", "turno_evento", "regenerar_mes", "resumo", "cache_leitura", "album", "versionar", "areas_agrupadas", "fotos", "pesos", "sincronizar", "rodar_navegador"]
 LIMITE_S = 280
 
 

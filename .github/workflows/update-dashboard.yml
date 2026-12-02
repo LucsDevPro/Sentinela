@@ -139,6 +139,7 @@ jobs:
           python scripts/test_ranking.py
           python scripts/test_desempate.py
           python scripts/test_ciclos.py
+          python scripts/test_rodar_navegador.py
           python scripts/test_atestado.py
           python scripts/test_ausencia.py
           python scripts/test_decisao.py

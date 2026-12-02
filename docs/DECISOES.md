@@ -1,5 +1,11 @@
 # Registro de decisões (mais recente primeiro)
 
+## 02/12/2026 (2) — Desempenho: gráficos sob demanda, testes só do que mudou, backups podados
+
+- **Gráficos sob demanda** (`templates/charts.js`): só os canvas da aba aberta são criados no carregamento; os das outras abas nascem em `goToSection` (`desenharGraficosPendentes`) ou antes de imprimir o relatório completo (`todos=true`). Ao nascer, o gráfico é retingido com o tema atual. Quem inspeciona `Chart.instances` deve pedir `desenharGraficosPendentes(true)` antes.
+- **Testes de navegador**: `rodar_navegador.py` sem argumento roda só as suítes afetadas pelo `git diff` (mapa `AFETA` + `GERADOS`/`INTERFACE`); `--tudo` roda todas e é o que vale antes de publicar. Teste: `test_rodar_navegador.py`.
+- **Peso do repositório**: removidos os backups manuais antigos de `data/historico/backup_congelado/` (antes-das-regras-novas, do-almoco, das-justificativas, da-reabertura; 1,7 MB; continuam no histórico do Git). `data/semanas/` NÃO foi mexido: é o cache da coleta, usado por `regenerar_mes` e pelo simulador.
+
 ## 02/12/2026 — Fim dos formulários do GitHub; home com «Pendências de lançamento» e celular mais enxuto
 - Removidos: workflow `lancar-atestado.yml`, `.github/ISSUE_TEMPLATE/*`, `atestado.html` e `gerar_form_atestado.py` (o validar + Worker é o caminho único; `lancar_atestado.py`/`lancar_ausencia.py` ficam, pois o `aplicar_decisao.py` os usa). `OPERACAO.md`/`CLAUDE.md` atualizados.
 - Home: cartão «Pendências de lançamento» (detecções pendentes vêm do JSON público; «dias sem trabalho» e «contestações» vêm do Worker, que a home não acessa: o validar grava só as **contagens**, sem nomes, em `localStorage.pendLancSentinela` e a home as lê, com «conferido há X»). Escondido no modo apresentação.
