@@ -277,7 +277,7 @@
     "motivo": "Falta (agente sem abono automático)",
     "confirmado_automaticamente": true,
     "categoria_coletiva": null,
-    "detectado_em": "02/12/2026 04:18"
+    "detectado_em": "04/12/2026 12:40"
   },
   {
     "tipo": "possiveis_ferias",
@@ -363,8 +363,8 @@
     "nome_agente": "Alana Amanda Fernandes Ovelar",
     "equipe": "Equipe 3",
     "inicio": "18/11/2026",
-    "fim": "01/12/2026",
-    "duracao": 9,
+    "fim": "03/12/2026",
+    "duracao": 11,
     "excesso_30_dias": true,
     "status": "falta",
     "motivo": "Falta (passou de 30 dias de férias)",
@@ -1688,6 +1688,43 @@
     "decidido_via": "coordenação (todas as paralisações coletivas validadas, 13/11/2026)",
     "validada_por": "coordenação (todas as paralisações coletivas validadas, 13/11/2026)",
     "validada_em": "13/11/2026 19:04"
+  },
+  {
+    "tipo": "paralisacao_coletiva",
+    "equipe": "Equipe 4",
+    "agentes_envolvidos": [
+      80,
+      86,
+      110,
+      124,
+      149,
+      157,
+      161,
+      1942,
+      1943,
+      1996,
+      2789
+    ],
+    "nomes_envolvidos": [
+      "Anderson Jose de Santana",
+      "Gisele Lopes Justiniano",
+      "Juliana Patricia Goncalves",
+      "Kariele Jackeline Rodrigues Silva",
+      "Kátia Cilene Silveira Machado",
+      "Rafael Ramos Recalde",
+      "Ramona dos Santos Oliveira",
+      "Rozana Reis da Silva",
+      "Sara Eliane Talaveira de Oliveira",
+      "Silvina Regina de Souza Valiente",
+      "Walquiria Araujo Flores"
+    ],
+    "inicio": "02/12/2026",
+    "fim": "02/12/2026",
+    "duracao": 1,
+    "status": "confirmada",
+    "categoria_coletiva": "Chuva",
+    "confirmado_automaticamente": true,
+    "detectado_em": "04/12/2026 12:40"
   },
   {
     "tipo": "possiveis_ferias",
