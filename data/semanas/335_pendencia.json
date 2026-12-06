@@ -54,12 +54,12 @@
   "672": {
     "nome_agente": "Adriana de Jesus Saraiva",
     "equipe": "Equipe 1",
-    "imoveis_fechados": 42,
+    "imoveis_fechados": 43,
     "imoveis_recusados": 0,
     "fechados_por_area": {
       "404 - JARDIM DOS ESTADOS": 15,
       "402 - JARDIM MARAMBAIA": 24,
-      "406 - JARDIM PRIMAVERA": 3
+      "406 - JARDIM PRIMAVERA": 4
     },
     "recusados_por_area": {},
     "visitas_recusados_raw": [],
@@ -68,10 +68,11 @@
   "85": {
     "nome_agente": "Adriano Ricardo Thiel",
     "equipe": "Equipe 1",
-    "imoveis_fechados": 12,
+    "imoveis_fechados": 19,
     "imoveis_recusados": 0,
     "fechados_por_area": {
-      "407 - MOOCA": 12
+      "407 - MOOCA": 14,
+      "402 - JARDIM MARAMBAIA": 5
     },
     "recusados_por_area": {},
     "visitas_recusados_raw": [],
@@ -111,20 +112,6 @@
     "imoveis_recusados": 0,
     "fechados_por_area": {
       "412 - COHAB": 22
-    },
-    "recusados_por_area": {},
-    "visitas_recusados_raw": [],
-    "paginas_falhas": []
-  },
-  "3101": {
-    "nome_agente": "Carlos Alberto Albiero",
-    "equipe": "Equipe 1",
-    "imoveis_fechados": 30,
-    "imoveis_recusados": 0,
-    "fechados_por_area": {
-      "409 - ANDREAZZA": 2,
-      "408 - PARQUE DE EXPOSIÇÕES": 17,
-      "406 - JARDIM PRIMAVERA": 11
     },
     "recusados_por_area": {},
     "visitas_recusados_raw": [],
@@ -190,6 +177,19 @@
     "visitas_recusados_raw": [],
     "paginas_falhas": []
   },
+  "99": {
+    "nome_agente": "Fabiana de Figueredo Vieira",
+    "equipe": "Equipe 2",
+    "imoveis_fechados": 24,
+    "imoveis_recusados": 0,
+    "fechados_por_area": {
+      "411 - JARDIM AEROPORTO": 11,
+      "410 - SALGADO FILHO": 13
+    },
+    "recusados_por_area": {},
+    "visitas_recusados_raw": [],
+    "paginas_falhas": []
+  },
   "134": {
     "nome_agente": "Tania Maria Montania",
     "equipe": "Equipe 2",
@@ -203,14 +203,28 @@
     "visitas_recusados_raw": [],
     "paginas_falhas": []
   },
-  "99": {
-    "nome_agente": "Fabiana de Figueredo Vieira",
-    "equipe": "Equipe 2",
-    "imoveis_fechados": 24,
+  "3101": {
+    "nome_agente": "Carlos Alberto Albiero",
+    "equipe": "Equipe 1",
+    "imoveis_fechados": 34,
     "imoveis_recusados": 0,
     "fechados_por_area": {
-      "411 - JARDIM AEROPORTO": 11,
-      "410 - SALGADO FILHO": 13
+      "409 - ANDREAZZA": 2,
+      "408 - PARQUE DE EXPOSIÇÕES": 17,
+      "406 - JARDIM PRIMAVERA": 15
+    },
+    "recusados_por_area": {},
+    "visitas_recusados_raw": [],
+    "paginas_falhas": []
+  },
+  "465": {
+    "nome_agente": "Suely Aguiar Alves Luiz",
+    "equipe": "Equipe 2",
+    "imoveis_fechados": 13,
+    "imoveis_recusados": 0,
+    "fechados_por_area": {
+      "414 - PARQUE DOS ERVAIS": 6,
+      "410 - SALGADO FILHO": 7
     },
     "recusados_por_area": {},
     "visitas_recusados_raw": [],
@@ -252,19 +266,6 @@
     "visitas_recusados_raw": [],
     "paginas_falhas": []
   },
-  "465": {
-    "nome_agente": "Suely Aguiar Alves Luiz",
-    "equipe": "Equipe 2",
-    "imoveis_fechados": 13,
-    "imoveis_recusados": 0,
-    "fechados_por_area": {
-      "414 - PARQUE DOS ERVAIS": 6,
-      "410 - SALGADO FILHO": 7
-    },
-    "recusados_por_area": {},
-    "visitas_recusados_raw": [],
-    "paginas_falhas": []
-  },
   "2917": {
     "nome_agente": "Bianca Afonso Narbaez",
     "equipe": "Equipe 2",
@@ -272,30 +273,6 @@
     "imoveis_recusados": 0,
     "fechados_por_area": {
       "419 - CENTRO 5": 15
-    },
-    "recusados_por_area": {},
-    "visitas_recusados_raw": [],
-    "paginas_falhas": []
-  },
-  "120": {
-    "nome_agente": "Emidio Rainer Vilhalba",
-    "equipe": "Equipe 3",
-    "imoveis_fechados": 23,
-    "imoveis_recusados": 0,
-    "fechados_por_area": {
-      "430 - VILA RENÔ": 23
-    },
-    "recusados_por_area": {},
-    "visitas_recusados_raw": [],
-    "paginas_falhas": []
-  },
-  "113": {
-    "nome_agente": "Selba Ramona Afonso",
-    "equipe": "Equipe 3",
-    "imoveis_fechados": 37,
-    "imoveis_recusados": 0,
-    "fechados_por_area": {
-      "431 - PANAMBI": 37
     },
     "recusados_por_area": {},
     "visitas_recusados_raw": [],
@@ -313,13 +290,25 @@
     "visitas_recusados_raw": [],
     "paginas_falhas": []
   },
-  "2721": {
-    "nome_agente": "Miglidiane Maciel Ajala",
+  "120": {
+    "nome_agente": "Emidio Rainer Vilhalba",
     "equipe": "Equipe 3",
-    "imoveis_fechados": 9,
+    "imoveis_fechados": 27,
     "imoveis_recusados": 0,
     "fechados_por_area": {
-      "425 - JARDIM ESTORIL": 9
+      "430 - VILA RENÔ": 27
+    },
+    "recusados_por_area": {},
+    "visitas_recusados_raw": [],
+    "paginas_falhas": []
+  },
+  "113": {
+    "nome_agente": "Selba Ramona Afonso",
+    "equipe": "Equipe 3",
+    "imoveis_fechados": 37,
+    "imoveis_recusados": 0,
+    "fechados_por_area": {
+      "431 - PANAMBI": 37
     },
     "recusados_por_area": {},
     "visitas_recusados_raw": [],
@@ -368,6 +357,18 @@
     ],
     "paginas_falhas": []
   },
+  "2721": {
+    "nome_agente": "Miglidiane Maciel Ajala",
+    "equipe": "Equipe 3",
+    "imoveis_fechados": 9,
+    "imoveis_recusados": 0,
+    "fechados_por_area": {
+      "425 - JARDIM ESTORIL": 9
+    },
+    "recusados_por_area": {},
+    "visitas_recusados_raw": [],
+    "paginas_falhas": []
+  },
   "3038": {
     "nome_agente": "Naime Cristina Freitas",
     "equipe": "Equipe 3",
@@ -387,6 +388,18 @@
     "imoveis_recusados": 0,
     "fechados_por_area": {
       "427 - JAMIL SALDANHA DERZI": 33
+    },
+    "recusados_por_area": {},
+    "visitas_recusados_raw": [],
+    "paginas_falhas": []
+  },
+  "2918": {
+    "nome_agente": "Claine Luisa Figueiredo Torraca",
+    "equipe": "Equipe 3",
+    "imoveis_fechados": 101,
+    "imoveis_recusados": 0,
+    "fechados_por_area": {
+      "428 - JARDIM COIMBRA": 101
     },
     "recusados_por_area": {},
     "visitas_recusados_raw": [],
@@ -427,6 +440,18 @@
     "visitas_recusados_raw": [],
     "paginas_falhas": []
   },
+  "1943": {
+    "nome_agente": "Juliana Patricia Goncalves",
+    "equipe": "Equipe 4",
+    "imoveis_fechados": 28,
+    "imoveis_recusados": 0,
+    "fechados_por_area": {
+      "445 - JARDIM IVONE": 28
+    },
+    "recusados_por_area": {},
+    "visitas_recusados_raw": [],
+    "paginas_falhas": []
+  },
   "80": {
     "nome_agente": "Gisele Lopes Justiniano",
     "equipe": "Equipe 4",
@@ -435,18 +460,6 @@
     "fechados_por_area": {
       "441 - PARQUE DOS IPES": 33,
       "445 - JARDIM IVONE": 12
-    },
-    "recusados_por_area": {},
-    "visitas_recusados_raw": [],
-    "paginas_falhas": []
-  },
-  "1943": {
-    "nome_agente": "Juliana Patricia Goncalves",
-    "equipe": "Equipe 4",
-    "imoveis_fechados": 28,
-    "imoveis_recusados": 0,
-    "fechados_por_area": {
-      "445 - JARDIM IVONE": 28
     },
     "recusados_por_area": {},
     "visitas_recusados_raw": [],
@@ -465,6 +478,18 @@
     "visitas_recusados_raw": [],
     "paginas_falhas": []
   },
+  "149": {
+    "nome_agente": "Kátia Cilene Silveira Machado",
+    "equipe": "Equipe 4",
+    "imoveis_fechados": 2,
+    "imoveis_recusados": 0,
+    "fechados_por_area": {
+      "443 - KAMEL SAAD 1": 2
+    },
+    "recusados_por_area": {},
+    "visitas_recusados_raw": [],
+    "paginas_falhas": []
+  },
   "1996": {
     "nome_agente": "Sara Eliane Talaveira de Oliveira",
     "equipe": "Equipe 4",
@@ -478,25 +503,14 @@
     "visitas_recusados_raw": [],
     "paginas_falhas": []
   },
-  "149": {
-    "nome_agente": "Kátia Cilene Silveira Machado",
+  "110": {
+    "nome_agente": "Anderson Jose de Santana",
     "equipe": "Equipe 4",
-    "imoveis_fechados": 2,
+    "imoveis_fechados": 33,
     "imoveis_recusados": 0,
     "fechados_por_area": {
-      "443 - KAMEL SAAD 1": 2
-    },
-    "recusados_por_area": {},
-    "visitas_recusados_raw": [],
-    "paginas_falhas": []
-  },
-  "2918": {
-    "nome_agente": "Claine Luisa Figueiredo Torraca",
-    "equipe": "Equipe 3",
-    "imoveis_fechados": 101,
-    "imoveis_recusados": 0,
-    "fechados_por_area": {
-      "428 - JARDIM COIMBRA": 101
+      "442 - JARDIM INDEPENDÊNCIA": 18,
+      "445 - JARDIM IVONE": 15
     },
     "recusados_por_area": {},
     "visitas_recusados_raw": [],
@@ -522,19 +536,6 @@
     "imoveis_recusados": 0,
     "fechados_por_area": {
       "446 - GUY VILELA": 20,
-      "445 - JARDIM IVONE": 15
-    },
-    "recusados_por_area": {},
-    "visitas_recusados_raw": [],
-    "paginas_falhas": []
-  },
-  "110": {
-    "nome_agente": "Anderson Jose de Santana",
-    "equipe": "Equipe 4",
-    "imoveis_fechados": 33,
-    "imoveis_recusados": 0,
-    "fechados_por_area": {
-      "442 - JARDIM INDEPENDÊNCIA": 18,
       "445 - JARDIM IVONE": 15
     },
     "recusados_por_area": {},
