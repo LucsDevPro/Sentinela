@@ -9,8 +9,44 @@
     "salario_por_membro": 4863.0,
     "producao_mensal": [
       {
+        "mes": "Janeiro/2026",
+        "visitas": 82
+      },
+      {
+        "mes": "Fevereiro/2026",
+        "visitas": 121
+      },
+      {
+        "mes": "Março/2026",
+        "visitas": 102
+      },
+      {
         "mes": "Abril/2026",
         "visitas": 78
+      },
+      {
+        "mes": "Maio/2026",
+        "visitas": 87
+      },
+      {
+        "mes": "Junho/2026",
+        "visitas": 108
+      },
+      {
+        "mes": "Julho/2026",
+        "visitas": 113
+      },
+      {
+        "mes": "Agosto/2026",
+        "visitas": 84
+      },
+      {
+        "mes": "Setembro/2026",
+        "visitas": 77
+      },
+      {
+        "mes": "Outubro/2026",
+        "visitas": 70
       }
     ]
   }
