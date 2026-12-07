@@ -177,8 +177,8 @@
     "semana_inicio": 335,
     "semana_fim": 339,
     "semana_ano_inicio": 48,
-    "semana_ano_fim": 48,
-    "gerado_em": "06/12/2026 16:23"
+    "semana_ano_fim": 49,
+    "gerado_em": "07/12/2026 20:51"
   },
   {
     "arquivo": "semana_335.xlsx",
@@ -191,6 +191,19 @@
     "semana_fim": 335,
     "periodo": "29/11 a 05/12",
     "parcial": false,
-    "gerado_em": "06/12/2026 16:23"
+    "gerado_em": "07/12/2026 20:51"
+  },
+  {
+    "arquivo": "semana_336.xlsx",
+    "tipo": "semana",
+    "mes": "Dezembro/2026",
+    "label": "Dezembro/2026 · Semana 2",
+    "numero_semana": 2,
+    "origem": "cache",
+    "semana_inicio": 336,
+    "semana_fim": 336,
+    "periodo": "06/12 a 12/12",
+    "parcial": true,
+    "gerado_em": "07/12/2026 20:51"
   }
 ]
