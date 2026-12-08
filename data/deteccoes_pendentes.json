@@ -277,7 +277,7 @@
     "motivo": "Falta (agente sem abono automático)",
     "confirmado_automaticamente": true,
     "categoria_coletiva": null,
-    "detectado_em": "07/12/2026 20:50"
+    "detectado_em": "08/12/2026 19:30"
   },
   {
     "tipo": "possiveis_ferias",
@@ -363,8 +363,8 @@
     "nome_agente": "Alana Amanda Fernandes Ovelar",
     "equipe": "Equipe 3",
     "inicio": "18/11/2026",
-    "fim": "07/12/2026",
-    "duracao": 13,
+    "fim": "08/12/2026",
+    "duracao": 14,
     "excesso_30_dias": true,
     "status": "falta",
     "motivo": "Falta (passou de 30 dias de férias)",
@@ -1763,7 +1763,7 @@
     "status": "confirmada",
     "categoria_coletiva": "Chuva",
     "confirmado_automaticamente": true,
-    "detectado_em": "06/12/2026 16:22"
+    "detectado_em": "07/12/2026 20:50"
   },
   {
     "tipo": "paralisacao_coletiva",
@@ -1800,7 +1800,7 @@
     "status": "confirmada",
     "categoria_coletiva": "Chuva",
     "confirmado_automaticamente": true,
-    "detectado_em": "07/12/2026 20:50"
+    "detectado_em": "08/12/2026 19:30"
   },
   {
     "tipo": "possiveis_ferias",
