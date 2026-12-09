@@ -10,6 +10,7 @@ function goToSection(id) {
   document.querySelector('.container').scrollIntoView({ behavior: 'smooth' });
   if (id === 'alertas') carregarAlertas();
   if (window.desenharGraficosPendentes) window.desenharGraficosPendentes();   // gráficos da aba que abriu (ver charts.js)
+  agendarCaber();
 }
 /* ===== Carregamento sob demanda (tabelas de alertas e extratos) =====
    Usa <script> (e não fetch) pra funcionar também com o arquivo aberto direto do disco. */
@@ -487,7 +488,32 @@ function rotularCartoes(raiz) {
     t.classList.add('tb-cartao');
   });
 }
+/* Tabelas sem barra de rolagem: textos longos quebram linha (classe quebra) e tabelas de 20+ colunas ganham fonte menor (tabela-larga). */
+function ajustarTabelas(raiz) {
+  raiz.querySelectorAll('table.data-table').forEach(t => {
+    if (t.querySelectorAll('thead th').length >= 20) t.classList.add('tabela-larga');
+    t.querySelectorAll('tbody td:not(.num)').forEach(td => { if (td.textContent.trim().length > 28 && !td.querySelector('button,a,select,input')) td.classList.add('quebra'); });
+  });
+}
+/* Encolhe (zoom) a tabela que passa da largura do cartão, até o mínimo de ZOOM_MIN_TABELA; abaixo disso a rolagem lateral continua. */
+const ZOOM_MIN_TABELA = 0.7;
+function caberTabelas() {
+  document.querySelectorAll('.table-wrap').forEach(w => {
+    const t = w.querySelector('table.data-table');
+    if (!t || !w.offsetParent) return;
+    t.style.zoom = '';
+    const falta = w.clientWidth, tem = t.scrollWidth;
+    if (tem > falta + 1) { const z = falta / tem; if (z >= ZOOM_MIN_TABELA) t.style.zoom = (z * 0.995).toFixed(3); }
+  });
+}
+let _tCaber = null;
+function agendarCaber() { clearTimeout(_tCaber); _tCaber = setTimeout(caberTabelas, 80); }
+window.addEventListener('resize', agendarCaber);
+document.addEventListener('toggle', agendarCaber, true);
+window.addEventListener('load', agendarCaber);
 function initTabelas(raiz) {
+  ajustarTabelas(raiz);
+  agendarCaber();
   raiz.querySelectorAll('table.sortable').forEach(table => {
     if (table.dataset.ordenavel) return;
     table.dataset.ordenavel = '1';

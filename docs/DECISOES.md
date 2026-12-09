@@ -1,5 +1,11 @@
 # Registro de decisões (mais recente primeiro)
 
+## 09/12/2026 — Tabelas cabem na largura da tela (sem barra de rolagem)
+
+- Cabeçalhos e textos longos (`td.quebra`, `.small-muted`, `.agent-name`, `.sticky-col`) quebram linha; padding menor; tabelas com 20+ colunas ganham `.tabela-larga` (fonte menor). Funções `ajustarTabelas`/`caberTabelas` em `bootstrap.js`.
+- Se ainda passar da largura, a tabela é encolhida com `zoom` até `ZOOM_MIN_TABELA = 0.7` (abaixo disso a letra fica ilegível e a rolagem lateral continua). Na impressão o zoom é 1.
+- Medido: em 1920 px todas as tabelas cabem; em 1400 px só as de 29 colunas (Agentes, Resumo Bloqueio) ainda rolam; no celular a rolagem continua nas tabelas largas.
+
 ## 02/12/2026 (2) — Desempenho: gráficos sob demanda, testes só do que mudou, backups podados
 
 - **Gráficos sob demanda** (`templates/charts.js`): só os canvas da aba aberta são criados no carregamento; os das outras abas nascem em `goToSection` (`desenharGraficosPendentes`) ou antes de imprimir o relatório completo (`todos=true`). Ao nascer, o gráfico é retingido com o tema atual. Quem inspeciona `Chart.instances` deve pedir `desenharGraficosPendentes(true)` antes.
