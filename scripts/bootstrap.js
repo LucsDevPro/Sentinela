@@ -497,12 +497,36 @@ function ajustarTabelas(raiz) {
 }
 /* Encolhe (zoom) a tabela que passa da largura do cartão, até o mínimo de ZOOM_MIN_TABELA; abaixo disso a rolagem lateral continua. */
 const ZOOM_MIN_TABELA = 0.7;
+function _colunas(t) { return Array.from(t.rows).map(r => Array.from(r.cells)); }
+function _ocultarColunas(t, de) {   // esconde as colunas de índice >= de (e mostra as anteriores)
+  _colunas(t).forEach(cels => cels.forEach((c, i) => c.classList.toggle('col-oculta', de != null && i >= de)));
+}
+/* Tabelas de 20+ colunas que nem com zoom mínimo cabem: as colunas do fim (menos usadas) ficam escondidas, com um botão «Mostrar todas as colunas».
+   Exportar/imprimir usa todas (o texto das células escondidas continua no HTML; no papel elas aparecem). */
 function caberTabelas() {
   document.querySelectorAll('.table-wrap').forEach(w => {
     const t = w.querySelector('table.data-table');
     if (!t || !w.offsetParent) return;
-    t.style.zoom = '';
-    const falta = w.clientWidth, tem = t.scrollWidth;
+    t.style.zoom = ''; _ocultarColunas(t, null);
+    const mede = () => ({ falta: w.clientWidth, tem: t.scrollWidth });
+    let { falta, tem } = mede();
+    const nCols = t.querySelectorAll('thead th').length;
+    if (tem > falta + 1 && falta / tem < ZOOM_MIN_TABELA && nCols >= 20 && !w.dataset.todasColunas) {
+      let de = nCols;
+      while (de > 6 && (({ falta, tem } = mede()), falta / tem < ZOOM_MIN_TABELA)) { de--; _ocultarColunas(t, de); }
+      if (!w.previousElementSibling || !w.previousElementSibling.classList.contains('btn-colunas')) {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'btn-colunas';
+        b.addEventListener('click', () => { w.dataset.todasColunas = w.dataset.todasColunas ? '' : '1'; caberTabelas(); });
+        w.parentNode.insertBefore(b, w);
+      }
+    }
+    const btn = w.previousElementSibling && w.previousElementSibling.classList.contains('btn-colunas') ? w.previousElementSibling : null;
+    if (btn) {
+      const ocultas = t.querySelectorAll('thead th.col-oculta').length;
+      btn.hidden = !ocultas && !w.dataset.todasColunas;
+      btn.textContent = w.dataset.todasColunas ? 'Mostrar menos colunas' : `Mostrar todas as ${nCols} colunas (+${ocultas} escondidas)`;
+    }
+    ({ falta, tem } = mede());
     if (tem > falta + 1) { const z = falta / tem; if (z >= ZOOM_MIN_TABELA) t.style.zoom = (z * 0.995).toFixed(3); }
   });
 }

@@ -292,7 +292,12 @@ table.sortable thead th.sorted-desc::after { content: "▼"; opacity: 1; color: 
 table.data-table td { padding: 4px 6px; border-bottom: 1px solid var(--border-soft); white-space: nowrap; text-align: center; font-variant-numeric: tabular-nums; }
 /* Tabelas cabem na largura da tela (sem barra de rolagem): cabeçalhos e textos longos quebram linha; números e datas ficam inteiros.
    No celular (< 700 px) a rolagem lateral continua, senão as colunas ficariam ilegíveis. */
-table.data-table td.small-muted, table.data-table td.agent-name, table.data-table td.quebra { white-space: normal; text-align: left; }
+table.data-table td.small-muted, table.data-table td.agent-name, table.data-table .col-oculta { display: none; }
+.btn-colunas { margin: 0 0 6px; padding: 4px 12px; font-size: 0.74rem; border-radius: 6px; border: 1px solid var(--border-strong); background: var(--card); color: var(--text2); cursor: pointer; }
+.btn-colunas:hover { color: var(--h); border-color: var(--blue, #1E9AD8); }
+.btn-colunas[hidden] { display: none; }
+@media print { table.data-table .col-oculta { display: table-cell !important; } .btn-colunas { display: none !important; } }
+table.data-table td.quebra { white-space: normal; text-align: left; }
 table.data-table td.small-muted { min-width: 14em; }
 table.data-table td.quebra { min-width: 12em; }
 table.data-table.tabela-larga { font-size: 0.7rem; }

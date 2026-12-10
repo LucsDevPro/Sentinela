@@ -4,7 +4,8 @@
 
 - Cabeçalhos e textos longos (`td.quebra`, `.small-muted`, `.agent-name`, `.sticky-col`) quebram linha; padding menor; tabelas com 20+ colunas ganham `.tabela-larga` (fonte menor). Funções `ajustarTabelas`/`caberTabelas` em `bootstrap.js`.
 - Se ainda passar da largura, a tabela é encolhida com `zoom` até `ZOOM_MIN_TABELA = 0.7` (abaixo disso a letra fica ilegível e a rolagem lateral continua). Na impressão o zoom é 1.
-- Medido: em 1920 px todas as tabelas cabem; em 1400 px só as de 29 colunas (Agentes, Resumo Bloqueio) ainda rolam; no celular a rolagem continua nas tabelas largas.
+- Tabelas de 20+ colunas que nem com zoom mínimo cabem escondem as colunas do fim (`col-oculta`) e mostram o botão «Mostrar todas as N colunas». Exportação e impressão usam todas as colunas.
+- Medido: em 1920 e 1400 px todas as tabelas cabem; em 1100 px ainda rolam 3 (12–14 colunas); no celular a rolagem lateral continua.
 
 ## 02/12/2026 (2) — Desempenho: gráficos sob demanda, testes só do que mudou, backups podados
 
