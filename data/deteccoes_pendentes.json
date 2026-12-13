@@ -37,6 +37,20 @@
   },
   {
     "tipo": "possiveis_ferias",
+    "id_agente": 85,
+    "nome_agente": "Adriano Ricardo Thiel",
+    "equipe": "Equipe 1",
+    "inicio": "03/12/2026",
+    "fim": "11/12/2026",
+    "duracao": 7,
+    "status": "pendente",
+    "motivo": null,
+    "confirmado_automaticamente": false,
+    "categoria_coletiva": null,
+    "detectado_em": "13/12/2026 22:51"
+  },
+  {
+    "tipo": "possiveis_ferias",
     "id_agente": 116,
     "nome_agente": "Wagner Tarlei Gomes",
     "equipe": "Equipe 1",
@@ -277,7 +291,7 @@
     "motivo": "Falta (agente sem abono automático)",
     "confirmado_automaticamente": true,
     "categoria_coletiva": null,
-    "detectado_em": "08/12/2026 19:30"
+    "detectado_em": "13/12/2026 22:51"
   },
   {
     "tipo": "possiveis_ferias",
@@ -363,8 +377,8 @@
     "nome_agente": "Alana Amanda Fernandes Ovelar",
     "equipe": "Equipe 3",
     "inicio": "18/11/2026",
-    "fim": "08/12/2026",
-    "duracao": 14,
+    "fim": "11/12/2026",
+    "duracao": 17,
     "excesso_30_dias": true,
     "status": "falta",
     "motivo": "Falta (passou de 30 dias de férias)",
@@ -590,6 +604,20 @@
     "categoria_coletiva": null,
     "detectado_em": "01/12/2026 00:33",
     "decidido_via": "Coordenação"
+  },
+  {
+    "tipo": "possiveis_ferias",
+    "id_agente": 161,
+    "nome_agente": "Rozana Reis da Silva",
+    "equipe": "Equipe 4",
+    "inicio": "01/12/2026",
+    "fim": "11/12/2026",
+    "duracao": 9,
+    "status": "pendente",
+    "motivo": null,
+    "confirmado_automaticamente": false,
+    "categoria_coletiva": null,
+    "detectado_em": "13/12/2026 22:51"
   },
   {
     "tipo": "paralisacao_coletiva",
@@ -1763,7 +1791,7 @@
     "status": "confirmada",
     "categoria_coletiva": "Chuva",
     "confirmado_automaticamente": true,
-    "detectado_em": "07/12/2026 20:50"
+    "detectado_em": "08/12/2026 19:30"
   },
   {
     "tipo": "paralisacao_coletiva",
@@ -1775,7 +1803,6 @@
       124,
       149,
       157,
-      161,
       1942,
       1943,
       1996,
@@ -1789,7 +1816,6 @@
       "Kátia Cilene Silveira Machado",
       "Rafael Ramos Recalde",
       "Ramona dos Santos Oliveira",
-      "Rozana Reis da Silva",
       "Sara Eliane Talaveira de Oliveira",
       "Silvina Regina de Souza Valiente",
       "Walquiria Araujo Flores"
@@ -1800,7 +1826,7 @@
     "status": "confirmada",
     "categoria_coletiva": "Chuva",
     "confirmado_automaticamente": true,
-    "detectado_em": "08/12/2026 19:30"
+    "detectado_em": "13/12/2026 22:51"
   },
   {
     "tipo": "possiveis_ferias",
