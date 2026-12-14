@@ -1,5 +1,9 @@
 # Registro de decisões (mais recente primeiro)
 
+## 14/12/2026 — Correção: nomes sumiram das tabelas
+
+- Bug de 10/12 (regra de colunas escondidas): uma edição de CSS juntou seletores e passou `display: none` para `td.agent-name` e `td.small-muted` em todas as tabelas. Corrigido; teste de regressão na suíte visual (nome de agente nunca com `display: none` fora de `.col-oculta`).
+
 ## 09/12/2026 — Tabelas cabem na largura da tela (sem barra de rolagem)
 
 - Cabeçalhos e textos longos (`td.quebra`, `.small-muted`, `.agent-name`, `.sticky-col`) quebram linha; padding menor; tabelas com 20+ colunas ganham `.tabela-larga` (fonte menor). Funções `ajustarTabelas`/`caberTabelas` em `bootstrap.js`.

@@ -108,6 +108,8 @@ with sync_playwright() as p:
     checar("modo apresentação: CSV sai sem nomes", nome1 not in t2 and "Agente 1" in t2)
     # gráficos de barras por agente (canvas: o CSS não borra) trocam os nomes por «Agente N» e voltam ao desligar
     rot = "Object.values(Chart.instances).filter(c => c.options.indexAxis === 'y').map(c => c.data.labels)"
+    sumidos = pg.evaluate("() => { const o = []; document.querySelectorAll('table.data-table tbody td.agent-name').forEach(td => { if (!o.length && getComputedStyle(td).display === 'none' && !td.classList.contains('col-oculta')) o.push(td.closest('table').id || '?'); }); return o; }")
+    checar("nomes dos agentes nunca ficam escondidos nas tabelas (regressão do CSS de colunas)", not sumidos, str(sumidos))
     antes = pg.evaluate("Object.keys(Chart.instances).length")
     pg.evaluate("window.desenharGraficosPendentes(true)")   # gráficos de abas fechadas só nascem ao abrir a aba (charts.js)
     depois = pg.evaluate("Object.keys(Chart.instances).length")
