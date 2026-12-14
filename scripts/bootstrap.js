@@ -1,4 +1,4 @@
-function goToSection(id) {
+function goToSection(id, restaurando) {
   document.querySelectorAll('.nav-tab').forEach(t => {
     const ativa = t.dataset.section === id;
     t.classList.toggle('active', ativa);
@@ -7,7 +7,8 @@ function goToSection(id) {
   });
   fecharMenu();
   document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === id));
-  document.querySelector('.container').scrollIntoView({ behavior: 'smooth' });
+  if (!restaurando) document.querySelector('.container').scrollIntoView({ behavior: 'smooth' });
+  try { sessionStorage.setItem('sentAba', id); } catch (e) {}   // trocar de mês/semana recarrega a página: a aba escolhida é reaberta (ver abaSalva)
   if (id === 'alertas') carregarAlertas();
   if (window.desenharGraficosPendentes) window.desenharGraficosPendentes();   // gráficos da aba que abriu (ver charts.js)
   agendarCaber();
@@ -628,4 +629,9 @@ function baixarRankingCSV() {
   var qd = min < 60 ? 'há ' + min + ' min' : min < 1440 ? 'há ' + Math.round(min / 60) + ' h' : 'há ' + Math.round(min / 1440) + ' dia(s)';
   var info = document.getElementById('plInfo'); if (info) info.textContent = 'Conferido no validar ' + qd + (min > 1440 ? ' — abra o validar para atualizar.' : '.');
 })();
-
+/* Trocar de mês/semana abre outra página; reabre a MESMA aba (se existir nela) em vez de voltar à Visão Geral. */
+(function abaSalva() {
+  let id = null;
+  try { id = sessionStorage.getItem('sentAba'); } catch (e) {}
+  if (id && id !== 'visao-geral' && document.querySelector('.nav-tab[data-section="' + id + '"]') && document.getElementById(id)) goToSection(id, true);
+})();   // por último: usa funções/variáveis declaradas acima (evita erro de inicialização)

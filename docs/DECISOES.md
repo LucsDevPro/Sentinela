@@ -1,5 +1,9 @@
 # Registro de decisões (mais recente primeiro)
 
+## 14/12/2026 (2) — Trocar de mês mantém a aba aberta
+
+- `goToSection` guarda a aba em `sessionStorage` (`sentAba`); ao carregar a página, `abaSalva` reabre a mesma aba se ela existir naquela página (o Acumulado não tem algumas, ex.: Ranking; aí abre a Visão Geral). Sem rolagem automática ao restaurar. Teste na suíte visual.
+
 ## 14/12/2026 — Correção: nomes sumiram das tabelas
 
 - Bug de 10/12 (regra de colunas escondidas): uma edição de CSS juntou seletores e passou `display: none` para `td.agent-name` e `td.small-muted` em todas as tabelas. Corrigido; teste de regressão na suíte visual (nome de agente nunca com `display: none` fora de `.col-oculta`).

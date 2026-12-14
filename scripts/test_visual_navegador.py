@@ -110,6 +110,12 @@ with sync_playwright() as p:
     rot = "Object.values(Chart.instances).filter(c => c.options.indexAxis === 'y').map(c => c.data.labels)"
     sumidos = pg.evaluate("() => { const o = []; document.querySelectorAll('table.data-table tbody td.agent-name').forEach(td => { if (!o.length && getComputedStyle(td).display === 'none' && !td.classList.contains('col-oculta')) o.push(td.closest('table').id || '?'); }); return o; }")
     checar("nomes dos agentes nunca ficam escondidos nas tabelas (regressão do CSS de colunas)", not sumidos, str(sumidos))
+    pg.evaluate("goToSection('custos')")
+    pg.reload(); pg.wait_for_timeout(500)
+    checar("ao recarregar (trocar de mês/semana), a aba escolhida continua aberta e não volta à Visão Geral",
+           pg.evaluate("document.querySelector('.section.active').id") == "custos")
+    pg.evaluate("goToSection('ranking')")
+    pg.check("#togglePresentationMode")   # o recarregamento desligou o modo apresentação: religa para os testes seguintes
     antes = pg.evaluate("Object.keys(Chart.instances).length")
     pg.evaluate("window.desenharGraficosPendentes(true)")   # gráficos de abas fechadas só nascem ao abrir a aba (charts.js)
     depois = pg.evaluate("Object.keys(Chart.instances).length")
