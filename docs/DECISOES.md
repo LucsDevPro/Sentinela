@@ -1,5 +1,9 @@
 # Registro de decisões (mais recente primeiro)
 
+## 14/12/2026 (5) — Agente fora do mês (atestado o mês todo)
+
+- `data/excluidos_mes.json` ([{"id_agente", "mes", "motivo"}], mês de `MESES_OFICIAIS`): as visitas do agente nas semanas daquele mês não entram em ranking, médias, Hall nem detecção (`consolidacao._excluidos_por_semana`); os outros meses dele ficam intactos. Rozana (161) fora de Dezembro/2026, com ausência justificada de 01 a 31/12 no cronograma. Teste: `test_excluidos_mes.py`. Mudou o arquivo → reconsolidar (ver OPERACAO) e `regerar_paginas.py`.
+
 ## 14/12/2026 (4) — KPI «Alertas + Ausências» é um link
 
 - O cartão leva à aba Alertas (macro `kpi(..., ir="alertas")`: classe `kpi-link`, `data-ir`, teclado Enter/Espaço, seta). Teste na suíte visual.

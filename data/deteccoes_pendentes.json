@@ -47,7 +47,7 @@
     "motivo": null,
     "confirmado_automaticamente": false,
     "categoria_coletiva": null,
-    "detectado_em": "14/12/2026 23:08"
+    "detectado_em": "14/12/2026 23:14"
   },
   {
     "tipo": "possiveis_ferias",
@@ -291,7 +291,7 @@
     "motivo": "Falta (agente sem abono automático)",
     "confirmado_automaticamente": true,
     "categoria_coletiva": null,
-    "detectado_em": "14/12/2026 23:08"
+    "detectado_em": "14/12/2026 23:14"
   },
   {
     "tipo": "possiveis_ferias",
@@ -1792,7 +1792,7 @@
     "status": "confirmada",
     "categoria_coletiva": "Chuva",
     "confirmado_automaticamente": true,
-    "detectado_em": "14/12/2026 23:07"
+    "detectado_em": "14/12/2026 23:08"
   },
   {
     "tipo": "paralisacao_coletiva",
@@ -1827,7 +1827,7 @@
     "status": "confirmada",
     "categoria_coletiva": "Chuva",
     "confirmado_automaticamente": true,
-    "detectado_em": "14/12/2026 23:08"
+    "detectado_em": "14/12/2026 23:14"
   },
   {
     "tipo": "possiveis_ferias",

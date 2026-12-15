@@ -7,13 +7,51 @@ import logging
 import os
 import json
 import pandas as pd
-from .parametros import PASTA_SEMANAS, _cache_nomes_agentes, semanas_ja_coletadas
+from .parametros import PASTA_SEMANAS, MESES_OFICIAIS, _cache_nomes_agentes, semanas_ja_coletadas
 from .deteccao import _cronograma_efetivo, atualizar_deteccoes_pendentes, detectar_ausencias_e_paralisacoes
 from .calculos import resumo_agente
 from .saida_excel import salvar_excel_consolidado
 from .cache_semanas import _caminho_semana, _carregar_df_semana, _salvar_agentes_nomes
 
 log = logging.getLogger("evisita")
+
+
+CAMINHO_EXCLUIDOS_MES = "data/excluidos_mes.json"
+
+
+def _excluidos_por_semana(caminho=CAMINHO_EXCLUIDOS_MES):
+    """{semana_html: {ids}} de quem está FORA do mês (ex.: atestado o mês inteiro).
+    data/excluidos_mes.json: [{"id_agente": 161, "mes": "Dezembro/2026", "motivo": "..."}].
+    As visitas do agente nas semanas daquele mês (MESES_OFICIAIS) não entram no ranking, nas
+    médias, no Hall nem na detecção: ele some do mês, mas continua nos outros meses.
+    Sem o arquivo (ou mês desconhecido) nada é excluído."""
+    if not os.path.exists(caminho):
+        return {}
+    try:
+        with open(caminho, encoding="utf-8") as f:
+            itens = json.load(f)
+    except (json.JSONDecodeError, OSError) as e:
+        log.warning("Exclusões de mês ignoradas — %s ilegível: %s", caminho, e)
+        return {}
+    faixas = {rot: (a, b) for a, b, rot in MESES_OFICIAIS}
+    saida = {}
+    for it in itens if isinstance(itens, list) else []:
+        faixa = faixas.get(str(it.get("mes", "")).strip())
+        if not faixa or "id_agente" not in it:
+            log.warning("Exclusão de mês ignorada (mês fora de MESES_OFICIAIS ou sem id_agente): %s", it)
+            continue
+        for h in range(faixa[0], faixa[1] + 1):
+            saida.setdefault(h, set()).add(str(it["id_agente"]))
+    return saida
+
+
+def _carregar_df_semana_filtrado(h, excluidos=None):
+    """_carregar_df_semana(h) sem os agentes excluídos daquele mês (ver _excluidos_por_semana)."""
+    df = _carregar_df_semana(_caminho_semana(h, ".xlsx"))
+    ids = (_excluidos_por_semana() if excluidos is None else excluidos).get(h)
+    if ids and not df.empty:
+        df = df[~df["id_agente"].astype(str).isin(ids)]
+    return df
 
 
 def _montar_df_total_e_resultados(htmls):
@@ -27,8 +65,9 @@ def _montar_df_total_e_resultados(htmls):
     htmls = sorted(set(htmls))
     frames, frames_pe = [], []
     pendencia = {}
+    excl = _excluidos_por_semana()
     for h in htmls:
-        df_h = _carregar_df_semana(_caminho_semana(h, ".xlsx"))
+        df_h = _carregar_df_semana_filtrado(h, excl)
         if not df_h.empty:
             frames.append(df_h)
         df_pe_h = _carregar_df_semana(_caminho_semana(h, "_pe.xlsx"))
@@ -114,8 +153,9 @@ def agentes_do_periodo(htmls):
     inteira sem lançar nenhuma visita não aparece no cache da semana — e sumiria do ranking
     semanal com a nota 100 que ele não merece (ver consolidar_semanas(agentes_extra=...))."""
     vistos = {}
+    excl = _excluidos_por_semana()
     for h in sorted(set(htmls)):
-        df_h = _carregar_df_semana(_caminho_semana(h, ".xlsx"))
+        df_h = _carregar_df_semana_filtrado(h, excl)
         if df_h.empty:
             continue
         for id_ag, sub in df_h.groupby("id_agente"):

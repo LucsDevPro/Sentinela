@@ -1,4 +1,4 @@
-﻿RESUMO GERAL — QUEBRADO POR SEMANA (948 linhas);;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+﻿RESUMO GERAL — QUEBRADO POR SEMANA (947 linhas);;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 Semana;Período;Agente;Equipe;Classificação;Imóveis Abertos;Dias Trabalhados;Visitas/Dia;Média (min);Mediana (min);Rápidas;% Rápidas;Longas;Negativas;Dias c/ Meta;Visitas Duplicadas;Visitas em Sequência Suspeita;Visitas no Almoço (11h15-12h45);Fora do Expediente/Fim de Semana;Imóveis Fechados;Imóveis Recusados;Total Geral (Abertos+Fechados+Recusados);% Pendência;Média Horas Trabalhadas/Dia;Média Horas Trabalhadas/Semana;Média Horas Úteis/Dia;Custo Hora Útil (R$);Média Início Manhã;Média Fim Manhã;Média Início Tarde;Média Fim Tarde
 26;30/06 a 01/07;Adriana de Jesus Saraiva;Equipe 1;🟢 NORMAL;60;2;30.0;4.83;5.0;2;3.33;0;0;2;0;0;0;0;;;;;5.05;10.1;2.42;R$ 91,47;09:33;10:38;14:20;16:06
 27;06/07 a 10/07;Adriana de Jesus Saraiva;Equipe 1;🟢 NORMAL;162;5;32.4;4.86;4.0;3;1.85;0;0;5;0;0;0;0;;;;;5.72;28.6;2.62;R$ 84,26;08:46;10:33;13:54;15:59
@@ -706,7 +706,6 @@ Semana;Período;Agente;Equipe;Classificação;Imóveis Abertos;Dias Trabalhados;
 43;26/10 a 29/10;Rozana Reis da Silva;Equipe 4;🔴 CRÍTICO;69;4;17.25;3.32;3.0;15;21.74;0;0;1;0;0;9;0;;;;;2.7;10.82;0.95;R$ 231,66;09:10;10:31;13:49;14:48
 44;06/11 a 06/11;Rozana Reis da Silva;Equipe 4;🔴 CRÍTICO;8;1;8.0;2.5;2.5;4;50.0;0;0;0;0;0;0;0;;;;;0.45;0.45;0.33;R$ 663,14;;;14:47;15:14
 45;09/11 a 09/11;Rozana Reis da Silva;Equipe 4;🟢 NORMAL;26;1;26.0;4.08;4.0;1;3.85;0;0;1;0;0;0;0;;;;;4.03;4.03;1.77;R$ 125,12;09:42;10:18;13:10;15:14
-48;30/11 a 30/11;Rozana Reis da Silva;Equipe 4;🔴 CRÍTICO;6;1;6.0;2.17;2.0;4;66.67;0;0;0;0;0;0;0;;;;;0.27;0.27;0.22;R$ 1020,21;;;14:52;15:08
 26;30/06 a 01/07;Rozentina Matos de Oliveira;Equipe 1;🟢 NORMAL;41;2;20.5;4.88;5.0;0;0.0;0;0;1;0;0;0;0;;;;;2.17;4.35;1.67;R$ 132,63;;;13:52;16:02
 27;06/07 a 10/07;Rozentina Matos de Oliveira;Equipe 1;🟢 NORMAL;171;5;34.2;5.4;5.0;1;0.58;0;0;4;0;0;0;0;;;;;6.4;32.0;3.08;R$ 71,85;08:38;10:46;14:06;16:32
 28;13/07 a 17/07;Rozentina Matos de Oliveira;Equipe 1;🟢 NORMAL;158;5;31.6;5.3;5.0;0;0.0;1;0;4;0;0;0;1;;;;;14.21;71.03;2.79;R$ 79,13;08:56;10:29;13:26;15:57

@@ -412,12 +412,16 @@ Constantes: _COLS_BOOL_SEMANA@45, _COLS_DATETIME_SEMANA@52, _CACHE_LEITURA@66, _
 
 Constantes: COLS_RESUMO@12, COLS_RANKING@44, COLS_RANKING_DETALHE@56, COLS_PONTO_ESTRATEGICO@67, COLS_AREA@72, COLS_DUPLICADAS@89, COLS_SUSPEITAS@102, COLS_NEGATIVAS@116, COLS_ACIMA_TETO_MEDIA@130, COLS_FORA_EXPEDIENTE@143, COLS_ALMOCO@157, COLS_AUSENCIAS@169, COLS_CRONOGRAMA@179, COLS_PENDENCIAS_RESUMO@186, COLS_RECUSADOS_DETALHE@196
 
-## scripts/coleta/consolidacao.py (212 linhas)
+## scripts/coleta/consolidacao.py (252 linhas)
 
-- L19 `_montar_df_total_e_resultados(htmls)` — Carrega o cache de cada semana em `htmls` e monta df_total + resultados
-- L95 `rodar_deteccao_completa(pasta_semanas)` — Roda a detecção de possíveis férias/paralisação coletiva em cima do
-- L111 `agentes_do_periodo(htmls)` — Lista (id_agente, nome, equipe) de todo agente com pelo menos uma visita em `…
-- L129 `consolidar_semanas(htmls, pasta_saida, lista_cronograma, ag)` — Carrega o cache de cada semana em `htmls`, junta tudo e recalcula os
+- L22 `_excluidos_por_semana(caminho)` — {semana_html: {ids}} de quem está FORA do mês (ex.: atestado o mês inteiro).
+- L48 `_carregar_df_semana_filtrado(h, excluidos)` — _carregar_df_semana(h) sem os agentes excluídos daquele mês (ver _excluidos_p…
+- L57 `_montar_df_total_e_resultados(htmls)` — Carrega o cache de cada semana em `htmls` e monta df_total + resultados
+- L134 `rodar_deteccao_completa(pasta_semanas)` — Roda a detecção de possíveis férias/paralisação coletiva em cima do
+- L150 `agentes_do_periodo(htmls)` — Lista (id_agente, nome, equipe) de todo agente com pelo menos uma visita em `…
+- L169 `consolidar_semanas(htmls, pasta_saida, lista_cronograma, ag)` — Carrega o cache de cada semana em `htmls`, junta tudo e recalcula os
+
+Constantes: CAMINHO_EXCLUIDOS_MES@19
 
 ## scripts/coleta/deteccao.py (771 linhas)
 
