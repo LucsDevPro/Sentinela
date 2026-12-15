@@ -341,6 +341,73 @@ def extrair_visitas(soup):
     return visitas
 
 
+# ============================================================
+# RELATÓRIO NOVO (relatorios_novo/visits) — ainda NÃO ligado à coleta
+# ============================================================
+# O e-Visita liberou em 12/2026 um relatório mais completo: 14 colunas, uma linha por visita
+# com TODAS as pendências (Fechado/Não/Recusado — o antigo era filtrado por pendência), horários
+# COM SEGUNDOS, Origem (APP/WEB) e coordenadas. Não traz o ID da visita. Validado em 15/12/2026
+# contra o relatório antigo (agente 672, semana 331): as visitas com Pendência "Não" batem 100%
+# (mesma chegada/saída ao minuto, área, atividade) com o dataset de ABERTOS de hoje.
+# Aqui só há o leitor e a URL; a troca da coleta é etapa à parte (ver docs/DECISOES.md).
+URL_VISITAS_NOVO = "https://evisita.saude.ms.gov.br/endemias/relatorios_novo/visits"
+
+# cabeçalho do site -> campo (leitura por NOME de coluna, não por posição: o site pode reordenar)
+_COLUNAS_RELATORIO_NOVO = {
+    "município": "municipio", "região": "regiao", "área": "area", "quarteirão": "quarteirao",
+    "logradouro": "logradouro", "imóvel": "imovel", "atividade": "atividade",
+    "tipo visita": "tipo_visita", "pendência": "pendencia", "origem": "origem",
+    "data chegada": "data_chegada", "data saída": "data_saida",
+    "coord. imóvel": "coord_imovel", "coord. visita": "coord_visita",
+}
+_OBRIGATORIAS_RELATORIO_NOVO = ("area", "quarteirao", "imovel", "atividade", "tipo_visita",
+                                "pendencia", "data_chegada", "data_saida")
+
+
+def montar_url_novo(id_agente: int, pagina: int, cfg: dict) -> str:
+    """URL do relatório novo. Sem filtro de pendência/atividade: vem tudo (filtre por `pendencia` depois)."""
+    params = {
+        "id_municipio": ID_MUNICIPIO, "id_ano": cfg["id_ano"], "id_ciclo": cfg["id_ciclo"],
+        "semana_inicio": cfg["semana_inicio"], "semana_fim": cfg["semana_fim"],
+        "id_agente": id_agente, "acao": "filtrar", "page": pagina,
+    }
+    return requests.Request("GET", URL_VISITAS_NOVO, params=params).prepare().url
+
+
+def _coordenada(txt):
+    """'-22.5665 , -55.6903' -> (-22.5665, -55.6903); vazio/ruim -> (None, None)."""
+    try:
+        a, b = [float(x) for x in str(txt).replace(";", ",").split(",")]
+        return a, b
+    except (ValueError, TypeError):
+        return None, None
+
+
+def extrair_visitas_novo(soup):
+    """Linhas do relatório novo como dicts. Falha ALTO (ValueError) se faltar coluna essencial:
+    layout mudou — melhor parar do que gravar dado errado."""
+    tabela = soup.find("table", class_="table")
+    if not tabela or not tabela.find("tbody"):
+        return []
+    cab = [re.sub(r"\s+", " ", th.get_text(" ", strip=True)).lower() for th in tabela.find_all("th")]
+    pos = {_COLUNAS_RELATORIO_NOVO[c]: i for i, c in enumerate(cab) if c in _COLUNAS_RELATORIO_NOVO}
+    faltam = [c for c in _OBRIGATORIAS_RELATORIO_NOVO if c not in pos]
+    if faltam:
+        raise ValueError(f"Relatório novo mudou: colunas ausentes {faltam} (cabeçalho: {cab})")
+    visitas = []
+    for tr in tabela.find("tbody").find_all("tr"):
+        tds = tr.find_all("td")
+        if len(tds) < len(cab):
+            continue
+        v = {"id_visita": None}
+        for campo, i in pos.items():
+            v[campo] = tds[i].get_text(" ", strip=True)
+        v["lat_imovel"], v["lon_imovel"] = _coordenada(v.pop("coord_imovel", ""))
+        v["lat_visita"], v["lon_visita"] = _coordenada(v.pop("coord_visita", ""))
+        visitas.append(v)
+    return visitas
+
+
 def _parece_tela_login(soup):
     return soup.find("input", {"name": "cpf"}) is not None
 

@@ -501,7 +501,7 @@ Constantes: COLETAR_FECHADOS_RECUSADOS@15, PONTOS_INICIAIS@23, NOTA_MINIMA@24, N
 - L98 `salvar_excel_consolidado(resultados, df_total, pasta_saida, seman)`
 - L326 `_preparar_ponto_estrategico(semanas_todos_agentes)`
 
-## scripts/coleta/sessao.py (416 linhas)
+## scripts/coleta/sessao.py (483 linhas)
 
 - L52 `_espera_backoff(tentativa)` — Espera exponencial com jitter antes da próxima tentativa (tentativa = 1, 2, 3…
 - L59 `criar_driver()`
@@ -518,7 +518,12 @@ Constantes: COLETAR_FECHADOS_RECUSADOS@15, PONTOS_INICIAIS@23, NOTA_MINIMA@24, N
 - L218 `_obter_nome_agente_via_api(session, id_agente)` — Busca o nome do agente diretamente no endpoint 'getedit' usado pelo
 - L275 `extrair_nome_agente(session, soup, id_agente)` — Tenta obter o nome do agente, nessa ordem:
 - L314 `extrair_visitas(soup)`
-- L344 `_parece_tela_login(soup)`
-- L348 `baixar_soup(session, url)`
-- L357 `baixar_soup_com_retry(session, url, descricao, tentativas)` — Camada de retry em nível de APLICAÇÃO sobre baixar_soup — além do retry
-- L381 `coletar_visitas_agente(session, id_agente, cfg, id_pendencia, o)`
+- L367 `montar_url_novo(id_agente, pagina, cfg)` — URL do relatório novo. Sem filtro de pendência/atividade: vem tudo (filtre po…
+- L377 `_coordenada(txt)` — '-22.5665 , -55.6903' -> (-22.5665, -55.6903); vazio/ruim -> (None, None).
+- L386 `extrair_visitas_novo(soup)` — Linhas do relatório novo como dicts. Falha ALTO (ValueError) se faltar coluna…
+- L411 `_parece_tela_login(soup)`
+- L415 `baixar_soup(session, url)`
+- L424 `baixar_soup_com_retry(session, url, descricao, tentativas)` — Camada de retry em nível de APLICAÇÃO sobre baixar_soup — além do retry
+- L448 `coletar_visitas_agente(session, id_agente, cfg, id_pendencia, o)`
+
+Constantes: URL_VISITAS_NOVO@353, _COLUNAS_RELATORIO_NOVO@356, _OBRIGATORIAS_RELATORIO_NOVO@363

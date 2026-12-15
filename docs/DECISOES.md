@@ -1,5 +1,11 @@
 # Registro de decisões (mais recente primeiro)
 
+## 15/12/2026 — Relatório novo do e-Visita (etapa 1–2: só leitura, NÃO ligado à coleta)
+
+- `relatorios_novo/visits`: 14 colunas, todas as pendências numa consulta, horários com segundos, Origem (APP/WEB) e coordenadas; sem ID da visita. Validado (agente 672, semana 331, página 1): as visitas com Pendência «Não» batem 100% com o dataset de abertos atual (chegada/saída ao minuto, área, atividade); «Fechado» não existe no antigo.
+- Código novo: `sessao.montar_url_novo` / `extrair_visitas_novo` (lê por NOME de coluna; falha alto se o layout mudar). Teste: `test_relatorio_novo.py`. Nada mudou na coleta nem nas notas.
+- Backup antes: ramo `backup-pre-coleta-nova-2026-12-15` no GitHub (tag não passou pelo proxy) + zip entregue ao usuário. Próximas etapas e decisões pendentes (limites de «sequência suspeita» e de distância, regra em segundos, lançamento web): ver conversa de 15/12.
+
 ## 14/12/2026 (5) — Agente fora do mês (atestado o mês todo)
 
 - `data/excluidos_mes.json` ([{"id_agente", "mes", "motivo"}], mês de `MESES_OFICIAIS`): as visitas do agente nas semanas daquele mês não entram em ranking, médias, Hall nem detecção (`consolidacao._excluidos_por_semana`); os outros meses dele ficam intactos. Rozana (161) fora de Dezembro/2026, com ausência justificada de 01 a 31/12 no cronograma. Teste: `test_excluidos_mes.py`. Mudou o arquivo → reconsolidar (ver OPERACAO) e `regerar_paginas.py`.
