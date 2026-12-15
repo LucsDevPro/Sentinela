@@ -1,4 +1,4 @@
-﻿VISITAS FORA DO EXPEDIENTE / FIM DE SEMANA (336 registros) — HORÁRIO OFICIAL: 7h ÀS 17h, DIAS ÚTEIS (ALMOÇO NÃO CONTA);;;;;;;;;;
+﻿VISITAS FORA DO EXPEDIENTE / FIM DE SEMANA (343 registros) — HORÁRIO OFICIAL: 7h ÀS 17h, DIAS ÚTEIS (ALMOÇO NÃO CONTA);;;;;;;;;;
 Agente;Equipe;ID Visita;Dia da Semana;Área;Quarteirão;Logradouro;Imóvel;Data Chegada;Data Saída;Motivo
 Adriana de Jesus Saraiva;Equipe 1;18110646;Sábado;404 - JARDIM DOS ESTADOS;Q025;Rua BARRA BONITA;880 - 2 - R;10/10/2026 08:15;10/10/2026 08:15;Fim de semana (Sábado)
 Alana Amanda Fernandes Ovelar;Equipe 3;16308855;Quarta;433 - ÁREA A - RESIDENCIAL PONTA PORÃ 1;Q001;Rua MARIA AUXILIADORA;111 - 1 - TB;08/07/2026 17:02;08/07/2026 17:05;Depois do expediente (após as 17h)
@@ -157,6 +157,9 @@ Kátia Cilene Silveira Machado;Equipe 4;18655024;Terça;443 - KAMEL SAAD 1;Q012;
 Kátia Cilene Silveira Machado;Equipe 4;18710914;Quinta;443 - KAMEL SAAD 1;Q032;Rua MONTES CLAROS;100 - 1 - OU;26/11/2026 17:10;26/11/2026 17:11;Depois do expediente (após as 17h)
 Kátia Cilene Silveira Machado;Equipe 4;18710915;Quinta;443 - KAMEL SAAD 1;Q032;Avenida DA FLORA;100 - 2 - C;26/11/2026 17:11;26/11/2026 17:12;Depois do expediente (após as 17h)
 Kátia Cilene Silveira Machado;Equipe 4;18710916;Quinta;443 - KAMEL SAAD 1;Q032;Avenida DA FLORA;100 - 3 - C;26/11/2026 17:12;26/11/2026 17:13;Depois do expediente (após as 17h)
+Kátia Cilene Silveira Machado;Equipe 4;18788713;Terça;443 - KAMEL SAAD 1;Q004;Rua TOMBADOR;810 - 1 - R;01/12/2026 17:02;01/12/2026 17:03;Depois do expediente (após as 17h)
+Kátia Cilene Silveira Machado;Equipe 4;18788715;Terça;443 - KAMEL SAAD 1;Q004;Rua TOMBADOR;832 - R;01/12/2026 17:03;01/12/2026 17:06;Depois do expediente (após as 17h)
+Kátia Cilene Silveira Machado;Equipe 4;18788716;Terça;443 - KAMEL SAAD 1;Q004;Rua TOMBADOR;846 - R;01/12/2026 17:06;01/12/2026 17:17;Depois do expediente (após as 17h)
 Miglidiane Maciel Ajala;Equipe 3;18200804;Quarta;425 - JARDIM ESTORIL;Q036;Rua JAMIL SALDANHA DERZI;1032 - R;28/10/2026 06:28;28/10/2026 06:46;Antes do expediente (antes das 7h)
 Miglidiane Maciel Ajala;Equipe 3;18200806;Quarta;425 - JARDIM ESTORIL;Q036;Avenida ADJALMA SALDANHA;813 - R;28/10/2026 06:48;28/10/2026 06:51;Antes do expediente (antes das 7h)
 Miglidiane Maciel Ajala;Equipe 3;18200808;Quarta;425 - JARDIM ESTORIL;Q036;Avenida ADJALMA SALDANHA;789 - R;28/10/2026 06:53;28/10/2026 06:57;Antes do expediente (antes das 7h)
@@ -167,6 +170,7 @@ Miglidiane Maciel Ajala;Equipe 3;18221444;Sexta;425 - JARDIM ESTORIL;Q042;Rua PO
 Miglidiane Maciel Ajala;Equipe 3;18221445;Sexta;425 - JARDIM ESTORIL;Q042;Rua POLICARPO DAVILA;745 - R;30/10/2026 06:50;30/10/2026 06:58;Antes do expediente (antes das 7h)
 Miglidiane Maciel Ajala;Equipe 3;18221446;Sexta;425 - JARDIM ESTORIL;Q042;Rua POLICARPO DAVILA;733 - R;30/10/2026 06:58;30/10/2026 07:05;Antes do expediente (antes das 7h)
 Naime Cristina Freitas;Equipe 3;17198298;Sexta;442 - JARDIM INDEPENDÊNCIA;Q045;Rua GONCALVES DIAS;305 - 1 - R;28/08/2026 17:05;28/08/2026 17:10;Depois do expediente (após as 17h)
+Patricia Lanjer de Souza Domingues;Equipe 3;18962429;Quarta;444 - KAMEL SAAD 2;Q002;Rua PARECIS;900 - R;09/12/2026 17:05;09/12/2026 17:11;Depois do expediente (após as 17h)
 Raquel Ortiz dos Santos;Equipe 1;17024070;Quarta;406 - JARDIM PRIMAVERA;Q013;Rua PTOLOMEU CLAUDIO;671 - R;19/08/2026 17:15;19/08/2026 17:16;Depois do expediente (após as 17h)
 Raquel Ortiz dos Santos;Equipe 1;17024074;Quarta;406 - JARDIM PRIMAVERA;Q012;Rua PTOLOMEU CLAUDIO;1345 - R;19/08/2026 17:19;19/08/2026 17:22;Depois do expediente (após as 17h)
 Raquel Ortiz dos Santos;Equipe 1;18104583;Sábado;406 - JARDIM PRIMAVERA;Q026;Rua ISAAC NEWTON;02 - R;24/10/2026 08:01;24/10/2026 08:03;Fim de semana (Sábado)
@@ -225,6 +229,7 @@ Sara Eliane Talaveira de Oliveira;Equipe 4;17398290;Quinta;438 - JARDIM PLANALTO
 Sara Eliane Talaveira de Oliveira;Equipe 4;17398291;Quinta;438 - JARDIM PLANALTO;Q008;Rua SELMA SALDANHA DERZI;05 - OU;10/09/2026 02:40;10/09/2026 02:45;Antes do expediente (antes das 7h)
 Sara Eliane Talaveira de Oliveira;Equipe 4;17398292;Quinta;438 - JARDIM PLANALTO;Q008;Rua SELMA SALDANHA DERZI;04 - OU;10/09/2026 02:45;10/09/2026 02:53;Antes do expediente (antes das 7h)
 Sara Eliane Talaveira de Oliveira;Equipe 4;17398293;Quinta;438 - JARDIM PLANALTO;Q008;Rua SELMA SALDANHA DERZI;03 - TB;10/09/2026 02:53;10/09/2026 03:00;Antes do expediente (antes das 7h)
+Selba Ramona Afonso;Equipe 3;18965101;Quarta;431 - PANAMBI;Q032;Rua CABREUVA;47 - 2 - TB;09/12/2026 06:59;09/12/2026 07:08;Antes do expediente (antes das 7h)
 Silvina Regina de Souza Valiente;Equipe 4;18079597;Quinta;434 - VILA AUREA;Q036;Rua BELEM;244 - R;22/10/2026 17:00;22/10/2026 17:05;Depois do expediente (após as 17h)
 Silvina Regina de Souza Valiente;Equipe 4;18082070;Quinta;434 - VILA AUREA;Q035;Rua CORINTO;452 - R;22/10/2026 17:11;22/10/2026 17:24;Depois do expediente (após as 17h)
 Silvina Regina de Souza Valiente;Equipe 4;18113213;Sexta;434 - VILA AUREA;Q039;Rua BELEM;430 - R;23/10/2026 17:03;23/10/2026 17:08;Depois do expediente (após as 17h)
@@ -237,6 +242,8 @@ Silvina Regina de Souza Valiente;Equipe 4;18620681;Segunda;434 - VILA AUREA;Q013
 Silvina Regina de Souza Valiente;Equipe 4;18711367;Quinta;434 - VILA AUREA;Q006;Rua FIGUEIRA;247 - R;26/11/2026 17:04;26/11/2026 17:12;Depois do expediente (após as 17h)
 Silvina Regina de Souza Valiente;Equipe 4;18711368;Quinta;434 - VILA AUREA;Q006;Rua CUIABA;256 - R;26/11/2026 17:13;26/11/2026 17:22;Depois do expediente (após as 17h)
 Silvina Regina de Souza Valiente;Equipe 4;18711369;Quinta;434 - VILA AUREA;Q007;Rua JENIPAPEIRO;90 - R;26/11/2026 17:29;26/11/2026 17:34;Depois do expediente (após as 17h)
+Silvina Regina de Souza Valiente;Equipe 4;18862422;Quinta;445 - JARDIM IVONE;Q055;Rua DA INFANCIA;86 - R;03/12/2026 17:04;03/12/2026 17:08;Depois do expediente (após as 17h)
+Silvina Regina de Souza Valiente;Equipe 4;18862423;Quinta;445 - JARDIM IVONE;Q055;Rua DA INFANCIA;86 - 1 - TB;03/12/2026 17:08;03/12/2026 17:11;Depois do expediente (após as 17h)
 Suely Aguiar Alves Luiz;Equipe 2;17149955;Quarta;416 - CENTRO 2;Q006;Avenida MARECHAL FLORIANO PEIXOTO;1854 - C;26/08/2026 17:51;26/08/2026 17:51;Depois do expediente (após as 17h)
 Suely Aguiar Alves Luiz;Equipe 2;17149957;Quarta;416 - CENTRO 2;Q012;Avenida MARECHAL FLORIANO PEIXOTO;01 - OU;26/08/2026 17:51;26/08/2026 17:51;Depois do expediente (após as 17h)
 Tania Maria Montania;Equipe 2;17694726;Domingo;416 - CENTRO 2;Q003;Avenida ANTONIO JOAO;273 - R;27/09/2026 08:30;27/09/2026 08:38;Fim de semana (Domingo)

@@ -1,58 +1,58 @@
 ﻿RESUMO DE PENDÊNCIA POR AGENTE (com Total Geral) — % Pendência = (Fechados + Recusados) / (Abertos+Fechados+Recusados);;;;;;;;
 Agente;Equipe;Imóveis Abertos;Imóveis Fechados;Imóveis Recusados;Total Geral;% Pendência;;
-Adriana de Jesus Saraiva;Equipe 1;2078;636;1;2715;23.46;;
-Adriano Ricardo Thiel;Equipe 1;1427;620;0;2047;30.29;;
-Ana Gabriela Silva Garcete;Equipe 1;2081;728;1;2810;25.94;;
-Carlos Alberto Albiero;Equipe 1;2463;315;8;2786;11.59;;
-Cris Milene Cardenas da Silva;Equipe 1;1967;1063;0;3030;35.08;;
-Evelyn Santana Santos Oliveira;Equipe 1;1756;943;2;2701;34.99;;
-Gabriel Alan de Oliveira Martins;Equipe 1;1667;988;1;2656;37.24;;
-Raquel Ortiz dos Santos;Equipe 1;1764;1104;2;2870;38.54;;
-Rozentina Matos de Oliveira;Equipe 1;2069;1244;3;3316;37.61;;
-Wagner Tarlei Gomes;Equipe 1;1921;301;1;2223;13.59;;
-Bianca Afonso Narbaez;Equipe 2;2088;435;0;2523;17.24;;
-Brauher Luiz Alvarenga Gonzalez;Equipe 2;2205;1166;5;3376;34.69;;
-Cicero Isrrael Sanabria;Equipe 2;2023;375;1;2399;15.67;;
-Fabiana de Figueredo Vieira;Equipe 2;2081;468;0;2549;18.36;;
-Gilmar Bitencourt Luiz;Equipe 2;1963;389;1;2353;16.57;;
-Gisele Olimpia Torres;Equipe 2;2062;1018;10;3090;33.27;;
-Mateus Falcao de Souza;Equipe 2;2003;576;1;2580;22.36;;
-Suely Aguiar Alves Luiz;Equipe 2;2082;278;0;2360;11.78;;
-Tania Maria Montania;Equipe 2;2035;252;0;2287;11.02;;
-Teonilda Florentino Vieira;Equipe 2;769;433;1;1203;36.08;;
-Wesley de Souza Leal;Equipe 2;2054;421;1;2476;17.04;;
-William Anderson Chamorro Tavares;Equipe 2;2059;825;0;2884;28.61;;
+Adriana de Jesus Saraiva;Equipe 1;2418;737;1;3156;23.38;;
+Adriano Ricardo Thiel;Equipe 1;1468;639;0;2107;30.33;;
+Ana Gabriela Silva Garcete;Equipe 1;2420;919;1;3340;27.54;;
+Carlos Alberto Albiero;Equipe 1;2672;383;8;3063;12.77;;
+Cris Milene Cardenas da Silva;Equipe 1;2209;1192;0;3401;35.05;;
+Evelyn Santana Santos Oliveira;Equipe 1;2000;1070;2;3072;34.9;;
+Gabriel Alan de Oliveira Martins;Equipe 1;1801;1045;1;2847;36.74;;
+Raquel Ortiz dos Santos;Equipe 1;1957;1244;2;3203;38.9;;
+Rozentina Matos de Oliveira;Equipe 1;2340;1401;3;3744;37.5;;
+Wagner Tarlei Gomes;Equipe 1;2157;372;2;2531;14.78;;
+Bianca Afonso Narbaez;Equipe 2;2287;545;0;2832;19.24;;
+Brauher Luiz Alvarenga Gonzalez;Equipe 2;2538;1430;5;3973;36.12;;
+Cicero Isrrael Sanabria;Equipe 2;2188;467;1;2656;17.62;;
+Fabiana de Figueredo Vieira;Equipe 2;2364;542;0;2906;18.65;;
+Gilmar Bitencourt Luiz;Equipe 2;2193;450;1;2644;17.06;;
+Gisele Olimpia Torres;Equipe 2;2329;1144;10;3483;33.13;;
+Mateus Falcao de Souza;Equipe 2;2194;648;1;2843;22.83;;
+Suely Aguiar Alves Luiz;Equipe 2;2378;351;0;2729;12.86;;
+Tania Maria Montania;Equipe 2;2267;374;0;2641;14.16;;
+Teonilda Florentino Vieira;Equipe 2;880;546;1;1427;38.33;;
+Wesley de Souza Leal;Equipe 2;2250;446;1;2697;16.57;;
+William Anderson Chamorro Tavares;Equipe 2;2377;950;0;3327;28.55;;
 Alana Amanda Fernandes Ovelar;Equipe 3;468;279;0;747;37.35;;
-Claine Luisa Figueiredo Torraca;Equipe 3;2001;1661;2;3664;45.39;;
-Emidio Rainer Vilhalba;Equipe 3;1944;1042;30;3016;35.54;;
-Geancarlos Ferreira Barrios;Equipe 3;1662;689;2;2353;29.37;;
-Marco Antonio Ayala de Matos Freitas;Equipe 3;1429;1337;0;2766;48.34;;
-Miglidiane Maciel Ajala;Equipe 3;1419;230;0;1649;13.95;;
-Naime Cristina Freitas;Equipe 3;1801;1266;10;3077;41.47;;
-Patricia Lanjer de Souza Domingues;Equipe 3;519;184;1;704;26.28;;
-Rosalina Beniel Vargas;Equipe 3;1790;1664;24;3478;48.53;;
-Selba Ramona Afonso;Equipe 3;2169;890;1;3060;29.12;;
-Anderson Jose de Santana;Equipe 4;2033;796;2;2831;28.19;;
-Gisele Lopes Justiniano;Equipe 4;2071;1126;1;3198;35.24;;
-Juliana Patricia Goncalves;Equipe 4;1297;660;0;1957;33.73;;
-Kariele Jackeline Rodrigues Silva;Equipe 4;2123;770;2;2895;26.67;;
-Kátia Cilene Silveira Machado;Equipe 4;1475;594;1;2070;28.74;;
-Rafael Ramos Recalde;Equipe 4;2177;543;1;2721;19.99;;
-Ramona dos Santos Oliveira;Equipe 4;1767;658;1;2426;27.16;;
-Rozana Reis da Silva;Equipe 4;1657;1033;0;2690;38.4;;
-Sara Eliane Talaveira de Oliveira;Equipe 4;2111;644;2;2757;23.43;;
-Silvina Regina de Souza Valiente;Equipe 4;1665;765;3;2433;31.57;;
-Walquiria Araujo Flores;Equipe 4;2053;1006;4;3063;32.97;;
-Alvaro Delgado Brandao;Equipe Bloqueio;69;78;0;147;53.06;;
-Anderson Salabarrieto;Equipe Bloqueio;54;51;5;110;50.91;;
-André Luiz Benites Rocha;Equipe Bloqueio;16;10;0;26;38.46;;
+Claine Luisa Figueiredo Torraca;Equipe 3;2156;1839;2;3997;46.06;;
+Emidio Rainer Vilhalba;Equipe 3;2135;1128;31;3294;35.19;;
+Geancarlos Ferreira Barrios;Equipe 3;1884;760;2;2646;28.8;;
+Marco Antonio Ayala de Matos Freitas;Equipe 3;1583;1502;0;3085;48.69;;
+Miglidiane Maciel Ajala;Equipe 3;1569;247;0;1816;13.6;;
+Naime Cristina Freitas;Equipe 3;1943;1379;10;3332;41.69;;
+Patricia Lanjer de Souza Domingues;Equipe 3;769;266;1;1036;25.77;;
+Rosalina Beniel Vargas;Equipe 3;1897;1772;26;3695;48.66;;
+Selba Ramona Afonso;Equipe 3;2411;968;1;3380;28.67;;
+Anderson Jose de Santana;Equipe 4;2178;910;2;3090;29.51;;
+Gisele Lopes Justiniano;Equipe 4;2298;1220;1;3519;34.7;;
+Juliana Patricia Goncalves;Equipe 4;1357;716;0;2073;34.54;;
+Kariele Jackeline Rodrigues Silva;Equipe 4;2338;877;2;3217;27.32;;
+Kátia Cilene Silveira Machado;Equipe 4;1639;681;1;2321;29.38;;
+Rafael Ramos Recalde;Equipe 4;2390;609;1;3000;20.33;;
+Ramona dos Santos Oliveira;Equipe 4;1995;743;1;2739;27.16;;
+Rozana Reis da Silva;Equipe 4;1663;1033;0;2696;38.32;;
+Sara Eliane Talaveira de Oliveira;Equipe 4;2343;754;2;3099;24.39;;
+Silvina Regina de Souza Valiente;Equipe 4;1860;848;3;2711;31.39;;
+Walquiria Araujo Flores;Equipe 4;2224;1131;4;3359;33.79;;
+Alvaro Delgado Brandao;Equipe Bloqueio;98;114;0;212;53.77;;
+Anderson Salabarrieto;Equipe Bloqueio;76;99;5;180;57.78;;
+André Luiz Benites Rocha;Equipe Bloqueio;49;46;0;95;48.42;;
 Emerson de Carvalho Miranda;Equipe Bloqueio;63;67;0;130;51.54;;
-Fabio Teodoro Alves Alexo;Equipe Bloqueio;73;44;1;118;38.14;;
+Fabio Teodoro Alves Alexo;Equipe Bloqueio;114;70;1;185;38.38;;
 Josoé de Oliveira;Equipe Bloqueio;58;91;0;149;61.07;;
 Marcos Alcindo Insalbralde;Equipe Bloqueio;29;17;0;46;36.96;;
 Robson Pavão Montania;Equipe Bloqueio;103;92;0;195;47.18;;
 Silvio de Aquino;Equipe Bloqueio;78;35;0;113;30.97;;
-TOTAL GERAL;—;78791;32900;132;111823;29.54;;
+TOTAL GERAL;—;87455;37188;136;124779;29.91;;
 ;;;;;;;;
 ;;;;;;;;
 DETALHE — IMÓVEIS COM VISITA RECUSADA PELO MORADOR;;;;;;;;
@@ -95,6 +95,7 @@ Emidio Rainer Vilhalba;Equipe 3;16331182;425 - JARDIM ESTORIL;Q011;Rua FRANCISCO
 Emidio Rainer Vilhalba;Equipe 3;17363261;426 - NOVA PONTA PORÃ;Q034;Rua LOURENÇO GOMES MONTEIRO;347 - R;09/09/2026 15:12;09/09/2026 15:13
 Emidio Rainer Vilhalba;Equipe 3;16366067;430 - VILA RENÔ;Q011;Avenida CAÇAPAVA;383 - R;10/07/2026 14:00;10/07/2026 14:00
 Emidio Rainer Vilhalba;Equipe 3;18373561;430 - VILA RENÔ;Q002;Rua MAGNOLIA;251 - R;10/11/2026 09:18;10/11/2026 09:18
+Emidio Rainer Vilhalba;Equipe 3;18977675;430 - VILA RENÔ;Q032;Rua CASTORINA LEITE;278 - R;10/12/2026 08:59;10/12/2026 09:01
 Emidio Rainer Vilhalba;Equipe 3;16389384;430 - VILA RENÔ;Q012;Rua INTENDENTE HELIODORO ALVES SALGUEIRO;1456 - R;13/07/2026 09:50;13/07/2026 09:50
 Emidio Rainer Vilhalba;Equipe 3;16389398;430 - VILA RENÔ;Q013;Rua CAMPO GRANDE;334 - R;13/07/2026 15:00;13/07/2026 15:00
 Emidio Rainer Vilhalba;Equipe 3;16457668;430 - VILA RENÔ;Q016;Avenida CAÇAPAVA;538 - R;15/07/2026 09:59;15/07/2026 10:00
@@ -149,6 +150,8 @@ Rafael Ramos Recalde;Equipe 4;17193535;446 - GUY VILELA;Q018;Rua JOAQUIM MURTINH
 Ramona dos Santos Oliveira;Equipe 4;17465729;436 - ALEGRETE;Q004;Rua PADRE JOSE DE ANCHIETA;508 - R;15/09/2026 10:21;15/09/2026 10:21
 Raquel Ortiz dos Santos;Equipe 1;17921493;406 - JARDIM PRIMAVERA;Q014;Rua CANDIDO GARCIA DE SOUZA;1446 - R;15/10/2026 14:51;15/10/2026 14:51
 Raquel Ortiz dos Santos;Equipe 1;16622269;426 - NOVA PONTA PORÃ;Q028;Rua MEXICO;511 - C;27/07/2026 14:57;27/07/2026 14:57
+Rosalina Beniel Vargas;Equipe 3;18849336;424 - SÃO JOÃO;Q033;Rua RAMON FRANCO;324 - R;03/12/2026 16:26;03/12/2026 16:26
+Rosalina Beniel Vargas;Equipe 3;18925432;426 - NOVA PONTA PORÃ;Q007;Rua ROBERTO BUENO DA SILVA;879 - R;08/12/2026 08:38;08/12/2026 08:39
 Rosalina Beniel Vargas;Equipe 3;17364395;426 - NOVA PONTA PORÃ;Q006;Rua MEXICO;197 - R;09/09/2026 09:38;09/09/2026 09:39
 Rosalina Beniel Vargas;Equipe 3;17364422;426 - NOVA PONTA PORÃ;Q007;Rua ROBERTO BUENO DA SILVA;843 - R;09/09/2026 15:10;09/09/2026 15:11
 Rosalina Beniel Vargas;Equipe 3;16365287;424 - SÃO JOÃO;Q016;Rua DAS PEROBAS;74 - R;10/07/2026 10:19;10/07/2026 10:19
@@ -183,6 +186,7 @@ Silvina Regina de Souza Valiente;Equipe 4;17793247;434 - VILA AUREA;Q014;Rua NAT
 Silvina Regina de Souza Valiente;Equipe 4;16874934;434 - VILA AUREA;Q025;Rua PORTO ALEGRE;629 - 3 - R;12/08/2026 10:14;12/08/2026 10:15
 Silvina Regina de Souza Valiente;Equipe 4;17980856;434 - VILA AUREA;Q031;Rua FORTALEZA;89 - R;19/10/2026 10:11;19/10/2026 10:11
 Teonilda Florentino Vieira;Equipe 2;17174514;437 - RESIDENCIAL PONTA PORÃ 2;Q016;Rua JABOTICABEIRA;775 - 2 - R;27/08/2026 14:33;27/08/2026 14:33
+Wagner Tarlei Gomes;Equipe 1;18897402;406 - JARDIM PRIMAVERA;Q033;Rua DR. MIGUEL MARCONDES ARMANDO;1483 - 1 - R;07/12/2026 10:34;07/12/2026 10:34
 Wagner Tarlei Gomes;Equipe 1;17108397;400 - JULIA CARDINAL;Q016;Rua ITIBERÊ VIEIRA;485 - R;24/08/2026 10:31;24/08/2026 10:31
 Walquiria Araujo Flores;Equipe 4;16275868;440 - JARDIM IBIRAPUERA;Q018;Rua OLDEMAR SANCHES;368 -    - R;06/07/2026 15:04;06/07/2026 15:04
 Walquiria Araujo Flores;Equipe 4;16275874;440 - JARDIM IBIRAPUERA;Q018;Rua CAROLINA NACHREINER PELUCH;335 - 4 - R;06/07/2026 15:25;06/07/2026 15:25

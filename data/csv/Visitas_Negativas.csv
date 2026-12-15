@@ -1,9 +1,10 @@
-﻿VISITAS COM DURAÇÃO NEGATIVA (17 registros) — PROVÁVEL BUG DO SISTEMA, EXCLUÍDAS DA MÉDIA/MEDIANA;;;;;;;;;;
+﻿VISITAS COM DURAÇÃO NEGATIVA (18 registros) — PROVÁVEL BUG DO SISTEMA, EXCLUÍDAS DA MÉDIA/MEDIANA;;;;;;;;;;
 Agente;Equipe;ID Visita;Área;Quarteirão;Logradouro;Imóvel;Data Chegada;Data Saída;Duração (min);Observação
 Ana Gabriela Silva Garcete;Equipe 1;17181125;401 - EMÍLIO DIAS BRANDÃO;Q036;Rua JABAQUARA;09 - TB;24/08/2026 08:19;24/08/2026 07:22;-57;Data/hora de saída anterior à chegada — provável erro de gravação no sistema
 Gabriel Alan de Oliveira Martins;Equipe 1;17753980;402 - JARDIM MARAMBAIA;Q012;Rua MANOELA VIEIRA SOARES;400 - R;29/09/2026 15:18;27/09/2026 15:24;-2874;Data/hora de saída anterior à chegada — provável erro de gravação no sistema
 Gabriel Alan de Oliveira Martins;Equipe 1;17752471;435 - JARDIM PRIMOR;Q024;Rua RIO PRETO;87 - R;30/09/2026 08:10;29/09/2026 08:13;-1437;Data/hora de saída anterior à chegada — provável erro de gravação no sistema
 Gilmar Bitencourt Luiz;Equipe 2;16928896;418 - CENTRO 4;Q008;Rua GENERAL OSORIO;1270 - C;13/08/2026 14:19;13/08/2026 14:12;-7;Data/hora de saída anterior à chegada — provável erro de gravação no sistema
+Kariele Jackeline Rodrigues Silva;Equipe 4;18994028;443 - KAMEL SAAD 1;Q018;Rua BERENICE MIRANDA LINO;682 - R;10/12/2026 13:53;10/12/2026 13:00;-53;Data/hora de saída anterior à chegada — provável erro de gravação no sistema
 Mateus Falcao de Souza;Equipe 2;16433966;415 - CENTRO 1;Q003;Rua VISCONDE DE TAUNAY;299 - 2 - R;08/07/2026 08:55;06/07/2026 08:58;-2877;Data/hora de saída anterior à chegada — provável erro de gravação no sistema
 Mateus Falcao de Souza;Equipe 2;16451812;415 - CENTRO 1;Q003;Avenida MARECHAL FLORIANO PEIXOTO;1188 - 4 - R;13/07/2026 14:16;13/07/2026 09:18;-298;Data/hora de saída anterior à chegada — provável erro de gravação no sistema
 Mateus Falcao de Souza;Equipe 2;16452211;415 - CENTRO 1;Q005;Rua PARAGUAI;2378 - C;15/07/2026 09:27;14/07/2026 09:32;-1435;Data/hora de saída anterior à chegada — provável erro de gravação no sistema

@@ -490,5 +490,12 @@
     "motivo": "Ausência justificada",
     "inicio": "10/11/2026",
     "fim": "30/11/2026"
+  },
+  {
+    "alvo": "agente",
+    "id_agente": 161,
+    "motivo": "Ausência justificada",
+    "inicio": "01/12/2026",
+    "fim": "31/12/2026"
   }
 ]

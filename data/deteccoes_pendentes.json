@@ -47,7 +47,7 @@
     "motivo": null,
     "confirmado_automaticamente": false,
     "categoria_coletiva": null,
-    "detectado_em": "13/12/2026 22:51"
+    "detectado_em": "14/12/2026 23:08"
   },
   {
     "tipo": "possiveis_ferias",
@@ -291,7 +291,7 @@
     "motivo": "Falta (agente sem abono automático)",
     "confirmado_automaticamente": true,
     "categoria_coletiva": null,
-    "detectado_em": "13/12/2026 22:51"
+    "detectado_em": "14/12/2026 23:08"
   },
   {
     "tipo": "possiveis_ferias",
@@ -1769,7 +1769,6 @@
       124,
       149,
       157,
-      161,
       1942,
       1943,
       1996,
@@ -1783,7 +1782,6 @@
       "Kátia Cilene Silveira Machado",
       "Rafael Ramos Recalde",
       "Ramona dos Santos Oliveira",
-      "Rozana Reis da Silva",
       "Sara Eliane Talaveira de Oliveira",
       "Silvina Regina de Souza Valiente",
       "Walquiria Araujo Flores"
@@ -1794,7 +1792,7 @@
     "status": "confirmada",
     "categoria_coletiva": "Chuva",
     "confirmado_automaticamente": true,
-    "detectado_em": "08/12/2026 19:30"
+    "detectado_em": "14/12/2026 23:07"
   },
   {
     "tipo": "paralisacao_coletiva",
@@ -1829,7 +1827,7 @@
     "status": "confirmada",
     "categoria_coletiva": "Chuva",
     "confirmado_automaticamente": true,
-    "detectado_em": "13/12/2026 22:51"
+    "detectado_em": "14/12/2026 23:08"
   },
   {
     "tipo": "possiveis_ferias",
