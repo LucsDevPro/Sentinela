@@ -1,5 +1,11 @@
 # Registro de decisões (mais recente primeiro)
 
+## 14/12/2026 (3) — Tema na paleta do logo + efeitos
+
+- Tema padrão = claro (já era; vale a escolha guardada no navegador). Cabeçalho agora em degradê do azul-marinho do logo (#002060 → #0B4A9E).
+- Tema escuro deixou o preto-azulado (#050d18/#0b192a) e usa azul-marinho do logo (fundo #0A1838, cartão #102550). Mesma troca nas páginas agente/comparar/validar/projeção. `--text3` escuro #9CB2D4 (contraste ≥ 4,5 no cartão). O Hall da Glória continua escuro por padrão.
+- Efeitos leves (fim de `style.css`): entrada suave da aba e dos KPIs, elevação ao passar o mouse em cartões/botões, recuo do item de menu. Desligados com «reduzir movimento» e na impressão.
+
 ## 14/12/2026 (2) — Trocar de mês mantém a aba aberta
 
 - `goToSection` guarda a aba em `sessionStorage` (`sentAba`); ao carregar a página, `abaSalva` reabre a mesma aba se ela existir naquela página (o Acumulado não tem algumas, ex.: Ranking; aí abre a Visão Geral). Sem rolagem automática ao restaurar. Teste na suíte visual.

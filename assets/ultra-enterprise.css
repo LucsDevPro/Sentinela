@@ -262,7 +262,7 @@ body:has(.kpi-grid) .team-name { color:#153858!important;font-weight:850!importa
 body:has(.kpi-grid) .alert-card { border:1px solid rgba(25,57,91,.12)!important;border-radius:15px!important;box-shadow:0 8px 22px rgba(13,35,62,.06)!important; }
 body:has(.kpi-grid) .criticos-list .critico-item { border-radius:12px!important; }
 :root[data-theme="dark"] body:has(.kpi-grid) {
-  background:linear-gradient(145deg,#071426,#0a1d34 58%,#102944)!important;
+  background:linear-gradient(145deg,#0A1838,#0a1d34 58%,#102944)!important;
 }
 :root[data-theme="dark"] body:has(.kpi-grid) > header {
   background:linear-gradient(112deg,#030b16,#081b30 60%,#102b48)!important;
@@ -338,3 +338,4 @@ body:has(#conteudo) .tg { border-radius:10px!important;border:1px solid rgba(201
   :root[data-theme="dark"] body:has(.kpi-grid) .kpi-grid .kpi-label,
   :root[data-theme="dark"] body:has(.kpi-grid) .kpi-grid .kpi-sub { color:#46597a!important; }
 }
+:root[data-theme="dark"] body:has(.kpi-grid) .week-nav-titulo { color: var(--h) !important; }
