@@ -613,11 +613,14 @@
     "inicio": "01/12/2026",
     "fim": "11/12/2026",
     "duracao": 9,
-    "status": "pendente",
-    "motivo": null,
+    "status": "confirmada",
+    "motivo": "Férias",
     "confirmado_automaticamente": false,
     "categoria_coletiva": null,
-    "detectado_em": "13/12/2026 22:51"
+    "detectado_em": "13/12/2026 22:51",
+    "decidido_via": "Lucas",
+    "validada_por": "Lucas",
+    "validada_em": "15/12/2026 02:56"
   },
   {
     "tipo": "paralisacao_coletiva",
