@@ -629,6 +629,12 @@ function baixarRankingCSV() {
   var qd = min < 60 ? 'há ' + min + ' min' : min < 1440 ? 'há ' + Math.round(min / 60) + ' h' : 'há ' + Math.round(min / 1440) + ' dia(s)';
   var info = document.getElementById('plInfo'); if (info) info.textContent = 'Conferido no validar ' + qd + (min > 1440 ? ' — abra o validar para atualizar.' : '.');
 })();
+/* Cartões de KPI com data-ir levam à aba indicada (clique ou Enter/Espaço) */
+document.querySelectorAll('.kpi-link[data-ir]').forEach(el => {
+  const ir = () => goToSection(el.dataset.ir);
+  el.addEventListener('click', ir);
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ir(); } });
+});
 /* Trocar de mês/semana abre outra página; reabre a MESMA aba (se existir nela) em vez de voltar à Visão Geral. */
 (function abaSalva() {
   let id = null;

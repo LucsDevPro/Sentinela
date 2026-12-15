@@ -24,7 +24,7 @@
 :root[data-theme="dark"] {
   --bg: #0A1838; --card: #102550; --bg-soft: #153066; --bg-raise: #1A3B7A;
   --border: #24468A; --border-soft: #1C3A78; --border-strong: #3563A8;
-  --text: #E6EDF7; --text2: #9DB2D0; --text3: #7088AB; --h: #FFFFFF;
+  --text: #E6EDF7; --text2: #9DB2D0; --text3: #9CB2D4; --h: #FFFFFF;
   --green: #2FD67F; --red: #FF5143; --blue: #2BA8E8; --purple: #8F89FF; --cyan: #3DD3E0; --orange: #FF9340;
   --ok-tx: #5CE59A; --warn-tx: #FFC93D; --bad-tx: #FF8478; --info-tx: #6CC4F2; --orange-tx: #FFA966;
   --stripe: rgba(255,255,255,0.025); --hover: rgba(43,168,232,0.10); --grid: rgba(157,178,208,0.16);
@@ -768,3 +768,8 @@ body.modo-apresentacao .pend-lanc { display: none; }
   @keyframes kpiEntra { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 }
 @media print { .section.active, .kpi-grid > * { animation: none !important; } .kpi:hover, .chart-card:hover { transform: none !important; } }
+
+/* Cartão de KPI que leva a outra aba (data-ir): ver macros.html e bootstrap.js */
+.kpi-link { cursor: pointer; }
+.kpi-link .kpi-seta { position: absolute; right: 14px; bottom: 12px; font-size: 1.1rem; color: var(--text3); transition: transform .18s ease, color .18s; }
+.kpi-link:hover .kpi-seta, .kpi-link:focus-visible .kpi-seta { transform: translateX(4px); color: var(--h); }

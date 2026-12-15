@@ -5,7 +5,7 @@
     {{ kpi_card("cyan", "Total Geral de Imóveis", kpi.total_geral|br, kpi.total_abertos|br ~ " abertos · " ~ kpi.total_fechados|br ~ " fechados · " ~ kpi.total_recusados|br ~ " recusados") }}
     {{ kpi_card("yellow", "% Pendência Geral", kpi.pct_pendencia|br(1) ~ "%", "(fechados+recusados) ÷ total") }}
     {{ kpi_card("red", "Agentes Críticos", kpi.n_critico, kpi.n_normal ~ " normal · " ~ kpi.n_atencao ~ " atenção") }}
-    {{ kpi_card("orange", "Alertas + Ausências", alertas_totais + n_ausencias, alertas_totais ~ " alertas · " ~ n_ausencias|br ~ " ausências") }}
+    {{ kpi_card("orange", "Alertas + Ausências", alertas_totais + n_ausencias, alertas_totais ~ " alertas · " ~ n_ausencias|br ~ " ausências", "alertas") }}
   </div>
 
   <div class="hover-legend">

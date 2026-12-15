@@ -1,5 +1,9 @@
 # Registro de decisões (mais recente primeiro)
 
+## 14/12/2026 (4) — KPI «Alertas + Ausências» é um link
+
+- O cartão leva à aba Alertas (macro `kpi(..., ir="alertas")`: classe `kpi-link`, `data-ir`, teclado Enter/Espaço, seta). Teste na suíte visual.
+
 ## 14/12/2026 (3) — Tema na paleta do logo + efeitos
 
 - Tema padrão = claro (já era; vale a escolha guardada no navegador). Cabeçalho agora em degradê do azul-marinho do logo (#002060 → #0B4A9E).

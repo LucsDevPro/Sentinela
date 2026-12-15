@@ -116,6 +116,10 @@ with sync_playwright() as p:
            pg.evaluate("document.querySelector('.section.active').id") == "custos")
     pg.evaluate("goToSection('ranking')")
     pg.check("#togglePresentationMode")   # o recarregamento desligou o modo apresentação: religa para os testes seguintes
+    pg.evaluate("goToSection('visao-geral')")
+    pg.click(".kpi-link[data-ir='alertas']"); pg.wait_for_timeout(300)
+    checar("clicar em «Alertas + Ausências» da Visão Geral abre a aba de Alertas", pg.evaluate("document.querySelector('.section.active').id") == "alertas")
+    pg.evaluate("goToSection('ranking')")
     antes = pg.evaluate("Object.keys(Chart.instances).length")
     pg.evaluate("window.desenharGraficosPendentes(true)")   # gráficos de abas fechadas só nascem ao abrir a aba (charts.js)
     depois = pg.evaluate("Object.keys(Chart.instances).length")

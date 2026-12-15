@@ -1,5 +1,5 @@
-{% macro kpi(cls, label, value, sub) -%}
-<div class="kpi {{ cls }}"><div class="kpi-label">{{ label }}</div><div class="kpi-value">{{ value }}</div><div class="kpi-sub">{{ sub }}</div></div>
+{% macro kpi(cls, label, value, sub, ir=None) -%}
+<div class="kpi {{ cls }}{% if ir %} kpi-link{% endif %}"{% if ir %} data-ir="{{ ir }}" role="link" tabindex="0" title="Abrir {{ label }}"{% endif %}><div class="kpi-label">{{ label }}</div><div class="kpi-value">{{ value }}</div><div class="kpi-sub">{{ sub }}</div>{% if ir %}<span class="kpi-seta" aria-hidden="true">→</span>{% endif %}</div>
 {%- endmacro %}
 
 {% macro chart_card(canvas_id, title, tall=False, note=None, wide=False) -%}
