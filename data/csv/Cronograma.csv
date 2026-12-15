@@ -1,4 +1,4 @@
-﻿CRONOGRAMA — CHUVA/FOLGA/ATESTADO/REUNIÃO/FÉRIAS (132 registros) — EXCLUÍDOS DA ABA 'AUSÊNCIAS'. Edite em data/cronograma_ausencias.json (use cronograma_editor.html).;;;
+﻿CRONOGRAMA — CHUVA/FOLGA/ATESTADO/REUNIÃO/FÉRIAS (131 registros) — EXCLUÍDOS DA ABA 'AUSÊNCIAS'. Edite em data/cronograma_ausencias.json (use cronograma_editor.html).;;;
 Dia Início;Dia Fim;Motivo;Quem
 22/06/2026;06/07/2026;Férias (confirmada);Adriano Ricardo Thiel
 29/06/2026;30/06/2026;Ausência justificada;Kátia Cilene Silveira Machado
@@ -128,7 +128,6 @@ Dia Início;Dia Fim;Motivo;Quem
 24/11/2026;24/11/2026;Chuva (confirmada);Equipe 3
 27/11/2026;27/11/2026;Chuva (confirmada);Equipe 2
 01/12/2026;31/12/2026;Ausência justificada;Rozana Reis da Silva
-01/12/2026;11/12/2026;Férias (confirmada);Rozana Reis da Silva
 02/12/2026;04/12/2026;Chuva (confirmada);Equipe 4
 04/12/2026;07/12/2026;Chuva (confirmada);Equipe 2
 04/12/2026;04/12/2026;Chuva (confirmada);Equipe 4
