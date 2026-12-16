@@ -1,5 +1,10 @@
 # Registro de decisões (mais recente primeiro)
 
+## 15/12/2026 (2) — Planilha da classificação no Hall da Glória
+
+- Botão «Baixar planilha (Excel)» em Mais ações (`album.html`/`album.js`): CSV (`;`, UTF-8 com BOM, vírgula decimal) com a classificação INTEIRA do mês escolhido (sem filtro de equipe/busca) ou do «Melhor do ano» (média das notas mensais, mínimo 2 meses, com a nota de cada mês). Gerado no navegador, sempre com os dados atuais (nada a regerar).
+- Atenção: «Melhor do ano» (média mensal) ≠ ranking da aba Acumulado (uma conta só no período, notas ~150).
+
 ## 15/12/2026 — Relatório novo do e-Visita (etapa 1–2: só leitura, NÃO ligado à coleta)
 
 - `relatorios_novo/visits`: 14 colunas, todas as pendências numa consulta, horários com segundos, Origem (APP/WEB) e coordenadas; sem ID da visita. Validado (agente 672, semana 331, página 1): as visitas com Pendência «Não» batem 100% com o dataset de abertos atual (chegada/saída ao minuto, área, atividade); «Fechado» não existe no antigo.

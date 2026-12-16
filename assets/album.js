@@ -36,6 +36,7 @@ mostrar(location.hash === '#como-calcula' ? 'calc' : 'cartas', false);
 
 const NIVEIS = ['LENDÁRIA', 'ELITE', 'PLATINA', 'OURO', 'PRATA', 'BRONZE', 'AÇO', 'FERRO'];
 const COR_NIVEL = { 'LENDÁRIA': '#FFD447', 'ELITE': '#C45C5C', 'PLATINA': '#A0C0D8', 'OURO': '#D4A63A', 'PRATA': '#A0B4C8', 'BRONZE': '#B87545', 'AÇO': '#5A6E86', 'FERRO': '#6B6560' };
+let listaCompleta = [], mesAtual = '';   // alimentam o botão «Baixar planilha»
 const MIN_MESES_ANO = 2;   // mínimo de cartinhas mensais para entrar no «Melhor do ano»
 const ANO = 'Melhor do ano';   // opção do filtro: ranking pela média de todas as cartinhas (todos os meses)
 // Estados da página (vazio / erro): mesma aparência da Sala, com uma saída clara
@@ -85,6 +86,22 @@ else {
   $('bImprimir').onclick = () => { Preguica.tudo(); window.print(); };
   // «Modo reunião»: abre a tela de projeção direto nas cartinhas do mês escolhido (o «Melhor do ano» abre no mês mais recente)
   $('bPesos').onclick = () => { const m = $('fMes').value; location.href = 'pesos.html' + (m && m !== ANO ? '?mes=' + encodeURIComponent(m) : ''); };
+  // Planilha da classificação (CSV com ';' e BOM: o Excel em português abre direto, com acentos e vírgula decimal)
+  $('bPlanilha').onclick = () => {
+    if (!listaCompleta.length) return;
+    const n1 = v => v == null ? '' : String(Math.round(v * 10) / 10).replace('.', ','), doAno = mesAtual === ANO;
+    const mesesAno = doAno ? [...new Set(listaCompleta.flatMap(l => l.meses.map(m => m.mes)))].sort((p, q) => ordMes(p) - ordMes(q)) : [];
+    const cab = doAno ? ['Posição', 'Agente', 'Equipe', 'Nota do ano (média)', 'Meses', ...mesesAno]
+                      : ['Posição', 'Agente', 'Equipe', 'Nota', 'Dias trabalhados', 'Dias esperados', 'Turnos sem trabalhar', 'Nível'];
+    const linhas = listaCompleta.map(l => doAno
+      ? [l.lugar, l.x.a.nome, l.x.a.equipe, n1(l.u.pontos), l.meses.length, ...mesesAno.map(me => { const m = l.meses.find(z => z.mes === me); return m ? n1(m.pontos) : ''; })]
+      : [l.lugar, l.x.a.nome, l.x.a.equipe, n1(l.u.pontos), n1(l.u.trab), n1(l.u.esp), n1(l.u.turnos_sem), l.nivel]);
+    const csv = [cab, ...linhas].map(r => r.map(c => { c = String(c); return /[;"\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(';')).join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'classificacao-' + String(mesAtual).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.csv';
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  };
   $('bResumo').onclick = () => { const m = $('fMes').value; location.href = 'resumo.html' + (m && m !== ANO ? '?mes=' + encodeURIComponent(m) : ''); };   // «Melhor do ano»: abre o mês mais recente
   $('bReuniao').onclick = () => { const m = $('fMes').value; location.href = 'projecao.html' + (m && m !== ANO ? '?mes=' + encodeURIComponent(m) : '') + '#cartinhas'; };
   // ---- Preguiça: materializa as cartinhas adiadas quando chegam perto da tela ----
@@ -133,6 +150,7 @@ else {
     [...$('fEq').options].forEach(o => { if (o.value) o.textContent = `${o.value} (${lista.filter(l => l.x.a.equipe === o.value).length})`; });
     $('bLimpar').hidden = !(eq || niv || bu);
     try { const u = new URLSearchParams(location.search); [['eq', eq], ['nivel', niv], ['q', $('fBusca').value.trim()]].forEach(([k, v]) => v ? u.set(k, v) : u.delete(k)); u.set('mes', mes); history.replaceState(null, '', '?' + u.toString() + location.hash); } catch (e) {}
+    listaCompleta = lista; mesAtual = mes;   // classificação inteira do mês (sem filtro de equipe/busca) para a planilha
     const base = lista.filter(l => (!eq || l.x.a.equipe === eq) && (!bu || norm(l.x.a.nome).includes(bu)));   // equipe + busca; o nível entra depois
     const vis = base.filter(l => !niv || l.nivel === niv);
     visAtual = vis; $('bZip').querySelector('span').textContent = vis.length ? `Baixar todas (${vis.length}) .zip` : 'Baixar todas (.zip)'; $('bZip').disabled = !vis.length;
