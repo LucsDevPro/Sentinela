@@ -539,6 +539,18 @@ with sync_playwright() as p:
     ntab = px.evaluate("[...document.querySelectorAll('.table-section')].filter(s => !s.querySelector('#listaAreas')).reduce((t, s) => t + [...s.querySelectorAll('table')].filter(x => !x.closest('.area-item')).length, 0)")
     resumo_completo = dict(abas).get("Resumo Completo por Agente", [])
     checar("relatório do mês: UMA planilha com uma aba por tabela (+2 de áreas) e o Resumo Completo consolidado", dm.value.suggested_filename.startswith("Relatorio_do_mes_") and len(abas) >= ntab - 3 and "Resumo por Área" in nomes and "Agentes por Área" in nomes and len(resumo_completo) == nlinhas_tab + 1, f"{len(abas)} abas, {ntab} tabelas, {len(resumo_completo)} linhas")
+    # linhas pesadas (ausências; agentes por semana) saem do HTML e entram sob demanda: aba, filtro de semana e exportação precisam delas
+    pl = cx.new_page(); pl.goto(U + "index.html"); pl.wait_for_timeout(1000)
+    n0 = pl.evaluate("document.querySelectorAll('#tableAusencias tbody tr').length")
+    pl.evaluate("goToSection('ausencias')"); pl.wait_for_timeout(1200)
+    n1 = pl.evaluate("document.querySelectorAll('#tableAusencias tbody tr').length")
+    checar("ausências: linhas só entram ao abrir a aba (sob demanda)", n0 == 0 and n1 > 100, f"{n0} -> {n1}")
+    pl.evaluate("goToSection('agentes')"); sem = pl.evaluate("(() => { const f = document.getElementById('filterSemana'); return f && f.options.length > 1 ? f.options[1].value : null })()")
+    if sem:
+        pl.select_option("#filterSemana", sem); pl.wait_for_timeout(1200)
+        vis = pl.evaluate("[...document.querySelectorAll('#tableAgentes tbody tr')].filter(t => t.style.display !== 'none').length")
+        checar("agentes: escolher uma semana carrega e mostra as linhas dela", vis > 0, str(vis))
+    pl.close()
     # ---- quadro «O que pede atenção» (home) e tabelas como cartões no celular
     # (a página de teste é gerada de uma planilha de mês, não da home: o quadro só nasce na home real, então confere o index.html do repositório)
     real = open(os.path.join(RAIZ, "index.html"), encoding="utf-8").read(); qa = real.split('id="quadroAtencao"')[1].split("</details>")[0] if 'id="quadroAtencao"' in real else ""

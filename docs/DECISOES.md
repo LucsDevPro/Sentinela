@@ -1,5 +1,12 @@
 # Registro de decisões (mais recente primeiro)
 
+## 17/12/2026 — Carga sob demanda das linhas pesadas, Hall sem salto de layout, acessibilidade
+
+- `acumulado.html` caiu de 2,3 MB para ~0,7 MB: as linhas de «Todos os Registros de Ausência» e as linhas «por semana» da tabela de agentes saem do HTML (`<template data-linhas data-src>`) e vêm de `partes/<página>.ausencias.js` / `.agentes_semanal.js` (`PARTES_LINHAS` em `generate_dashboard.py`; modelos `sections/*_linhas*.html`; `carregarLinhas` em `bootstrap.js`). Entram ao abrir a aba Ausências, ao escolher uma semana, e antes de imprimir/exportar (`carregarLinhasTodas`). Sem `LAZY` (`SENTINELA_SEM_LAZY`) tudo vai inline como antes.
+- Hall da Glória: espaço reservado para pódio, atalhos e resumo (CLS 0,23 → 0,003) e fontes principais com `preload`.
+- Acessibilidade: `aria-label` nos filtros, `meta description` em todas as páginas, `h1` na tela de reunião e `assets/toque.css` (alvos de 44 px em telas de toque) em album/comparar/projecao.
+- Teste do quadradinhos (`sessao10`) passou a arredondar como o JavaScript (8,5 → 9).
+
 ## 15/12/2026 (2) — Planilha da classificação no Hall da Glória
 
 - Botão «Baixar planilha (Excel)» em Mais ações (`album.html`/`album.js`): planilha .xlsx real (via `exportarAbas` de `assets/xls.js`, incluído no `album.html`) com a classificação INTEIRA do mês escolhido (sem filtro de equipe/busca) ou do «Melhor do ano» (média das notas mensais, mínimo 2 meses, com a nota de cada mês). Gerado no navegador, sempre com os dados atuais (nada a regerar).

@@ -1,0 +1,12 @@
+/* Alvos de toque de pelo menos 44 px em telas de toque (celular/tablet); no mouse nada muda. Usado por album, comparar e projecao. */
+@media (pointer:coarse){
+  button,select,summary,[role=tab],.tema-btn,.nv,.bt,.bt-acao,.bt-limpar{min-height:44px!important}
+  .tema-btn,.bt{min-width:44px!important}
+  input[type=search],input[type=text]{min-height:44px!important}
+  input[type=checkbox]{width:22px;height:22px}
+  label.tg,label.hopt{min-height:44px!important;display:flex;align-items:center;gap:8px}
+  a.nome,.nome a{display:inline-block;padding:12px 0}
+  .dots button{min-width:24px!important;min-height:24px!important}
+  .acoes button{min-width:44px!important}
+  header a,.topo a{display:inline-flex;align-items:center;min-height:44px!important}
+}

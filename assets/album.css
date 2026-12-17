@@ -462,3 +462,9 @@ body.imp-recorte .podio .slot,body.imp-recorte .grupo-grade .slot{animation:none
   .podio{padding-inline:11%;scroll-padding-inline:11%}
   .podio .slot,.podio .slot.p1,.podio .slot.p2,.podio .slot.p3{flex:0 0 100%;width:100%;height:calc(392px*var(--e));margin-right:0}
 }
+
+/* Reserva de espaço antes de montar as cartinhas: evita o salto do layout (CLS) quando pódio, atalhos e resumo entram. Pódio vazio e ainda não escondido = só reserva. */
+.niveis:empty{display:block;min-height:34px}
+#resumo{min-height:1.4em}
+.podio:empty{visibility:hidden;min-height:645px}
+@media (max-width:700px){.podio:empty{min-height:533px}#resumo{min-height:2.8em}}

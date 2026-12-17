@@ -94,22 +94,17 @@
       <input type="checkbox" id="filterAusHideAllAbsent"> Ocultar turnos em que <strong>toda a equipe</strong> ficou ausente ({{ n_allabsent_rows }} registros — prováveis paralisações pontuais da equipe, listadas na tabela de Cronograma acima)
     </label>
     <div class="filters">
-      <select id="filterAusEquipe"><option value="">Todas as equipes</option>{% for t in teams %}<option>{{ t }}</option>{% endfor %}</select>
-      <select id="filterAusTurno"><option value="">Todos os turnos</option><option>Manhã</option><option>Tarde</option></select>
-      <select id="filterAusDia"><option value="">Todos os dias</option><option>Segunda</option><option>Terça</option><option>Quarta</option><option>Quinta</option><option>Sexta</option></select>
-      <input type="text" id="filterAusName" placeholder="Buscar agente...">
+      <select id="filterAusEquipe" aria-label="Filtrar por equipe"><option value="">Todas as equipes</option>{% for t in teams %}<option>{{ t }}</option>{% endfor %}</select>
+      <select id="filterAusTurno" aria-label="Filtrar por turno"><option value="">Todos os turnos</option><option>Manhã</option><option>Tarde</option></select>
+      <select id="filterAusDia" aria-label="Filtrar por dia da semana"><option value="">Todos os dias</option><option>Segunda</option><option>Terça</option><option>Quarta</option><option>Quinta</option><option>Sexta</option></select>
+      <input type="text" id="filterAusName" aria-label="Buscar agente" placeholder="Buscar agente...">
     </div>
     <div class="table-wrap">
       <table class="data-table compact sortable" id="tableAusencias">
         <thead><tr><th class="sticky-col">Agente</th><th>Equipe</th><th>Dia</th><th>Dia da Semana</th><th>Turno</th><th>Observação</th></tr></thead>
         <tbody>
-          {% for r in ausencias %}
-          <tr{% if r.allabsent %} data-allabsent="1"{% endif %}>
-            <td class="sticky-col agent-name">{{ r.agente }}</td><td>{{ r.equipe }}</td><td>{{ r.dia }}</td>
-            <td>{{ r.dia_semana }}</td><td>{{ r.turno }}</td>
-            <td class="small-muted">{{ r.observacao }}{% if r.allabsent %} <span class="badge badge-atencao" title="Nenhum agente da equipe registrou visita neste turno">🤖 equipe parada</span>{% endif %}</td>
-          </tr>
-          {% endfor %}
+          {% if partes_src.ausencias %}<template data-linhas="ausencias" data-src="{{ partes_src.ausencias }}"></template>
+          {% else %}{% include "sections/ausencias_linhas.html" %}{% endif %}
         </tbody>
       </table>
     </div>

@@ -1,0 +1,13 @@
+{% for r in resumo_semanal %}
+<tr class="{{ r.classificacao|row_class }}" data-equipe="{{ r.equipe }}" data-class="{{ r.classificacao }}" data-semana="{{ r.semana }}" style="display:none;">
+  {% for key, label, kind in cols %}
+    {% if kind == "badge" %}<td>{{ r[key]|badge }}</td>
+    {% elif kind == "num" %}<td class="num">{{ r[key]|br }}</td>
+    {% elif kind == "num1" %}<td class="num">{{ r[key]|br(1) }}</td>
+    {% elif kind == "pct1" %}<td class="num pct">{{ r[key]|br(1) }}%</td>
+    {% elif key == "agente" %}<td class="sticky-col agent-name">{{ r[key] }}</td>
+    {% else %}<td>{{ r[key] }}</td>
+    {% endif %}
+  {% endfor %}
+</tr>
+{% endfor %}

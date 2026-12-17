@@ -1544,6 +1544,9 @@ def _selo_periodo(ctx):
         return ""
 
 
+# Linhas de tabela grandes (≈800 KB cada no acumulado) que saem do HTML e carregam sob demanda: nome → modelo só com as <tr>.
+PARTES_LINHAS = {"agentes_semanal": "sections/agentes_linhas_semanais.html", "ausencias": "sections/ausencias_linhas.html"}
+
 def main():
     if not XLSX_PATH.exists():
         print(f"ERRO: planilha não encontrada em {XLSX_PATH}", file=sys.stderr)
@@ -1607,9 +1610,12 @@ def main():
     partes_dir.mkdir(exist_ok=True)
     stem = OUT_PATH.stem
     ctx["alertas_src"] = ctx["extratos_src"] = ""
+    ctx["partes_src"] = {}   # linhas pesadas de tabelas, carregadas sob demanda (ver carregarLinhas em bootstrap.js)
     if LAZY:
         ctx["alertas_src"] = os.path.relpath(partes_dir / f"{stem}.alertas.js", OUT_PATH.parent).replace(os.sep, "/")
         ctx["extratos_src"] = os.path.relpath(partes_dir / f"{stem}.extratos.js", OUT_PATH.parent).replace(os.sep, "/")
+        for nome in PARTES_LINHAS:
+            ctx["partes_src"][nome] = os.path.relpath(partes_dir / f"{stem}.{nome}.js", OUT_PATH.parent).replace(os.sep, "/")
 
     env = Environment(loader=FileSystemLoader(str(SCRIPTS_DIR / "templates")), autoescape=True)
     env.filters.update(br=br, badge=badge, id_link=id_link, class_key=class_key, row_class=row_class,
@@ -1620,6 +1626,11 @@ def main():
         (partes_dir / f"{stem}.alertas.js").write_text(
             "window.SENT_PARTES=window.SENT_PARTES||{};window.SENT_PARTES.alertas="
             + json.dumps(frag, ensure_ascii=False) + ";", encoding="utf-8")
+        for nome, modelo in PARTES_LINHAS.items():   # só as <tr> (o <template data-linhas> da tabela recebe isso ao abrir a aba)
+            linhas = icones.iconizar(enxugar_html(env.get_template(modelo).render(**{**ctx, "partes_src": {}})))
+            (partes_dir / f"{stem}.{nome}.js").write_text(
+                "window.SENT_PARTES=window.SENT_PARTES||{};window.SENT_PARTES." + nome + "="
+                + json.dumps(linhas, ensure_ascii=False) + ";", encoding="utf-8")
         (partes_dir / f"{stem}.extratos.js").write_text(
             "window.EXTRATOS=" + json.dumps(ctx["extratos"], ensure_ascii=False) + ";", encoding="utf-8")
     html = icones.iconizar(enxugar_html(env.get_template("base.html").render(**ctx)))

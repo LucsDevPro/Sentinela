@@ -1,0 +1,7 @@
+{% for r in ausencias %}
+<tr{% if r.allabsent %} data-allabsent="1"{% endif %}>
+  <td class="sticky-col agent-name">{{ r.agente }}</td><td>{{ r.equipe }}</td><td>{{ r.dia }}</td>
+  <td>{{ r.dia_semana }}</td><td>{{ r.turno }}</td>
+  <td class="small-muted">{{ r.observacao }}{% if r.allabsent %} <span class="badge badge-atencao" title="Nenhum agente da equipe registrou visita neste turno">🤖 equipe parada</span>{% endif %}</td>
+</tr>
+{% endfor %}

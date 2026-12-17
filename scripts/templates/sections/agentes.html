@@ -18,11 +18,11 @@
     <p class="table-hint">Clique no cabeçalho de qualquer coluna para ordenar (clique de novo para inverter).
       {% if semanas_disponiveis and semanas_disponiveis|length > 1 %}Use o filtro de semana pra ver os números de uma semana específica em vez do período inteiro.{% endif %}</p>
     <div class="filters">
-      <select id="filterEquipe"><option value="">Todas as equipes</option>{% for t in teams %}<option>{{ t }}</option>{% endfor %}</select>
-      <select id="filterClass"><option value="">Todas as classificações</option><option value="NORMAL">🟢 Normal</option><option value="ATENÇÃO">🟡 Atenção</option><option value="CRÍTICO">🔴 Crítico</option></select>
-      <input type="text" id="filterName" placeholder="Buscar agente...">
+      <select id="filterEquipe" aria-label="Filtrar por equipe"><option value="">Todas as equipes</option>{% for t in teams %}<option>{{ t }}</option>{% endfor %}</select>
+      <select id="filterClass" aria-label="Filtrar por classificação"><option value="">Todas as classificações</option><option value="NORMAL">🟢 Normal</option><option value="ATENÇÃO">🟡 Atenção</option><option value="CRÍTICO">🔴 Crítico</option></select>
+      <input type="text" id="filterName" aria-label="Buscar agente" placeholder="Buscar agente...">
       {% if semanas_disponiveis and semanas_disponiveis|length > 1 %}
-      <select id="filterSemana" title="Filtrar por semana específica (em vez do período inteiro)">
+      <select id="filterSemana" aria-label="Filtrar por semana" title="Filtrar por semana específica (em vez do período inteiro)">
         <option value="todas">Todo o período</option>
         {% for s in semanas_disponiveis %}<option value="{{ s.semana }}">{{ s.label }}</option>{% endfor %}
       </select>
@@ -47,19 +47,8 @@
             {% endfor %}
           </tr>
           {% endfor %}
-          {% for r in resumo_semanal %}
-          <tr class="{{ r.classificacao|row_class }}" data-equipe="{{ r.equipe }}" data-class="{{ r.classificacao }}" data-semana="{{ r.semana }}" style="display:none;">
-            {% for key, label, kind in cols %}
-              {% if kind == "badge" %}<td>{{ r[key]|badge }}</td>
-              {% elif kind == "num" %}<td class="num">{{ r[key]|br }}</td>
-              {% elif kind == "num1" %}<td class="num">{{ r[key]|br(1) }}</td>
-              {% elif kind == "pct1" %}<td class="num pct">{{ r[key]|br(1) }}%</td>
-              {% elif key == "agente" %}<td class="sticky-col agent-name">{{ r[key] }}</td>
-              {% else %}<td>{{ r[key] }}</td>
-              {% endif %}
-            {% endfor %}
-          </tr>
-          {% endfor %}
+          {% if partes_src.agentes_semanal %}<template data-linhas="agentes_semanal" data-src="{{ partes_src.agentes_semanal }}"></template>
+          {% else %}{% include "sections/agentes_linhas_semanais.html" %}{% endif %}
         </tbody>
       </table>
     </div>

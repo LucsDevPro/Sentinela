@@ -10,6 +10,7 @@ function goToSection(id, restaurando) {
   if (!restaurando) document.querySelector('.container').scrollIntoView({ behavior: 'smooth' });
   try { sessionStorage.setItem('sentAba', id); } catch (e) {}   // trocar de mês/semana recarrega a página: a aba escolhida é reaberta (ver abaSalva)
   if (id === 'alertas') carregarAlertas();
+  if (id === 'ausencias') carregarLinhas('ausencias');
   if (window.desenharGraficosPendentes) window.desenharGraficosPendentes();   // gráficos da aba que abriu (ver charts.js)
   agendarCaber();
 }
@@ -36,6 +37,23 @@ function carregarAlertas() {
     box.innerHTML = '<p class="table-hint">Não foi possível carregar as tabelas de alertas. Atualize a página.</p>';
   });
   return _pAlertas;
+}
+/* Linhas grandes de tabela (ausências; agentes por semana) ficam fora do HTML num <template data-linhas data-src> e entram ao abrir a aba/filtro. */
+const _pLinhas = {};
+function carregarLinhas(nome) {
+  const tpl = document.querySelector('template[data-linhas="' + nome + '"]');
+  if (!tpl) return Promise.resolve();
+  if (_pLinhas[nome]) return _pLinhas[nome];
+  _pLinhas[nome] = _carregarScript(tpl.dataset.src).then(() => {
+    tpl.insertAdjacentHTML('beforebegin', (window.SENT_PARTES || {})[nome] || '');
+    tpl.remove();
+    initTabelas(document);
+    if (nome === 'ausencias') applyAusFilters(); else applyFilters();
+  }).catch(() => { delete _pLinhas[nome]; });
+  return _pLinhas[nome];
+}
+function carregarLinhasTodas() {
+  return Promise.all(Array.from(document.querySelectorAll('template[data-linhas]')).map(t => carregarLinhas(t.dataset.linhas)));
 }
 let _pExtratos = null;
 function carregarExtratos() {
@@ -79,7 +97,7 @@ document.getElementById('filterEquipe').addEventListener('change', applyFilters)
 document.getElementById('filterClass').addEventListener('change', applyFilters);
 document.getElementById('filterName').addEventListener('input', applyFilters);
 if (document.getElementById('filterSemana')) {
-  document.getElementById('filterSemana').addEventListener('change', applyFilters);
+  document.getElementById('filterSemana').addEventListener('change', () => { applyFilters(); carregarLinhas('agentes_semanal'); });
 }
 function showAlert(id) {
   carregarAlertas().then(() => { const el = document.getElementById('alert-' + id); if (el) el.scrollIntoView({ behavior: 'smooth' }); });
@@ -161,7 +179,8 @@ function abasDeAreas(todas) {
   return [{ nome: 'Resumo por Área', linhas: resumo }, { nome: 'Agentes por Área', linhas: detalhe }];
 }
 /* Relatório do mês: UMA planilha com uma aba por tabela da página (ignora filtros; as tabelas por área viram as 2 abas de áreas). */
-function baixarRelatorioMes() {
+function baixarRelatorioMes() { carregarLinhasTodas().then(_baixarRelatorioMes); }
+function _baixarRelatorioMes() {
   const abas = [];
   document.querySelectorAll('.table-section').forEach(sec => {
     const h = sec.querySelector('h3, h2'); const nome = h ? h.textContent.replace(/^[^\wÀ-ÿ]+/, '') : '';
@@ -256,6 +275,9 @@ function printRestaurarDetails() {
   });
 }
 function printSection(section) {
+  carregarLinhasTodas().then(() => _printSection(section));
+}
+function _printSection(section) {
   printPrepararTabelas();
   document.querySelectorAll('.table-section.print-target').forEach(el => el.classList.remove('print-target'));
   section.classList.add('print-target');
@@ -265,7 +287,7 @@ function printSection(section) {
 function printFullReport() {
   if (window.desenharGraficosPendentes) window.desenharGraficosPendentes(true);   // todos os gráficos, mesmo de abas fechadas
   // As tabelas de alertas carregam sob demanda: garante que estão na página antes de imprimir.
-  carregarAlertas().then(() => {
+  Promise.all([carregarAlertas(), carregarLinhasTodas()]).then(() => {
     printPrepararTabelas();
     document.body.classList.add('print-mode-full');
     window.print();
@@ -429,10 +451,10 @@ function buildGenericFilters(section) {
         const v = tr.cells[equipeIdx] ? tr.cells[equipeIdx].textContent.trim() : '';
         if (v) equipes.add(v);
       });
-      html += `<select class="gen-filter-equipe"><option value="">Todas as equipes</option>${[...equipes].sort().map(e => `<option>${e}</option>`).join('')}</select>`;
+      html += `<select class="gen-filter-equipe" aria-label="Filtrar por equipe"><option value="">Todas as equipes</option>${[...equipes].sort().map(e => `<option>${e}</option>`).join('')}</select>`;
     }
     if (agenteIdx > -1) {
-      html += `<input type="text" class="gen-filter-name" placeholder="Buscar agente...">`;
+      html += `<input type="text" class="gen-filter-name" aria-label="Buscar agente" placeholder="Buscar agente...">`;
     }
     filterBar.innerHTML = html;
     const wrap = section.querySelector('.table-wrap');
@@ -453,7 +475,7 @@ function buildGenericFilters(section) {
     bx.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-xls"/></svg> Exportar planilha';
     bx.addEventListener('click', () => {
       const h = section.querySelector('h3, h2');
-      exportarPlanilha(section.querySelectorAll('table'), h ? h.textContent.replace(/^[^\wÀ-ÿ]+/, '') : 'tabela');
+      carregarLinhasTodas().then(() => exportarPlanilha(section.querySelectorAll('table'), h ? h.textContent.replace(/^[^\wÀ-ÿ]+/, '') : 'tabela'));
     });
     filterBar.appendChild(bx);
   }
