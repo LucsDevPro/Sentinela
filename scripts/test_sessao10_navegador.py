@@ -25,6 +25,11 @@ srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), h); U = f"http://127.0.0
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 q = "?id=" + alvo_k if alvo_k.isdigit() else "?nome=" + alvo["nome"].replace(" ", "%20")
 
+import math
+def rjs(x):
+    """Math.round do JavaScript (0,5 sobe); o round() do Python arredonda 8,5 para 8."""
+    return math.floor(x + 0.5)
+
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     nav = p.chromium.launch(); ctx = nav.new_context(viewport={"width": 1100, "height": 900}); pg = ctx.new_page()
@@ -52,7 +57,7 @@ with sync_playwright() as p:
     primeiro = pg.locator(".tl > li").first
     checar("mês mais recente aparece primeiro", ult["mes"] in primeiro.inner_text())
     on = primeiro.locator(".lin").first.locator(".qd i.on").count(); tot = primeiro.locator(".lin").first.locator(".qd i").count()
-    checar("quadradinhos = dias trabalhados / esperados", on == round(ult["trab"]) and tot == max(round(ult["esp"]), round(ult["trab"])), f"{on}/{tot}")
+    checar("quadradinhos = dias trabalhados / esperados", on == rjs(ult["trab"]) and tot == max(rjs(ult["esp"]), rjs(ult["trab"])), f"{on}/{tot}")
     checar("semanas aparecem dentro do mês aberto", primeiro.locator("ul li").count() == len([s for s in alvo["semanas"] if s["mes"] == ult["mes"]]))
     if com_parada:
         pg.goto(U + "agente.html?nome=" + com_parada["nome"].replace(" ", "%20")); pg.wait_for_timeout(700)

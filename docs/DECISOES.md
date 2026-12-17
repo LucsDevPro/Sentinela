@@ -2,7 +2,7 @@
 
 ## 15/12/2026 (2) — Planilha da classificação no Hall da Glória
 
-- Botão «Baixar planilha (Excel)» em Mais ações (`album.html`/`album.js`): CSV (`;`, UTF-8 com BOM, vírgula decimal) com a classificação INTEIRA do mês escolhido (sem filtro de equipe/busca) ou do «Melhor do ano» (média das notas mensais, mínimo 2 meses, com a nota de cada mês). Gerado no navegador, sempre com os dados atuais (nada a regerar).
+- Botão «Baixar planilha (Excel)» em Mais ações (`album.html`/`album.js`): planilha .xlsx real (via `exportarAbas` de `assets/xls.js`, incluído no `album.html`) com a classificação INTEIRA do mês escolhido (sem filtro de equipe/busca) ou do «Melhor do ano» (média das notas mensais, mínimo 2 meses, com a nota de cada mês). Gerado no navegador, sempre com os dados atuais (nada a regerar).
 - Atenção: «Melhor do ano» (média mensal) ≠ ranking da aba Acumulado (uma conta só no período, notas ~150).
 
 ## 15/12/2026 — Relatório novo do e-Visita (etapa 1–2: só leitura, NÃO ligado à coleta)

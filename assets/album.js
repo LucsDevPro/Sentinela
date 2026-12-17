@@ -86,21 +86,17 @@ else {
   $('bImprimir').onclick = () => { Preguica.tudo(); window.print(); };
   // «Modo reunião»: abre a tela de projeção direto nas cartinhas do mês escolhido (o «Melhor do ano» abre no mês mais recente)
   $('bPesos').onclick = () => { const m = $('fMes').value; location.href = 'pesos.html' + (m && m !== ANO ? '?mes=' + encodeURIComponent(m) : ''); };
-  // Planilha da classificação (CSV com ';' e BOM: o Excel em português abre direto, com acentos e vírgula decimal)
+  // Planilha .xlsx da classificação inteira do mês (ou do Melhor do ano): usa o gerador de assets/xls.js (sem biblioteca externa)
   $('bPlanilha').onclick = () => {
     if (!listaCompleta.length) return;
-    const n1 = v => v == null ? '' : String(Math.round(v * 10) / 10).replace('.', ','), doAno = mesAtual === ANO;
+    const n1 = v => v == null ? '' : Math.round(v * 10) / 10, doAno = mesAtual === ANO;
     const mesesAno = doAno ? [...new Set(listaCompleta.flatMap(l => l.meses.map(m => m.mes)))].sort((p, q) => ordMes(p) - ordMes(q)) : [];
     const cab = doAno ? ['Posição', 'Agente', 'Equipe', 'Nota do ano (média)', 'Meses', ...mesesAno]
                       : ['Posição', 'Agente', 'Equipe', 'Nota', 'Dias trabalhados', 'Dias esperados', 'Turnos sem trabalhar', 'Nível'];
     const linhas = listaCompleta.map(l => doAno
       ? [l.lugar, l.x.a.nome, l.x.a.equipe, n1(l.u.pontos), l.meses.length, ...mesesAno.map(me => { const m = l.meses.find(z => z.mes === me); return m ? n1(m.pontos) : ''; })]
       : [l.lugar, l.x.a.nome, l.x.a.equipe, n1(l.u.pontos), n1(l.u.trab), n1(l.u.esp), n1(l.u.turnos_sem), l.nivel]);
-    const csv = [cab, ...linhas].map(r => r.map(c => { c = String(c); return /[;"\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(';')).join('\r\n');
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }));
-    a.download = 'classificacao-' + String(mesAtual).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.csv';
-    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    window.exportarAbas([{ nome: doAno ? 'Melhor do ano' : mesAtual.replace('/', '-'), linhas: [cab, ...linhas] }], 'Classificacao ' + (doAno ? 'Melhor do ano' : mesAtual.replace('/', '-')));
   };
   $('bResumo').onclick = () => { const m = $('fMes').value; location.href = 'resumo.html' + (m && m !== ANO ? '?mes=' + encodeURIComponent(m) : ''); };   // «Melhor do ano»: abre o mês mais recente
   $('bReuniao').onclick = () => { const m = $('fMes').value; location.href = 'projecao.html' + (m && m !== ANO ? '?mes=' + encodeURIComponent(m) : '') + '#cartinhas'; };
