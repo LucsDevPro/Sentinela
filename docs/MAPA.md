@@ -193,6 +193,17 @@ Constantes: CAMINHO@11, NOMES@12
 
 Constantes: CAMINHO_DETECCOES@22, LIMITE_FERIAS_DIAS@23, ACAO_DEFINIR@24, ACAO_CANCELAR@25
 
+## scripts/mapa_visitas.py (129 linhas)
+
+- L23 `distancia_m(a_lat, a_lon, b_lat, b_lon)` — Distância aproximada (m) entre dois pontos próximos; None se faltar coordenad…
+- L32 `ler_visitas(caminho)`
+- L37 `pontos(visitas)` — Cada visita vira um ponto: no local REAL da visita (coord. da visita); sem el…
+- L93 `montar_html(visitas, titulo)`
+- L99 `saida_permitida(destino)` — Só grava dentro de mapas_privados/ (ignorada pelo Git) ou FORA do repositório…
+- L113 `main(argv)`
+
+Constantes: RAIZ@18, PASTA_PRIVADA@19, VENDOR@20, MODELO@57
+
 ## scripts/meses_arquivados.py (29 linhas)
 
 - L13 `carregar(caminho)` — [(semana_ini, semana_fim, "Mês/Ano"), ...] ordenado.

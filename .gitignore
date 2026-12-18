@@ -28,3 +28,6 @@ Thumbs.db
 
 # Preferências locais do Claude Code (o settings.json é compartilhado)
 .claude/settings.local.json
+
+# Mapas de visitas com coordenadas exatas (uso privado; nunca publicar, ver docs/DECISOES.md)
+mapas_privados/

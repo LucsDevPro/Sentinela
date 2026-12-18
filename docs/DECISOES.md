@@ -1,5 +1,12 @@
 # Registro de decisões (mais recente primeiro)
 
+## 18/12/2026 — Relatório novo: exportação em .xls, mapa privado de visitas, página de lançamentos WEB (planejado)
+
+- O botão «Exportar» do relatório novo (`...&acao=imprimir&relformato=xls`) devolve **todas** as linhas do filtro numa só requisição (297 linhas = 2 semanas de um agente, sem corte). É um HTML com extensão .xls: o mesmo `extrair_visitas_novo` lê. Plano: método principal da coleta nova; a página paginada (`&page=N`, 20 linhas) fica de reserva; método antigo continua como queda automática.
+- Lançamento WEB: «Coord. Visita» vazia e horários redondos (`:00`) → a regra dos segundos vale só para APP. Distância imóvel×visita (APP): mediana 17 m, p95 65 m. **Sem alerta de distância** (decisão do coordenador): coordenadas servem para o mapa.
+- `scripts/mapa_visitas.py` (Leaflet em `scripts/vendor/leaflet`): mapa de um agente a partir do .xls exportado, com coordenadas, horário e endereço EXATOS. **Uso privado**: sai em `mapas_privados/` (no `.gitignore`) e o script recusa gravar em outro lugar do repositório público (teste em `test_mapa_visitas.py`). Nunca publicar esse mapa no site.
+- Página «Lançamentos Web» (a fazer, depois da coleta nova): por agente, quantos e quais, SEM logradouro/número do imóvel, só informação, sem efeito na pontuação.
+
 ## 17/12/2026 — Carga sob demanda das linhas pesadas, Hall sem salto de layout, acessibilidade
 
 - `acumulado.html` caiu de 2,3 MB para ~0,7 MB: as linhas de «Todos os Registros de Ausência» e as linhas «por semana» da tabela de agentes saem do HTML (`<template data-linhas data-src>`) e vêm de `partes/<página>.ausencias.js` / `.agentes_semanal.js` (`PARTES_LINHAS` em `generate_dashboard.py`; modelos `sections/*_linhas*.html`; `carregarLinhas` em `bootstrap.js`). Entram ao abrir a aba Ausências, ao escolher uma semana, e antes de imprimir/exportar (`carregarLinhasTodas`). Sem `LAZY` (`SENTINELA_SEM_LAZY`) tudo vai inline como antes.
