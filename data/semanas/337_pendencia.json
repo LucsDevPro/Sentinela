@@ -1,212 +1,32 @@
 {
-  "116": {
-    "nome_agente": "Wagner Tarlei Gomes",
-    "equipe": "Equipe 1",
-    "imoveis_fechados": 8,
-    "imoveis_recusados": 0,
-    "fechados_por_area": {
-      "407 - MOOCA": 8
-    },
-    "recusados_por_area": {},
-    "visitas_recusados_raw": [],
-    "paginas_falhas": []
-  },
   "73": {
     "nome_agente": "Ana Gabriela Silva Garcete",
     "equipe": "Equipe 1",
-    "imoveis_fechados": 34,
+    "imoveis_fechados": 86,
     "imoveis_recusados": 0,
     "fechados_por_area": {
       "407 - MOOCA": 27,
-      "408 - PARQUE DE EXPOSIÇÕES": 7
+      "408 - PARQUE DE EXPOSIÇÕES": 7,
+      "409 - ANDREAZZA": 18,
+      "406 - JARDIM PRIMAVERA": 9,
+      "405 - ALTOS DA GLÓRIA": 5,
+      "422 - VILA TORRES": 1,
+      "403 - JARDIM UNIVERSITARIO": 19
     },
     "recusados_por_area": {},
     "visitas_recusados_raw": [],
     "paginas_falhas": []
   },
-  "470": {
-    "nome_agente": "Cris Milene Cardenas da Silva",
+  "116": {
+    "nome_agente": "Wagner Tarlei Gomes",
     "equipe": "Equipe 1",
-    "imoveis_fechados": 41,
+    "imoveis_fechados": 30,
     "imoveis_recusados": 0,
     "fechados_por_area": {
-      "401 - EMÍLIO DIAS BRANDÃO": 41
-    },
-    "recusados_por_area": {},
-    "visitas_recusados_raw": [],
-    "paginas_falhas": []
-  },
-  "672": {
-    "nome_agente": "Adriana de Jesus Saraiva",
-    "equipe": "Equipe 1",
-    "imoveis_fechados": 11,
-    "imoveis_recusados": 0,
-    "fechados_por_area": {
-      "400 - JULIA CARDINAL": 11
-    },
-    "recusados_por_area": {},
-    "visitas_recusados_raw": [],
-    "paginas_falhas": []
-  },
-  "79": {
-    "nome_agente": "Raquel Ortiz dos Santos",
-    "equipe": "Equipe 1",
-    "imoveis_fechados": 32,
-    "imoveis_recusados": 0,
-    "fechados_por_area": {
-      "407 - MOOCA": 31,
-      "405 - ALTOS DA GLÓRIA": 1
-    },
-    "recusados_por_area": {},
-    "visitas_recusados_raw": [],
-    "paginas_falhas": []
-  },
-  "3037": {
-    "nome_agente": "Evelyn Santana Santos Oliveira",
-    "equipe": "Equipe 1",
-    "imoveis_fechados": 27,
-    "imoveis_recusados": 0,
-    "fechados_por_area": {
-      "400 - JULIA CARDINAL": 3,
-      "407 - MOOCA": 24
-    },
-    "recusados_por_area": {},
-    "visitas_recusados_raw": [],
-    "paginas_falhas": []
-  },
-  "3101": {
-    "nome_agente": "Carlos Alberto Albiero",
-    "equipe": "Equipe 1",
-    "imoveis_fechados": 24,
-    "imoveis_recusados": 0,
-    "fechados_por_area": {
-      "400 - JULIA CARDINAL": 8,
-      "407 - MOOCA": 16
-    },
-    "recusados_por_area": {},
-    "visitas_recusados_raw": [],
-    "paginas_falhas": []
-  },
-  "30": {
-    "nome_agente": "Rozentina Matos de Oliveira",
-    "equipe": "Equipe 1",
-    "imoveis_fechados": 61,
-    "imoveis_recusados": 0,
-    "fechados_por_area": {
-      "405 - ALTOS DA GLÓRIA": 38,
-      "400 - JULIA CARDINAL": 23
-    },
-    "recusados_por_area": {},
-    "visitas_recusados_raw": [],
-    "paginas_falhas": []
-  },
-  "115": {
-    "nome_agente": "Cicero Isrrael Sanabria",
-    "equipe": "Equipe 2",
-    "imoveis_fechados": 13,
-    "imoveis_recusados": 0,
-    "fechados_por_area": {
-      "412 - COHAB": 13
-    },
-    "recusados_por_area": {},
-    "visitas_recusados_raw": [],
-    "paginas_falhas": []
-  },
-  "125": {
-    "nome_agente": "Brauher Luiz Alvarenga Gonzalez",
-    "equipe": "Equipe 2",
-    "imoveis_fechados": 60,
-    "imoveis_recusados": 0,
-    "fechados_por_area": {
-      "418 - CENTRO 4": 36,
-      "421 - JARDIM IPANEMA": 24
-    },
-    "recusados_por_area": {},
-    "visitas_recusados_raw": [],
-    "paginas_falhas": []
-  },
-  "3035": {
-    "nome_agente": "Teonilda Florentino Vieira",
-    "equipe": "Equipe 2",
-    "imoveis_fechados": 58,
-    "imoveis_recusados": 0,
-    "fechados_por_area": {
-      "414 - PARQUE DOS ERVAIS": 23,
-      "416 - CENTRO 2": 31,
-      "418 - CENTRO 4": 4
-    },
-    "recusados_por_area": {},
-    "visitas_recusados_raw": [],
-    "paginas_falhas": []
-  },
-  "3127": {
-    "nome_agente": "Gisele Olimpia Torres",
-    "equipe": "Equipe 2",
-    "imoveis_fechados": 19,
-    "imoveis_recusados": 0,
-    "fechados_por_area": {
-      "418 - CENTRO 4": 19
-    },
-    "recusados_por_area": {},
-    "visitas_recusados_raw": [],
-    "paginas_falhas": []
-  },
-  "2030": {
-    "nome_agente": "Mateus Falcao de Souza",
-    "equipe": "Equipe 2",
-    "imoveis_fechados": 13,
-    "imoveis_recusados": 0,
-    "fechados_por_area": {
-      "416 - CENTRO 2": 13
-    },
-    "recusados_por_area": {},
-    "visitas_recusados_raw": [],
-    "paginas_falhas": []
-  },
-  "134": {
-    "nome_agente": "Tania Maria Montania",
-    "equipe": "Equipe 2",
-    "imoveis_fechados": 18,
-    "imoveis_recusados": 0,
-    "fechados_por_area": {
-      "415 - CENTRO 1": 6,
-      "417 - CENTRO 3": 12
-    },
-    "recusados_por_area": {},
-    "visitas_recusados_raw": [],
-    "paginas_falhas": []
-  },
-  "99": {
-    "nome_agente": "Fabiana de Figueredo Vieira",
-    "equipe": "Equipe 2",
-    "imoveis_fechados": 3,
-    "imoveis_recusados": 0,
-    "fechados_por_area": {
-      "416 - CENTRO 2": 3
-    },
-    "recusados_por_area": {},
-    "visitas_recusados_raw": [],
-    "paginas_falhas": []
-  },
-  "142": {
-    "nome_agente": "William Anderson Chamorro Tavares",
-    "equipe": "Equipe 2",
-    "imoveis_fechados": 19,
-    "imoveis_recusados": 0,
-    "fechados_por_area": {
-      "416 - CENTRO 2": 19
-    },
-    "recusados_por_area": {},
-    "visitas_recusados_raw": [],
-    "paginas_falhas": []
-  },
-  "465": {
-    "nome_agente": "Suely Aguiar Alves Luiz",
-    "equipe": "Equipe 2",
-    "imoveis_fechados": 6,
-    "imoveis_recusados": 0,
-    "fechados_por_area": {
-      "416 - CENTRO 2": 6
+      "407 - MOOCA": 8,
+      "409 - ANDREAZZA": 8,
+      "405 - ALTOS DA GLÓRIA": 10,
+      "422 - VILA TORRES": 4
     },
     "recusados_por_area": {},
     "visitas_recusados_raw": [],
@@ -215,11 +35,14 @@
   "1935": {
     "nome_agente": "Gabriel Alan de Oliveira Martins",
     "equipe": "Equipe 1",
-    "imoveis_fechados": 32,
+    "imoveis_fechados": 73,
     "imoveis_recusados": 1,
     "fechados_por_area": {
-      "400 - JULIA CARDINAL": 15,
-      "407 - MOOCA": 17
+      "400 - JULIA CARDINAL": 19,
+      "407 - MOOCA": 23,
+      "409 - ANDREAZZA": 20,
+      "403 - JARDIM UNIVERSITARIO": 6,
+      "402 - JARDIM MARAMBAIA": 5
     },
     "recusados_por_area": {
       "407 - MOOCA": 1
@@ -242,13 +65,230 @@
     ],
     "paginas_falhas": []
   },
-  "151": {
-    "nome_agente": "Gilmar Bitencourt Luiz",
-    "equipe": "Equipe 2",
-    "imoveis_fechados": 1,
+  "3037": {
+    "nome_agente": "Evelyn Santana Santos Oliveira",
+    "equipe": "Equipe 1",
+    "imoveis_fechados": 62,
     "imoveis_recusados": 0,
     "fechados_por_area": {
-      "415 - CENTRO 1": 1
+      "400 - JULIA CARDINAL": 3,
+      "407 - MOOCA": 36,
+      "409 - ANDREAZZA": 8,
+      "405 - ALTOS DA GLÓRIA": 3,
+      "403 - JARDIM UNIVERSITARIO": 12
+    },
+    "recusados_por_area": {},
+    "visitas_recusados_raw": [],
+    "paginas_falhas": []
+  },
+  "672": {
+    "nome_agente": "Adriana de Jesus Saraiva",
+    "equipe": "Equipe 1",
+    "imoveis_fechados": 76,
+    "imoveis_recusados": 0,
+    "fechados_por_area": {
+      "400 - JULIA CARDINAL": 11,
+      "409 - ANDREAZZA": 17,
+      "422 - VILA TORRES": 13,
+      "407 - MOOCA": 35
+    },
+    "recusados_por_area": {},
+    "visitas_recusados_raw": [],
+    "paginas_falhas": []
+  },
+  "470": {
+    "nome_agente": "Cris Milene Cardenas da Silva",
+    "equipe": "Equipe 1",
+    "imoveis_fechados": 143,
+    "imoveis_recusados": 0,
+    "fechados_por_area": {
+      "401 - EMÍLIO DIAS BRANDÃO": 116,
+      "422 - VILA TORRES": 27
+    },
+    "recusados_por_area": {},
+    "visitas_recusados_raw": [],
+    "paginas_falhas": []
+  },
+  "79": {
+    "nome_agente": "Raquel Ortiz dos Santos",
+    "equipe": "Equipe 1",
+    "imoveis_fechados": 81,
+    "imoveis_recusados": 0,
+    "fechados_por_area": {
+      "407 - MOOCA": 31,
+      "405 - ALTOS DA GLÓRIA": 7,
+      "403 - JARDIM UNIVERSITARIO": 17,
+      "400 - JULIA CARDINAL": 26
+    },
+    "recusados_por_area": {},
+    "visitas_recusados_raw": [],
+    "paginas_falhas": []
+  },
+  "30": {
+    "nome_agente": "Rozentina Matos de Oliveira",
+    "equipe": "Equipe 1",
+    "imoveis_fechados": 118,
+    "imoveis_recusados": 0,
+    "fechados_por_area": {
+      "405 - ALTOS DA GLÓRIA": 38,
+      "400 - JULIA CARDINAL": 41,
+      "408 - PARQUE DE EXPOSIÇÕES": 10,
+      "407 - MOOCA": 29
+    },
+    "recusados_por_area": {},
+    "visitas_recusados_raw": [],
+    "paginas_falhas": []
+  },
+  "115": {
+    "nome_agente": "Cicero Isrrael Sanabria",
+    "equipe": "Equipe 2",
+    "imoveis_fechados": 68,
+    "imoveis_recusados": 0,
+    "fechados_por_area": {
+      "412 - COHAB": 68
+    },
+    "recusados_por_area": {},
+    "visitas_recusados_raw": [],
+    "paginas_falhas": []
+  },
+  "125": {
+    "nome_agente": "Brauher Luiz Alvarenga Gonzalez",
+    "equipe": "Equipe 2",
+    "imoveis_fechados": 123,
+    "imoveis_recusados": 0,
+    "fechados_por_area": {
+      "418 - CENTRO 4": 36,
+      "421 - JARDIM IPANEMA": 24,
+      "429 - COOPHA FRONTEIRA": 27,
+      "420 - FERROVIARIA": 9,
+      "437 - RESIDENCIAL PONTA PORÃ 2": 27
+    },
+    "recusados_por_area": {},
+    "visitas_recusados_raw": [],
+    "paginas_falhas": []
+  },
+  "3035": {
+    "nome_agente": "Teonilda Florentino Vieira",
+    "equipe": "Equipe 2",
+    "imoveis_fechados": 105,
+    "imoveis_recusados": 0,
+    "fechados_por_area": {
+      "414 - PARQUE DOS ERVAIS": 23,
+      "416 - CENTRO 2": 31,
+      "418 - CENTRO 4": 51
+    },
+    "recusados_por_area": {},
+    "visitas_recusados_raw": [],
+    "paginas_falhas": []
+  },
+  "3127": {
+    "nome_agente": "Gisele Olimpia Torres",
+    "equipe": "Equipe 2",
+    "imoveis_fechados": 69,
+    "imoveis_recusados": 0,
+    "fechados_por_area": {
+      "418 - CENTRO 4": 36,
+      "421 - JARDIM IPANEMA": 16,
+      "437 - RESIDENCIAL PONTA PORÃ 2": 17
+    },
+    "recusados_por_area": {},
+    "visitas_recusados_raw": [],
+    "paginas_falhas": []
+  },
+  "2030": {
+    "nome_agente": "Mateus Falcao de Souza",
+    "equipe": "Equipe 2",
+    "imoveis_fechados": 110,
+    "imoveis_recusados": 0,
+    "fechados_por_area": {
+      "416 - CENTRO 2": 13,
+      "419 - CENTRO 5": 45,
+      "429 - COOPHA FRONTEIRA": 52
+    },
+    "recusados_por_area": {},
+    "visitas_recusados_raw": [],
+    "paginas_falhas": []
+  },
+  "3101": {
+    "nome_agente": "Carlos Alberto Albiero",
+    "equipe": "Equipe 1",
+    "imoveis_fechados": 76,
+    "imoveis_recusados": 1,
+    "fechados_por_area": {
+      "400 - JULIA CARDINAL": 15,
+      "407 - MOOCA": 16,
+      "405 - ALTOS DA GLÓRIA": 30,
+      "409 - ANDREAZZA": 15
+    },
+    "recusados_por_area": {
+      "405 - ALTOS DA GLÓRIA": 1
+    },
+    "visitas_recusados_raw": [
+      {
+        "id_visita": 19143269,
+        "regiao": "URBANA",
+        "area": "405 - ALTOS DA GLÓRIA",
+        "quarteirao": "Q010",
+        "logradouro": "Rua JOÃO BREMBATI CALVOSO",
+        "imovel": "327 - R",
+        "atividade": "Tratamento",
+        "tipo_visita": "Normal",
+        "data_chegada": "17/12/2026 14:26",
+        "data_saida": "17/12/2026 14:27",
+        "nome_agente": "Carlos Alberto Albiero",
+        "equipe": "Equipe 1"
+      }
+    ],
+    "paginas_falhas": []
+  },
+  "134": {
+    "nome_agente": "Tania Maria Montania",
+    "equipe": "Equipe 2",
+    "imoveis_fechados": 41,
+    "imoveis_recusados": 0,
+    "fechados_por_area": {
+      "415 - CENTRO 1": 6,
+      "417 - CENTRO 3": 23,
+      "419 - CENTRO 5": 12
+    },
+    "recusados_por_area": {},
+    "visitas_recusados_raw": [],
+    "paginas_falhas": []
+  },
+  "99": {
+    "nome_agente": "Fabiana de Figueredo Vieira",
+    "equipe": "Equipe 2",
+    "imoveis_fechados": 30,
+    "imoveis_recusados": 0,
+    "fechados_por_area": {
+      "416 - CENTRO 2": 3,
+      "418 - CENTRO 4": 27
+    },
+    "recusados_por_area": {},
+    "visitas_recusados_raw": [],
+    "paginas_falhas": []
+  },
+  "465": {
+    "nome_agente": "Suely Aguiar Alves Luiz",
+    "equipe": "Equipe 2",
+    "imoveis_fechados": 19,
+    "imoveis_recusados": 0,
+    "fechados_por_area": {
+      "416 - CENTRO 2": 7,
+      "419 - CENTRO 5": 12
+    },
+    "recusados_por_area": {},
+    "visitas_recusados_raw": [],
+    "paginas_falhas": []
+  },
+  "142": {
+    "nome_agente": "William Anderson Chamorro Tavares",
+    "equipe": "Equipe 2",
+    "imoveis_fechados": 32,
+    "imoveis_recusados": 0,
+    "fechados_por_area": {
+      "416 - CENTRO 2": 19,
+      "418 - CENTRO 4": 13
     },
     "recusados_por_area": {},
     "visitas_recusados_raw": [],
@@ -257,10 +297,11 @@
   "81": {
     "nome_agente": "Wesley de Souza Leal",
     "equipe": "Equipe 2",
-    "imoveis_fechados": 9,
+    "imoveis_fechados": 33,
     "imoveis_recusados": 0,
     "fechados_por_area": {
-      "417 - CENTRO 3": 9
+      "417 - CENTRO 3": 11,
+      "419 - CENTRO 5": 22
     },
     "recusados_por_area": {},
     "visitas_recusados_raw": [],
@@ -269,11 +310,26 @@
   "2917": {
     "nome_agente": "Bianca Afonso Narbaez",
     "equipe": "Equipe 2",
-    "imoveis_fechados": 20,
+    "imoveis_fechados": 65,
     "imoveis_recusados": 0,
     "fechados_por_area": {
       "417 - CENTRO 3": 6,
-      "421 - JARDIM IPANEMA": 14
+      "421 - JARDIM IPANEMA": 16,
+      "429 - COOPHA FRONTEIRA": 43
+    },
+    "recusados_por_area": {},
+    "visitas_recusados_raw": [],
+    "paginas_falhas": []
+  },
+  "113": {
+    "nome_agente": "Selba Ramona Afonso",
+    "equipe": "Equipe 3",
+    "imoveis_fechados": 85,
+    "imoveis_recusados": 0,
+    "fechados_por_area": {
+      "423 - SANTA IZABEL": 25,
+      "431 - PANAMBI": 16,
+      "429 - COOPHA FRONTEIRA": 44
     },
     "recusados_por_area": {},
     "visitas_recusados_raw": [],
@@ -282,10 +338,13 @@
   "120": {
     "nome_agente": "Emidio Rainer Vilhalba",
     "equipe": "Equipe 3",
-    "imoveis_fechados": 10,
+    "imoveis_fechados": 60,
     "imoveis_recusados": 1,
     "fechados_por_area": {
-      "423 - SANTA IZABEL": 10
+      "423 - SANTA IZABEL": 25,
+      "426 - NOVA PONTA PORÃ": 6,
+      "425 - JARDIM ESTORIL": 18,
+      "430 - VILA RENÔ": 11
     },
     "recusados_por_area": {
       "423 - SANTA IZABEL": 1
@@ -308,26 +367,14 @@
     ],
     "paginas_falhas": []
   },
-  "113": {
-    "nome_agente": "Selba Ramona Afonso",
-    "equipe": "Equipe 3",
-    "imoveis_fechados": 32,
-    "imoveis_recusados": 0,
-    "fechados_por_area": {
-      "423 - SANTA IZABEL": 25,
-      "431 - PANAMBI": 7
-    },
-    "recusados_por_area": {},
-    "visitas_recusados_raw": [],
-    "paginas_falhas": []
-  },
   "1938": {
     "nome_agente": "Marco Antonio Ayala de Matos Freitas",
     "equipe": "Equipe 3",
-    "imoveis_fechados": 21,
+    "imoveis_fechados": 40,
     "imoveis_recusados": 0,
     "fechados_por_area": {
-      "424 - SÃO JOÃO": 21
+      "424 - SÃO JOÃO": 21,
+      "432 - ÁREA B - RESIDENCIAL PONTA PORÃ 1": 19
     },
     "recusados_por_area": {},
     "visitas_recusados_raw": [],
@@ -336,10 +383,28 @@
   "2721": {
     "nome_agente": "Miglidiane Maciel Ajala",
     "equipe": "Equipe 3",
-    "imoveis_fechados": 3,
+    "imoveis_fechados": 47,
     "imoveis_recusados": 0,
     "fechados_por_area": {
-      "424 - SÃO JOÃO": 3
+      "424 - SÃO JOÃO": 8,
+      "433 - ÁREA A - RESIDENCIAL PONTA PORÃ 1": 9,
+      "449 - ÁREA C RESIDENCIAL PONTA PORÃ 1": 16,
+      "425 - JARDIM ESTORIL": 14
+    },
+    "recusados_por_area": {},
+    "visitas_recusados_raw": [],
+    "paginas_falhas": []
+  },
+  "151": {
+    "nome_agente": "Gilmar Bitencourt Luiz",
+    "equipe": "Equipe 2",
+    "imoveis_fechados": 39,
+    "imoveis_recusados": 0,
+    "fechados_por_area": {
+      "415 - CENTRO 1": 1,
+      "417 - CENTRO 3": 3,
+      "421 - JARDIM IPANEMA": 34,
+      "429 - COOPHA FRONTEIRA": 1
     },
     "recusados_por_area": {},
     "visitas_recusados_raw": [],
@@ -348,10 +413,11 @@
   "3128": {
     "nome_agente": "Rosalina Beniel Vargas",
     "equipe": "Equipe 3",
-    "imoveis_fechados": 33,
+    "imoveis_fechados": 189,
     "imoveis_recusados": 0,
     "fechados_por_area": {
-      "424 - SÃO JOÃO": 33
+      "424 - SÃO JOÃO": 100,
+      "433 - ÁREA A - RESIDENCIAL PONTA PORÃ 1": 89
     },
     "recusados_por_area": {},
     "visitas_recusados_raw": [],
@@ -360,36 +426,11 @@
   "3038": {
     "nome_agente": "Naime Cristina Freitas",
     "equipe": "Equipe 3",
-    "imoveis_fechados": 43,
+    "imoveis_fechados": 186,
     "imoveis_recusados": 0,
     "fechados_por_area": {
-      "423 - SANTA IZABEL": 43
-    },
-    "recusados_por_area": {},
-    "visitas_recusados_raw": [],
-    "paginas_falhas": []
-  },
-  "3177": {
-    "nome_agente": "Patricia Lanjer de Souza Domingues",
-    "equipe": "Equipe 3",
-    "imoveis_fechados": 7,
-    "imoveis_recusados": 0,
-    "fechados_por_area": {
-      "443 - KAMEL SAAD 1": 7
-    },
-    "recusados_por_area": {},
-    "visitas_recusados_raw": [],
-    "paginas_falhas": []
-  },
-  "1936": {
-    "nome_agente": "Geancarlos Ferreira Barrios",
-    "equipe": "Equipe 3",
-    "imoveis_fechados": 36,
-    "imoveis_recusados": 0,
-    "fechados_por_area": {
-      "423 - SANTA IZABEL": 9,
-      "424 - SÃO JOÃO": 25,
-      "433 - ÁREA A - RESIDENCIAL PONTA PORÃ 1": 2
+      "423 - SANTA IZABEL": 70,
+      "433 - ÁREA A - RESIDENCIAL PONTA PORÃ 1": 116
     },
     "recusados_por_area": {},
     "visitas_recusados_raw": [],
@@ -398,23 +439,44 @@
   "2918": {
     "nome_agente": "Claine Luisa Figueiredo Torraca",
     "equipe": "Equipe 3",
-    "imoveis_fechados": 83,
+    "imoveis_fechados": 224,
     "imoveis_recusados": 0,
     "fechados_por_area": {
       "423 - SANTA IZABEL": 37,
-      "428 - JARDIM COIMBRA": 46
+      "428 - JARDIM COIMBRA": 46,
+      "433 - ÁREA A - RESIDENCIAL PONTA PORÃ 1": 115,
+      "449 - ÁREA C RESIDENCIAL PONTA PORÃ 1": 26
     },
     "recusados_por_area": {},
     "visitas_recusados_raw": [],
     "paginas_falhas": []
   },
-  "124": {
-    "nome_agente": "Ramona dos Santos Oliveira",
-    "equipe": "Equipe 4",
-    "imoveis_fechados": 17,
+  "1936": {
+    "nome_agente": "Geancarlos Ferreira Barrios",
+    "equipe": "Equipe 3",
+    "imoveis_fechados": 78,
     "imoveis_recusados": 0,
     "fechados_por_area": {
-      "443 - KAMEL SAAD 1": 17
+      "423 - SANTA IZABEL": 9,
+      "424 - SÃO JOÃO": 25,
+      "433 - ÁREA A - RESIDENCIAL PONTA PORÃ 1": 40,
+      "427 - JAMIL SALDANHA DERZI": 4
+    },
+    "recusados_por_area": {},
+    "visitas_recusados_raw": [],
+    "paginas_falhas": []
+  },
+  "3177": {
+    "nome_agente": "Patricia Lanjer de Souza Domingues",
+    "equipe": "Equipe 3",
+    "imoveis_fechados": 83,
+    "imoveis_recusados": 0,
+    "fechados_por_area": {
+      "443 - KAMEL SAAD 1": 7,
+      "436 - ALEGRETE": 18,
+      "435 - JARDIM PRIMOR": 18,
+      "434 - VILA AUREA": 17,
+      "440 - JARDIM IBIRAPUERA": 23
     },
     "recusados_por_area": {},
     "visitas_recusados_raw": [],
@@ -423,11 +485,45 @@
   "80": {
     "nome_agente": "Gisele Lopes Justiniano",
     "equipe": "Equipe 4",
-    "imoveis_fechados": 22,
+    "imoveis_fechados": 107,
     "imoveis_recusados": 0,
     "fechados_por_area": {
       "434 - VILA AUREA": 6,
-      "443 - KAMEL SAAD 1": 16
+      "443 - KAMEL SAAD 1": 27,
+      "435 - JARDIM PRIMOR": 21,
+      "439 - BOSQUE CARANDÁ": 9,
+      "436 - ALEGRETE": 15,
+      "441 - PARQUE DOS IPES": 29
+    },
+    "recusados_por_area": {},
+    "visitas_recusados_raw": [],
+    "paginas_falhas": []
+  },
+  "124": {
+    "nome_agente": "Ramona dos Santos Oliveira",
+    "equipe": "Equipe 4",
+    "imoveis_fechados": 80,
+    "imoveis_recusados": 0,
+    "fechados_por_area": {
+      "443 - KAMEL SAAD 1": 17,
+      "434 - VILA AUREA": 18,
+      "436 - ALEGRETE": 7,
+      "435 - JARDIM PRIMOR": 33,
+      "440 - JARDIM IBIRAPUERA": 5
+    },
+    "recusados_por_area": {},
+    "visitas_recusados_raw": [],
+    "paginas_falhas": []
+  },
+  "1943": {
+    "nome_agente": "Juliana Patricia Goncalves",
+    "equipe": "Equipe 4",
+    "imoveis_fechados": 85,
+    "imoveis_recusados": 0,
+    "fechados_por_area": {
+      "445 - JARDIM IVONE": 8,
+      "446 - GUY VILELA": 12,
+      "444 - KAMEL SAAD 2": 65
     },
     "recusados_por_area": {},
     "visitas_recusados_raw": [],
@@ -436,10 +532,13 @@
   "1996": {
     "nome_agente": "Sara Eliane Talaveira de Oliveira",
     "equipe": "Equipe 4",
-    "imoveis_fechados": 4,
+    "imoveis_fechados": 61,
     "imoveis_recusados": 0,
     "fechados_por_area": {
-      "443 - KAMEL SAAD 1": 4
+      "443 - KAMEL SAAD 1": 4,
+      "436 - ALEGRETE": 2,
+      "435 - JARDIM PRIMOR": 21,
+      "434 - VILA AUREA": 34
     },
     "recusados_por_area": {},
     "visitas_recusados_raw": [],
@@ -448,37 +547,13 @@
   "2789": {
     "nome_agente": "Kariele Jackeline Rodrigues Silva",
     "equipe": "Equipe 4",
-    "imoveis_fechados": 22,
+    "imoveis_fechados": 58,
     "imoveis_recusados": 0,
     "fechados_por_area": {
       "442 - JARDIM INDEPENDÊNCIA": 18,
-      "439 - BOSQUE CARANDÁ": 4
-    },
-    "recusados_por_area": {},
-    "visitas_recusados_raw": [],
-    "paginas_falhas": []
-  },
-  "149": {
-    "nome_agente": "Kátia Cilene Silveira Machado",
-    "equipe": "Equipe 4",
-    "imoveis_fechados": 14,
-    "imoveis_recusados": 0,
-    "fechados_por_area": {
-      "443 - KAMEL SAAD 1": 2,
-      "444 - KAMEL SAAD 2": 12
-    },
-    "recusados_por_area": {},
-    "visitas_recusados_raw": [],
-    "paginas_falhas": []
-  },
-  "110": {
-    "nome_agente": "Anderson Jose de Santana",
-    "equipe": "Equipe 4",
-    "imoveis_fechados": 45,
-    "imoveis_recusados": 0,
-    "fechados_por_area": {
-      "444 - KAMEL SAAD 2": 38,
-      "442 - JARDIM INDEPENDÊNCIA": 7
+      "439 - BOSQUE CARANDÁ": 16,
+      "438 - JARDIM PLANALTO": 20,
+      "440 - JARDIM IBIRAPUERA": 4
     },
     "recusados_por_area": {},
     "visitas_recusados_raw": [],
@@ -487,12 +562,45 @@
   "157": {
     "nome_agente": "Walquiria Araujo Flores",
     "equipe": "Equipe 4",
-    "imoveis_fechados": 70,
+    "imoveis_fechados": 144,
     "imoveis_recusados": 0,
     "fechados_por_area": {
       "435 - JARDIM PRIMOR": 29,
       "434 - VILA AUREA": 17,
-      "440 - JARDIM IBIRAPUERA": 24
+      "440 - JARDIM IBIRAPUERA": 47,
+      "436 - ALEGRETE": 18,
+      "439 - BOSQUE CARANDÁ": 33
+    },
+    "recusados_por_area": {},
+    "visitas_recusados_raw": [],
+    "paginas_falhas": []
+  },
+  "149": {
+    "nome_agente": "Kátia Cilene Silveira Machado",
+    "equipe": "Equipe 4",
+    "imoveis_fechados": 59,
+    "imoveis_recusados": 0,
+    "fechados_por_area": {
+      "443 - KAMEL SAAD 1": 2,
+      "444 - KAMEL SAAD 2": 12,
+      "442 - JARDIM INDEPENDÊNCIA": 20,
+      "438 - JARDIM PLANALTO": 22,
+      "440 - JARDIM IBIRAPUERA": 3
+    },
+    "recusados_por_area": {},
+    "visitas_recusados_raw": [],
+    "paginas_falhas": []
+  },
+  "110": {
+    "nome_agente": "Anderson Jose de Santana",
+    "equipe": "Equipe 4",
+    "imoveis_fechados": 122,
+    "imoveis_recusados": 0,
+    "fechados_por_area": {
+      "444 - KAMEL SAAD 2": 38,
+      "442 - JARDIM INDEPENDÊNCIA": 29,
+      "438 - JARDIM PLANALTO": 28,
+      "439 - BOSQUE CARANDÁ": 27
     },
     "recusados_por_area": {},
     "visitas_recusados_raw": [],
@@ -501,11 +609,13 @@
   "86": {
     "nome_agente": "Silvina Regina de Souza Valiente",
     "equipe": "Equipe 4",
-    "imoveis_fechados": 22,
+    "imoveis_fechados": 52,
     "imoveis_recusados": 0,
     "fechados_por_area": {
       "443 - KAMEL SAAD 1": 12,
-      "436 - ALEGRETE": 10
+      "436 - ALEGRETE": 11,
+      "434 - VILA AUREA": 9,
+      "435 - JARDIM PRIMOR": 20
     },
     "recusados_por_area": {},
     "visitas_recusados_raw": [],
@@ -514,11 +624,13 @@
   "1942": {
     "nome_agente": "Rafael Ramos Recalde",
     "equipe": "Equipe 4",
-    "imoveis_fechados": 9,
+    "imoveis_fechados": 60,
     "imoveis_recusados": 0,
     "fechados_por_area": {
       "443 - KAMEL SAAD 1": 7,
-      "442 - JARDIM INDEPENDÊNCIA": 2
+      "442 - JARDIM INDEPENDÊNCIA": 11,
+      "438 - JARDIM PLANALTO": 27,
+      "439 - BOSQUE CARANDÁ": 15
     },
     "recusados_por_area": {},
     "visitas_recusados_raw": [],

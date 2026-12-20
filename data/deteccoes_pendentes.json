@@ -277,7 +277,7 @@
     "motivo": "Falta (agente sem abono automático)",
     "confirmado_automaticamente": true,
     "categoria_coletiva": null,
-    "detectado_em": "16/12/2026 03:06"
+    "detectado_em": "20/12/2026 13:20"
   },
   {
     "tipo": "possiveis_ferias",
@@ -363,14 +363,29 @@
     "nome_agente": "Alana Amanda Fernandes Ovelar",
     "equipe": "Equipe 3",
     "inicio": "18/11/2026",
-    "fim": "15/12/2026",
-    "duracao": 19,
+    "fim": "17/12/2026",
+    "duracao": 21,
     "excesso_30_dias": true,
     "status": "falta",
     "motivo": "Falta (passou de 30 dias de férias)",
     "confirmado_automaticamente": true,
     "categoria_coletiva": null,
     "detectado_em": "22/11/2026 15:18"
+  },
+  {
+    "tipo": "possiveis_ferias",
+    "id_agente": 2951,
+    "nome_agente": "Alana Amanda Fernandes Ovelar",
+    "equipe": "Equipe 3",
+    "inicio": "18/12/2026",
+    "fim": "18/12/2026",
+    "duracao": 1,
+    "excesso_30_dias": true,
+    "status": "falta",
+    "motivo": "Falta (passou de 30 dias de férias)",
+    "confirmado_automaticamente": true,
+    "categoria_coletiva": null,
+    "detectado_em": "20/12/2026 13:20"
   },
   {
     "tipo": "possiveis_ferias",
@@ -1816,7 +1831,7 @@
     "status": "confirmada",
     "categoria_coletiva": "Chuva",
     "confirmado_automaticamente": true,
-    "detectado_em": "14/12/2026 23:21"
+    "detectado_em": "16/12/2026 03:06"
   },
   {
     "tipo": "paralisacao_coletiva",
@@ -1851,7 +1866,7 @@
     "status": "confirmada",
     "categoria_coletiva": "Chuva",
     "confirmado_automaticamente": true,
-    "detectado_em": "16/12/2026 03:06"
+    "detectado_em": "20/12/2026 13:20"
   },
   {
     "tipo": "paralisacao_coletiva",
