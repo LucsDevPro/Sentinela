@@ -277,7 +277,7 @@
     "motivo": "Falta (agente sem abono automático)",
     "confirmado_automaticamente": true,
     "categoria_coletiva": null,
-    "detectado_em": "20/12/2026 13:20"
+    "detectado_em": "20/12/2026 23:45"
   },
   {
     "tipo": "possiveis_ferias",
@@ -1831,7 +1831,7 @@
     "status": "confirmada",
     "categoria_coletiva": "Chuva",
     "confirmado_automaticamente": true,
-    "detectado_em": "16/12/2026 03:06"
+    "detectado_em": "20/12/2026 13:20"
   },
   {
     "tipo": "paralisacao_coletiva",
@@ -1866,7 +1866,7 @@
     "status": "confirmada",
     "categoria_coletiva": "Chuva",
     "confirmado_automaticamente": true,
-    "detectado_em": "20/12/2026 13:20"
+    "detectado_em": "20/12/2026 23:45"
   },
   {
     "tipo": "paralisacao_coletiva",
