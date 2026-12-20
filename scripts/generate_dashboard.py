@@ -1312,7 +1312,7 @@ def build_context(data):
                                if not r["auto"] and ("férias" in r["motivo"].lower() or "atestado" in r["motivo"].lower())],
         pendencias=records(pendencias.sort_values("% Pendência", ascending=False), PENDENCIA_COLS) if not pendencias.empty else [],
         ponto_estrategico=records(pe.sort_values("Semana"), PE_COLS) if not pe.empty else [],
-        pe_agente=pe["Agente"].iloc[0] if not pe.empty else "—",
+        pe_agente=" e ".join(pe["Agente"].astype(str).drop_duplicates()) if not pe.empty else "—",   # o agente de PE pode mudar ao longo do período (acumulado)
         pe_semanas=pe["Semana"].nunique() if not pe.empty else 0,
         custos=build_custos_rows(resumo),
         custos_equipes=build_custos_equipes(resumo),
