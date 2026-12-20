@@ -46,7 +46,7 @@ def conferir(hoje=None):
         problemas = []
         if C.ciclo_tratamento_configurado(h) is None:
             problemas.append("sem id_ciclo de Tratamento em CICLOS_TRATAMENTO")
-        if C.AGENTES_PONTO_ESTRATEGICO and C.ciclo_para_semana(h) is None:
+        if C.agentes_pe_para_semana(h) and C.ciclo_para_semana(h) is None:
             problemas.append("sem id_ciclo de Ponto Estratégico em CICLOS_PONTO_ESTRATEGICO")
         if C._grupo_mes_oficial(h) is None:
             problemas.append("fora de MESES_OFICIAIS (não entra em nenhuma página mensal)")

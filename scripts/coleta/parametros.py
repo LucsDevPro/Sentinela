@@ -253,9 +253,22 @@ AGENTES_POR_EQUIPE = {
 # Preencha aqui os IDs dos agentes de Ponto Estratégico (mesmo formato de
 # AGENTES_POR_EQUIPE, mas sem separação por equipe — se precisar separar por
 # equipe no futuro, é só adaptar para um dict como o de cima).
-AGENTES_PONTO_ESTRATEGICO = [
-    1031,
+# Quem faz o Ponto Estratégico MUDA ao longo do tempo: cada entrada vale da semana indicada em diante
+# (até a próxima entrada). Meses fechados não mudam: as semanas antigas seguem com o agente da época.
+#   - semana 313 em diante: 1031 (Antonio Cezar Marques)
+#   - semana 335 em diante (Dezembro/2026): 2101 (Marcos Alcindo Insalbralde), que também continua na Equipe Bloqueio
+AGENTES_PONTO_ESTRATEGICO_POR_FAIXA = [
+    (313, [1031]),
+    (335, [2101]),
 ]
+# Todos os IDs que já fizeram Ponto Estratégico (serve só para "há PE configurado?"; para coletar use agentes_pe_para_semana).
+AGENTES_PONTO_ESTRATEGICO = sorted({a for _ini, ags in AGENTES_PONTO_ESTRATEGICO_POR_FAIXA for a in ags})
+
+
+def agentes_pe_para_semana(semana, faixas=AGENTES_PONTO_ESTRATEGICO_POR_FAIXA):
+    """IDs dos agentes de Ponto Estratégico vigentes na semana (a última faixa cujo início já passou); [] se antes da primeira."""
+    vigentes = [ags for ini, ags in sorted(faixas, key=lambda f: f[0]) if ini <= semana]
+    return list(vigentes[-1]) if vigentes else []
 ID_ATIVIDADE_PONTO_ESTRATEGICO = 3   # 3 = Ponto Estratégico (vs 4 = Tratamento no restante)
 
 # A Atividade 3 (Ponto Estratégico) tem ciclos MENORES e independentes da

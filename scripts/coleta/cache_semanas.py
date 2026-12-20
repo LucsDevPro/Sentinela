@@ -11,7 +11,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import pandas as pd
 import semanas_evisita as sem
 from .parametros import (
-    AGENTES_PONTO_ESTRATEGICO,
+    agentes_pe_para_semana,
     AGENTES_POR_EQUIPE,
     CAMINHO_CACHE_NOMES_AGENTES,
     HORA_EXPEDIENTE_MANHA_INICIO,
@@ -271,14 +271,15 @@ def coletar_uma_semana(session, html_id, id_ano, id_ciclo):
     # Ponto Estratégico — só busca se houver ciclo cadastrado pra essa semana.
     df_pe = pd.DataFrame()
     id_ciclo_pe = ciclo_para_semana(html_id)
-    if AGENTES_PONTO_ESTRATEGICO and id_ciclo_pe is None:
+    agentes_pe = agentes_pe_para_semana(html_id)   # quem fazia PE NESTA semana (muda ao longo do tempo)
+    if agentes_pe and id_ciclo_pe is None:
         log.warning("⚠️ Ponto Estratégico: semana %s cai num ciclo sem id_ciclo cadastrado em "
                      "CICLOS_PONTO_ESTRATEGICO — pulando (confira o id_ciclo no site e cadastre-o).", html_id)
-    elif AGENTES_PONTO_ESTRATEGICO:
+    elif agentes_pe:
         cfg_pe = {"semana_inicio": html_id, "semana_fim": html_id, "id_ano": id_ano, "id_ciclo": id_ciclo_pe}
         with ThreadPoolExecutor(max_workers=MAX_WORKERS) as ex:
             futuros_pe = {ex.submit(processar_ponto_estrategico, ag, session, cfg_pe): ag
-                          for ag in AGENTES_PONTO_ESTRATEGICO}
+                          for ag in agentes_pe}
             frames_pe = []
             for fut in as_completed(futuros_pe):
                 ag = futuros_pe[fut]

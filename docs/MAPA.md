@@ -390,7 +390,7 @@ Constantes: _CACHE_PRIMEIRA_VISITA@47, HOJE_OVERRIDE@101, CAMINHO_AJUSTES_RANKIN
 
 Constantes: NOMES_DIA_SEMANA@27, _PREPOSICOES_NOME@39
 
-## scripts/coleta/cache_semanas.py (334 linhas)
+## scripts/coleta/cache_semanas.py (335 linhas)
 
 - L55 `_caminho_semana(html_id, sufixo, pasta_semanas)`
 - L71 `_ler_aba_visitas(caminho_xlsx)`
@@ -399,7 +399,7 @@ Constantes: NOMES_DIA_SEMANA@27, _PREPOSICOES_NOME@39
 - L131 `_mesclar_com_cache_anterior(html_id, df_tratamento, pendencia_por_ag)` — Evita que uma recoleta PIOR apague dados bons que já estavam no cache.
 - L187 `salvar_cache_semana(html_id, df_tratamento, pendencia_por_ag)` — Grava em disco tudo que foi coletado para UMA semana: a planilha de
 - L210 `coletar_uma_semana(session, html_id, id_ano, id_ciclo)` — Coleta TODOS os agentes (tratamento + Ponto Estratégico, quando
-- L317 `_salvar_agentes_nomes(resultados, caminho)` — Atualiza (MERGE — nunca apaga o que já tinha) o mapa ID -> Nome de
+- L318 `_salvar_agentes_nomes(resultados, caminho)` — Atualiza (MERGE — nunca apaga o que já tinha) o mapa ID -> Nome de
 
 Constantes: _COLS_BOOL_SEMANA@45, _COLS_DATETIME_SEMANA@52, _CACHE_LEITURA@66, _CACHE_LEITURA_MAX@67, _LOCK_CACHE@68
 
@@ -472,26 +472,27 @@ Constantes: LIMITE_DIAS_UTEIS_FERIAS@64, LIMITE_DIAS_CORRIDOS_OCORRENCIA@69, TOL
 
 - L32 `atualizar_historico_do_cache(pasta_semanas, pasta_historico, pasta_sa)` — Reconstrói as entradas AUTOMÁTICAS de data/historico/ a partir do cache
 
-## scripts/coleta/parametros.py (590 linhas)
+## scripts/coleta/parametros.py (603 linhas)
 
 - L145 `_grupo_mes_oficial(html_id)` — Nome do mês oficial (tabela acima) pra essa semana, ou None se a
 - L155 `_faixa_mes_oficial(nome)` — (semana_inicio, semana_fim) oficiais de um mês de MESES_OFICIAIS.
 - L172 `semanas_ja_coletadas(pasta_semanas)` — HTML IDs de semanas que já têm cache salvo em disco, em ordem
 - L186 `decidir_semanas_a_coletar(hoje, pasta_semanas)` — Decide quais semanas (HTML IDs) buscar nesta execução:
-- L284 `ciclo_para_semana(semana, ciclos)` — Acha o id_ciclo pra uma semana específica, numa tabela de ciclos
-- L312 `ciclo_tratamento_configurado(html_id)` — id_ciclo de Tratamento cadastrado EXPLICITAMENTE em CICLOS_TRATAMENTO
-- L320 `ciclo_tratamento_para_semana(html_id, id_ciclo_padrao)` — Como ciclo_para_semana(), mas com fallback pro id_ciclo padrão em vez
-- L340 `_ciclos_esperados(html_id)`
-- L344 `_ler_ciclos_coletados(pasta_semanas)`
-- L355 `_registrar_ciclos_coletados(html_id, pasta_semanas)`
-- L404 `_carregar_metas_equipes(caminho)` — Meta diária de visitas POR EQUIPE (opcional): {"Equipe 1": 25}. Equipe que não
-- L429 `meta_da_equipe(equipe)`
-- L512 `_cache_nomes_agentes(caminho)` — Cache persistente ID -> {nome, equipe}, mantido em memória durante a
-- L542 `_atualizar_cache_nomes_agentes(id_agente, nome, equipe, caminho)` — Grava (merge, nunca sobrescreve o arquivo inteiro) um nome de
-- L561 `_motivo_neutro(motivo)` — Repositório público: só rótulos neutros. "Atestado" (entradas antigas)
-- L573 `_carregar_cronograma_ausencias(caminho)`
+- L268 `agentes_pe_para_semana(semana, faixas)` — IDs dos agentes de Ponto Estratégico vigentes na semana (a última faixa cujo …
+- L297 `ciclo_para_semana(semana, ciclos)` — Acha o id_ciclo pra uma semana específica, numa tabela de ciclos
+- L325 `ciclo_tratamento_configurado(html_id)` — id_ciclo de Tratamento cadastrado EXPLICITAMENTE em CICLOS_TRATAMENTO
+- L333 `ciclo_tratamento_para_semana(html_id, id_ciclo_padrao)` — Como ciclo_para_semana(), mas com fallback pro id_ciclo padrão em vez
+- L353 `_ciclos_esperados(html_id)`
+- L357 `_ler_ciclos_coletados(pasta_semanas)`
+- L368 `_registrar_ciclos_coletados(html_id, pasta_semanas)`
+- L417 `_carregar_metas_equipes(caminho)` — Meta diária de visitas POR EQUIPE (opcional): {"Equipe 1": 25}. Equipe que não
+- L442 `meta_da_equipe(equipe)`
+- L525 `_cache_nomes_agentes(caminho)` — Cache persistente ID -> {nome, equipe}, mantido em memória durante a
+- L555 `_atualizar_cache_nomes_agentes(id_agente, nome, equipe, caminho)` — Grava (merge, nunca sobrescreve o arquivo inteiro) um nome de
+- L574 `_motivo_neutro(motivo)` — Repositório público: só rótulos neutros. "Atestado" (entradas antigas)
+- L586 `_carregar_cronograma_ausencias(caminho)`
 
-Constantes: CPF@27, SENHA@28, ID_MUNICIPIO@38, ID_ATIVIDADE@39, ID_ANO@40, ID_CICLO@41, ID_TIPO_VISITA@42, ANCORA_DATA@47, ANCORA_ID@48, MESES_PT@49, PRIMEIRA_SEMANA_COLETA@61, GERAR_PAGINAS_SEMANAIS@71, PRIMEIRA_SEMANA_DETALHE_SEMANAL@72, PASTA_ARQUIVO_SEMANAL@73, MESES_OFICIAIS@90, PRIMEIRA_SEMANA_CICLO_EXPLICITO@106, PRIMEIRA_SEMANA_VISAO_SEMANAL@110, MESES_ARQUIVADOS@135, MESES_ADICIONAIS@142, PASTA_SEMANAS@169, ID_PENDENCIA_ABERTOS@237, ID_PENDENCIA_FECHADOS@238, ID_PENDENCIA_RECUSADOS@239, AGENTES_POR_EQUIPE@242, AGENTES_PONTO_ESTRATEGICO@256, ID_ATIVIDADE_PONTO_ESTRATEGICO@259, CICLOS_PONTO_ESTRATEGICO@275, CICLOS_TRATAMENTO@305, NOME_ARQUIVO_CICLOS_COLETADOS@338, MAX_WORKERS@371, DELAY_ENTRE_PAGINAS@372, TIMEOUT_CONEXAO@373, TIMEOUT_LEITURA@374, TIMEOUT_HTTP@375, BACKOFF_BASE_S@376, BACKOFF_MAX_S@377, BACKOFF_JITTER_S@378, PAGE_LOAD_TIMEOUT_S@379, ESPERA_ELEMENTO_S@380, TENTATIVAS_LOGIN@381, TENTATIVAS_SAUDE@382, MAX_SEMANAS_FALHAS_SEGUIDAS@383, ORCAMENTO_COLETA_MIN@384, TENTATIVAS_POR_PAGINA@385, TEMPO_MIN_VISITA_MIN@388, TEMPO_MAX_VISITA_MIN@389, TETO_DURACAO_MEDIA_MIN@400, META_VISITAS_DIA@401, METAS_EQUIPES@426, PCT_RAPIDAS_OK_ATE@433, PCT_RAPIDAS_ATENCAO_ATE@434, LIMIAR_SEQUENCIA_SUSPEITA_SEG@443, HORA_ALMOCO_INICIO_MIN@450, HORA_ALMOCO_FIM_MIN@451, HORA_EXPEDIENTE_MANHA_INICIO@456, HORA_EXPEDIENTE_MANHA_FIM@457, HORA_EXPEDIENTE_TARDE_INICIO@458, HORA_EXPEDIENTE_TARDE_FIM@459, SALARIO_MINIMO@462, SALARIO_AGENTE@463, DIAS_UTEIS_MES@464, PASTA_SAIDA@467, ARQUIVO_CONSOLIDADO@468, URL_LOGIN@471, URL_VISITAS@472, MOTIVOS_CRONOGRAMA@500, CAMINHO_CACHE_NOMES_AGENTES@508, CRONOGRAMA_AUSENCIAS@590
+Constantes: CPF@27, SENHA@28, ID_MUNICIPIO@38, ID_ATIVIDADE@39, ID_ANO@40, ID_CICLO@41, ID_TIPO_VISITA@42, ANCORA_DATA@47, ANCORA_ID@48, MESES_PT@49, PRIMEIRA_SEMANA_COLETA@61, GERAR_PAGINAS_SEMANAIS@71, PRIMEIRA_SEMANA_DETALHE_SEMANAL@72, PASTA_ARQUIVO_SEMANAL@73, MESES_OFICIAIS@90, PRIMEIRA_SEMANA_CICLO_EXPLICITO@106, PRIMEIRA_SEMANA_VISAO_SEMANAL@110, MESES_ARQUIVADOS@135, MESES_ADICIONAIS@142, PASTA_SEMANAS@169, ID_PENDENCIA_ABERTOS@237, ID_PENDENCIA_FECHADOS@238, ID_PENDENCIA_RECUSADOS@239, AGENTES_POR_EQUIPE@242, AGENTES_PONTO_ESTRATEGICO_POR_FAIXA@260, AGENTES_PONTO_ESTRATEGICO@265, ID_ATIVIDADE_PONTO_ESTRATEGICO@272, CICLOS_PONTO_ESTRATEGICO@288, CICLOS_TRATAMENTO@318, NOME_ARQUIVO_CICLOS_COLETADOS@351, MAX_WORKERS@384, DELAY_ENTRE_PAGINAS@385, TIMEOUT_CONEXAO@386, TIMEOUT_LEITURA@387, TIMEOUT_HTTP@388, BACKOFF_BASE_S@389, BACKOFF_MAX_S@390, BACKOFF_JITTER_S@391, PAGE_LOAD_TIMEOUT_S@392, ESPERA_ELEMENTO_S@393, TENTATIVAS_LOGIN@394, TENTATIVAS_SAUDE@395, MAX_SEMANAS_FALHAS_SEGUIDAS@396, ORCAMENTO_COLETA_MIN@397, TENTATIVAS_POR_PAGINA@398, TEMPO_MIN_VISITA_MIN@401, TEMPO_MAX_VISITA_MIN@402, TETO_DURACAO_MEDIA_MIN@413, META_VISITAS_DIA@414, METAS_EQUIPES@439, PCT_RAPIDAS_OK_ATE@446, PCT_RAPIDAS_ATENCAO_ATE@447, LIMIAR_SEQUENCIA_SUSPEITA_SEG@456, HORA_ALMOCO_INICIO_MIN@463, HORA_ALMOCO_FIM_MIN@464, HORA_EXPEDIENTE_MANHA_INICIO@469, HORA_EXPEDIENTE_MANHA_FIM@470, HORA_EXPEDIENTE_TARDE_INICIO@471, HORA_EXPEDIENTE_TARDE_FIM@472, SALARIO_MINIMO@475, SALARIO_AGENTE@476, DIAS_UTEIS_MES@477, PASTA_SAIDA@480, ARQUIVO_CONSOLIDADO@481, URL_LOGIN@484, URL_VISITAS@485, MOTIVOS_CRONOGRAMA@513, CAMINHO_CACHE_NOMES_AGENTES@521, CRONOGRAMA_AUSENCIAS@603
 
 ## scripts/coleta/pontos.py (202 linhas)
 

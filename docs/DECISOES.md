@@ -1,5 +1,11 @@
 # Registro de decisões (mais recente primeiro)
 
+## 20/12/2026 — Ponto Estratégico muda de agente em Dezembro: 1031 → 2101 (Marcos)
+
+- `AGENTES_PONTO_ESTRATEGICO_POR_FAIXA` (`parametros.py`): cada entrada vale da semana indicada em diante. Semanas 313+ → 1031; semanas 335+ (Dezembro/2026) → 2101. `agentes_pe_para_semana(semana)` decide quem coletar (`cache_semanas.py`, `validar_ciclos.py`); `AGENTES_PONTO_ESTRATEGICO` virou a união dos IDs. Meses fechados seguem com o 1031. Teste: `test_agentes_pe.py`.
+- O 2101 continua também na Equipe Bloqueio (atividade 4); o PE dele é coletado à parte (atividade 3, `id_ciclo` 159 em Dezembro).
+- As semanas 335–337 de Dezembro já estavam no cache com o 1031. Para trocar, rodar o workflow «Run workflow» com `semana_html_id` = 335, 336 e 337 (uma de cada vez). Atenção: recoleta vazia não apaga cache (regra de nunca piorar); se o 2101 não tiver visitas de PE numa dessas semanas, o `_pe.xlsx` antigo do 1031 permanece e precisa ser removido à mão.
+
 ## 18/12/2026 — Relatório novo: exportação em .xls, mapa privado de visitas, página de lançamentos WEB (planejado)
 
 - O botão «Exportar» do relatório novo (`...&acao=imprimir&relformato=xls`) devolve **todas** as linhas do filtro numa só requisição (297 linhas = 2 semanas de um agente, sem corte). É um HTML com extensão .xls: o mesmo `extrair_visitas_novo` lê. Plano: método principal da coleta nova; a página paginada (`&page=N`, 20 linhas) fica de reserva; método antigo continua como queda automática.
