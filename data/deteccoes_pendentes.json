@@ -277,7 +277,7 @@
     "motivo": "Falta (agente sem abono automático)",
     "confirmado_automaticamente": true,
     "categoria_coletiva": null,
-    "detectado_em": "20/12/2026 23:58"
+    "detectado_em": "21/12/2026 16:55"
   },
   {
     "tipo": "possiveis_ferias",
@@ -378,8 +378,8 @@
     "nome_agente": "Alana Amanda Fernandes Ovelar",
     "equipe": "Equipe 3",
     "inicio": "18/12/2026",
-    "fim": "18/12/2026",
-    "duracao": 1,
+    "fim": "21/12/2026",
+    "duracao": 2,
     "excesso_30_dias": true,
     "status": "falta",
     "motivo": "Falta (passou de 30 dias de férias)",
@@ -1232,6 +1232,45 @@
   },
   {
     "tipo": "paralisacao_coletiva",
+    "equipe": "Equipe 2",
+    "agentes_envolvidos": [
+      81,
+      99,
+      115,
+      125,
+      134,
+      142,
+      151,
+      465,
+      2030,
+      2917,
+      3035,
+      3127
+    ],
+    "nomes_envolvidos": [
+      "Bianca Afonso Narbaez",
+      "Brauher Luiz Alvarenga Gonzalez",
+      "Cicero Isrrael Sanabria",
+      "Fabiana de Figueredo Vieira",
+      "Gilmar Bitencourt Luiz",
+      "Gisele Olimpia Torres",
+      "Mateus Falcao de Souza",
+      "Suely Aguiar Alves Luiz",
+      "Tania Maria Montania",
+      "Teonilda Florentino Vieira",
+      "Wesley de Souza Leal",
+      "William Anderson Chamorro Tavares"
+    ],
+    "inicio": "21/12/2026",
+    "fim": "21/12/2026",
+    "duracao": 1,
+    "status": "confirmada",
+    "categoria_coletiva": "Chuva",
+    "confirmado_automaticamente": true,
+    "detectado_em": "21/12/2026 16:55"
+  },
+  {
+    "tipo": "paralisacao_coletiva",
     "equipe": "Equipe 3",
     "agentes_envolvidos": [
       113,
@@ -1527,6 +1566,39 @@
     "decidido_via": "coordenação (todas as paralisações coletivas validadas, 13/11/2026)",
     "validada_por": "coordenação (todas as paralisações coletivas validadas, 13/11/2026)",
     "validada_em": "13/11/2026 19:04"
+  },
+  {
+    "tipo": "paralisacao_coletiva",
+    "equipe": "Equipe 3",
+    "agentes_envolvidos": [
+      113,
+      120,
+      1936,
+      1938,
+      2721,
+      2918,
+      3038,
+      3128,
+      3177
+    ],
+    "nomes_envolvidos": [
+      "Claine Luisa Figueiredo Torraca",
+      "Emidio Rainer Vilhalba",
+      "Geancarlos Ferreira Barrios",
+      "Marco Antonio Ayala de Matos Freitas",
+      "Miglidiane Maciel Ajala",
+      "Naime Cristina Freitas",
+      "Patricia Lanjer de Souza Domingues",
+      "Rosalina Beniel Vargas",
+      "Selba Ramona Afonso"
+    ],
+    "inicio": "21/12/2026",
+    "fim": "21/12/2026",
+    "duracao": 1,
+    "status": "confirmada",
+    "categoria_coletiva": "Chuva",
+    "confirmado_automaticamente": true,
+    "detectado_em": "21/12/2026 16:55"
   },
   {
     "tipo": "paralisacao_coletiva",
@@ -1831,7 +1903,7 @@
     "status": "confirmada",
     "categoria_coletiva": "Chuva",
     "confirmado_automaticamente": true,
-    "detectado_em": "20/12/2026 23:45"
+    "detectado_em": "20/12/2026 23:58"
   },
   {
     "tipo": "paralisacao_coletiva",
@@ -1866,7 +1938,7 @@
     "status": "confirmada",
     "categoria_coletiva": "Chuva",
     "confirmado_automaticamente": true,
-    "detectado_em": "20/12/2026 23:58"
+    "detectado_em": "21/12/2026 16:55"
   },
   {
     "tipo": "paralisacao_coletiva",
@@ -1902,6 +1974,41 @@
     "categoria_coletiva": "Chuva",
     "confirmado_automaticamente": true,
     "detectado_em": "16/12/2026 03:06"
+  },
+  {
+    "tipo": "paralisacao_coletiva",
+    "equipe": "Equipe 4",
+    "agentes_envolvidos": [
+      80,
+      86,
+      110,
+      124,
+      149,
+      157,
+      1942,
+      1943,
+      1996,
+      2789
+    ],
+    "nomes_envolvidos": [
+      "Anderson Jose de Santana",
+      "Gisele Lopes Justiniano",
+      "Juliana Patricia Goncalves",
+      "Kariele Jackeline Rodrigues Silva",
+      "Kátia Cilene Silveira Machado",
+      "Rafael Ramos Recalde",
+      "Ramona dos Santos Oliveira",
+      "Sara Eliane Talaveira de Oliveira",
+      "Silvina Regina de Souza Valiente",
+      "Walquiria Araujo Flores"
+    ],
+    "inicio": "21/12/2026",
+    "fim": "21/12/2026",
+    "duracao": 1,
+    "status": "confirmada",
+    "categoria_coletiva": "Chuva",
+    "confirmado_automaticamente": true,
+    "detectado_em": "21/12/2026 16:55"
   },
   {
     "tipo": "possiveis_ferias",

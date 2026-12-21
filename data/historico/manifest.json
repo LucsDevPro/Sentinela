@@ -177,8 +177,8 @@
     "semana_inicio": 335,
     "semana_fim": 339,
     "semana_ano_inicio": 48,
-    "semana_ano_fim": 50,
-    "gerado_em": "20/12/2026 23:59"
+    "semana_ano_fim": 51,
+    "gerado_em": "21/12/2026 16:56"
   },
   {
     "arquivo": "semana_335.xlsx",
@@ -191,7 +191,7 @@
     "semana_fim": 335,
     "periodo": "29/11 a 05/12",
     "parcial": false,
-    "gerado_em": "20/12/2026 23:59"
+    "gerado_em": "21/12/2026 16:57"
   },
   {
     "arquivo": "semana_336.xlsx",
@@ -204,7 +204,7 @@
     "semana_fim": 336,
     "periodo": "06/12 a 12/12",
     "parcial": false,
-    "gerado_em": "20/12/2026 23:59"
+    "gerado_em": "21/12/2026 16:57"
   },
   {
     "arquivo": "semana_337.xlsx",
@@ -217,6 +217,19 @@
     "semana_fim": 337,
     "periodo": "13/12 a 19/12",
     "parcial": false,
-    "gerado_em": "20/12/2026 23:59"
+    "gerado_em": "21/12/2026 16:57"
+  },
+  {
+    "arquivo": "semana_338.xlsx",
+    "tipo": "semana",
+    "mes": "Dezembro/2026",
+    "label": "Dezembro/2026 · Semana 4",
+    "numero_semana": 4,
+    "origem": "cache",
+    "semana_inicio": 338,
+    "semana_fim": 338,
+    "periodo": "20/12 a 26/12",
+    "parcial": true,
+    "gerado_em": "21/12/2026 16:57"
   }
 ]
