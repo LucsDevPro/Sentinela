@@ -37,6 +37,20 @@
   },
   {
     "tipo": "possiveis_ferias",
+    "id_agente": 85,
+    "nome_agente": "Adriano Ricardo Thiel",
+    "equipe": "Equipe 1",
+    "inicio": "14/12/2026",
+    "fim": "22/12/2026",
+    "duracao": 7,
+    "status": "pendente",
+    "motivo": null,
+    "confirmado_automaticamente": false,
+    "categoria_coletiva": null,
+    "detectado_em": "22/12/2026 14:56"
+  },
+  {
+    "tipo": "possiveis_ferias",
     "id_agente": 116,
     "nome_agente": "Wagner Tarlei Gomes",
     "equipe": "Equipe 1",
@@ -277,7 +291,7 @@
     "motivo": "Falta (agente sem abono automático)",
     "confirmado_automaticamente": true,
     "categoria_coletiva": null,
-    "detectado_em": "21/12/2026 16:55"
+    "detectado_em": "22/12/2026 14:56"
   },
   {
     "tipo": "possiveis_ferias",
@@ -378,8 +392,8 @@
     "nome_agente": "Alana Amanda Fernandes Ovelar",
     "equipe": "Equipe 3",
     "inicio": "18/12/2026",
-    "fim": "21/12/2026",
-    "duracao": 2,
+    "fim": "22/12/2026",
+    "duracao": 3,
     "excesso_30_dias": true,
     "status": "falta",
     "motivo": "Falta (passou de 30 dias de férias)",
@@ -801,6 +815,39 @@
     "decidido_via": "coordenação (todas as paralisações coletivas validadas, 13/11/2026)",
     "validada_por": "coordenação (todas as paralisações coletivas validadas, 13/11/2026)",
     "validada_em": "13/11/2026 19:04"
+  },
+  {
+    "tipo": "paralisacao_coletiva",
+    "equipe": "Equipe 1",
+    "agentes_envolvidos": [
+      30,
+      73,
+      79,
+      116,
+      470,
+      672,
+      1935,
+      3037,
+      3101
+    ],
+    "nomes_envolvidos": [
+      "Adriana de Jesus Saraiva",
+      "Ana Gabriela Silva Garcete",
+      "Carlos Alberto Albiero",
+      "Cris Milene Cardenas da Silva",
+      "Evelyn Santana Santos Oliveira",
+      "Gabriel Alan de Oliveira Martins",
+      "Raquel Ortiz dos Santos",
+      "Rozentina Matos de Oliveira",
+      "Wagner Tarlei Gomes"
+    ],
+    "inicio": "22/12/2026",
+    "fim": "22/12/2026",
+    "duracao": 1,
+    "status": "confirmada",
+    "categoria_coletiva": "Chuva",
+    "confirmado_automaticamente": true,
+    "detectado_em": "22/12/2026 14:56"
   },
   {
     "tipo": "paralisacao_coletiva",
@@ -1262,8 +1309,8 @@
       "William Anderson Chamorro Tavares"
     ],
     "inicio": "21/12/2026",
-    "fim": "21/12/2026",
-    "duracao": 1,
+    "fim": "22/12/2026",
+    "duracao": 2,
     "status": "confirmada",
     "categoria_coletiva": "Chuva",
     "confirmado_automaticamente": true,
@@ -1569,39 +1616,6 @@
   },
   {
     "tipo": "paralisacao_coletiva",
-    "equipe": "Equipe 3",
-    "agentes_envolvidos": [
-      113,
-      120,
-      1936,
-      1938,
-      2721,
-      2918,
-      3038,
-      3128,
-      3177
-    ],
-    "nomes_envolvidos": [
-      "Claine Luisa Figueiredo Torraca",
-      "Emidio Rainer Vilhalba",
-      "Geancarlos Ferreira Barrios",
-      "Marco Antonio Ayala de Matos Freitas",
-      "Miglidiane Maciel Ajala",
-      "Naime Cristina Freitas",
-      "Patricia Lanjer de Souza Domingues",
-      "Rosalina Beniel Vargas",
-      "Selba Ramona Afonso"
-    ],
-    "inicio": "21/12/2026",
-    "fim": "21/12/2026",
-    "duracao": 1,
-    "status": "confirmada",
-    "categoria_coletiva": "Chuva",
-    "confirmado_automaticamente": true,
-    "detectado_em": "21/12/2026 16:55"
-  },
-  {
-    "tipo": "paralisacao_coletiva",
     "equipe": "Equipe 4",
     "agentes_envolvidos": [
       80,
@@ -1903,7 +1917,7 @@
     "status": "confirmada",
     "categoria_coletiva": "Chuva",
     "confirmado_automaticamente": true,
-    "detectado_em": "20/12/2026 23:58"
+    "detectado_em": "21/12/2026 16:55"
   },
   {
     "tipo": "paralisacao_coletiva",
@@ -1938,7 +1952,7 @@
     "status": "confirmada",
     "categoria_coletiva": "Chuva",
     "confirmado_automaticamente": true,
-    "detectado_em": "21/12/2026 16:55"
+    "detectado_em": "22/12/2026 14:56"
   },
   {
     "tipo": "paralisacao_coletiva",
@@ -1974,41 +1988,6 @@
     "categoria_coletiva": "Chuva",
     "confirmado_automaticamente": true,
     "detectado_em": "16/12/2026 03:06"
-  },
-  {
-    "tipo": "paralisacao_coletiva",
-    "equipe": "Equipe 4",
-    "agentes_envolvidos": [
-      80,
-      86,
-      110,
-      124,
-      149,
-      157,
-      1942,
-      1943,
-      1996,
-      2789
-    ],
-    "nomes_envolvidos": [
-      "Anderson Jose de Santana",
-      "Gisele Lopes Justiniano",
-      "Juliana Patricia Goncalves",
-      "Kariele Jackeline Rodrigues Silva",
-      "Kátia Cilene Silveira Machado",
-      "Rafael Ramos Recalde",
-      "Ramona dos Santos Oliveira",
-      "Sara Eliane Talaveira de Oliveira",
-      "Silvina Regina de Souza Valiente",
-      "Walquiria Araujo Flores"
-    ],
-    "inicio": "21/12/2026",
-    "fim": "21/12/2026",
-    "duracao": 1,
-    "status": "confirmada",
-    "categoria_coletiva": "Chuva",
-    "confirmado_automaticamente": true,
-    "detectado_em": "21/12/2026 16:55"
   },
   {
     "tipo": "possiveis_ferias",
@@ -2101,6 +2080,78 @@
     "confirmado_automaticamente": true,
     "categoria_coletiva": null,
     "detectado_em": "01/11/2026 21:09",
+    "revisao_necessaria": true,
+    "nota_revisao": "O padrão que gerou esta detecção não aparece mais na análise atual — pode ser correção de dados, ou uma correção no sistema que revelou um falso positivo. Confira se a decisão ainda faz sentido."
+  },
+  {
+    "tipo": "paralisacao_coletiva",
+    "equipe": "Equipe 3",
+    "agentes_envolvidos": [
+      113,
+      120,
+      1936,
+      1938,
+      2721,
+      2918,
+      3038,
+      3128,
+      3177
+    ],
+    "nomes_envolvidos": [
+      "Claine Luisa Figueiredo Torraca",
+      "Emidio Rainer Vilhalba",
+      "Geancarlos Ferreira Barrios",
+      "Marco Antonio Ayala de Matos Freitas",
+      "Miglidiane Maciel Ajala",
+      "Naime Cristina Freitas",
+      "Patricia Lanjer de Souza Domingues",
+      "Rosalina Beniel Vargas",
+      "Selba Ramona Afonso"
+    ],
+    "inicio": "21/12/2026",
+    "fim": "21/12/2026",
+    "duracao": 1,
+    "status": "confirmada",
+    "categoria_coletiva": "Chuva",
+    "confirmado_automaticamente": true,
+    "detectado_em": "21/12/2026 16:55",
+    "revisao_necessaria": true,
+    "nota_revisao": "O padrão que gerou esta detecção não aparece mais na análise atual — pode ser correção de dados, ou uma correção no sistema que revelou um falso positivo. Confira se a decisão ainda faz sentido."
+  },
+  {
+    "tipo": "paralisacao_coletiva",
+    "equipe": "Equipe 4",
+    "agentes_envolvidos": [
+      80,
+      86,
+      110,
+      124,
+      149,
+      157,
+      1942,
+      1943,
+      1996,
+      2789
+    ],
+    "nomes_envolvidos": [
+      "Anderson Jose de Santana",
+      "Gisele Lopes Justiniano",
+      "Juliana Patricia Goncalves",
+      "Kariele Jackeline Rodrigues Silva",
+      "Kátia Cilene Silveira Machado",
+      "Rafael Ramos Recalde",
+      "Ramona dos Santos Oliveira",
+      "Sara Eliane Talaveira de Oliveira",
+      "Silvina Regina de Souza Valiente",
+      "Walquiria Araujo Flores"
+    ],
+    "inicio": "21/12/2026",
+    "fim": "21/12/2026",
+    "duracao": 1,
+    "status": "confirmada",
+    "categoria_coletiva": "Chuva",
+    "confirmado_automaticamente": true,
+    "detectado_em": "21/12/2026 16:55",
     "revisao_necessaria": true,
     "nota_revisao": "O padrão que gerou esta detecção não aparece mais na análise atual — pode ser correção de dados, ou uma correção no sistema que revelou um falso positivo. Confira se a decisão ainda faz sentido."
   },
