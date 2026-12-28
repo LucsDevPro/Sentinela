@@ -199,6 +199,19 @@
     "visitas_recusados_raw": [],
     "paginas_falhas": []
   },
+  "3038": {
+    "nome_agente": "Naime Cristina Freitas",
+    "equipe": "Equipe 3",
+    "imoveis_fechados": 56,
+    "imoveis_recusados": 0,
+    "fechados_por_area": {
+      "423 - SANTA IZABEL": 2,
+      "449 - ÁREA C RESIDENCIAL PONTA PORÃ 1": 54
+    },
+    "recusados_por_area": {},
+    "visitas_recusados_raw": [],
+    "paginas_falhas": []
+  },
   "124": {
     "nome_agente": "Ramona dos Santos Oliveira",
     "equipe": "Equipe 4",
@@ -273,19 +286,6 @@
     "fechados_por_area": {
       "439 - BOSQUE CARANDÁ": 15,
       "441 - PARQUE DOS IPES": 24
-    },
-    "recusados_por_area": {},
-    "visitas_recusados_raw": [],
-    "paginas_falhas": []
-  },
-  "3038": {
-    "nome_agente": "Naime Cristina Freitas",
-    "equipe": "Equipe 3",
-    "imoveis_fechados": 56,
-    "imoveis_recusados": 0,
-    "fechados_por_area": {
-      "423 - SANTA IZABEL": 2,
-      "449 - ÁREA C RESIDENCIAL PONTA PORÃ 1": 54
     },
     "recusados_por_area": {},
     "visitas_recusados_raw": [],
