@@ -178,7 +178,7 @@
     "semana_fim": 339,
     "semana_ano_inicio": 48,
     "semana_ano_fim": 52,
-    "gerado_em": "28/12/2026 17:42"
+    "gerado_em": "29/12/2026 15:46"
   },
   {
     "arquivo": "semana_335.xlsx",
@@ -191,7 +191,7 @@
     "semana_fim": 335,
     "periodo": "29/11 a 05/12",
     "parcial": false,
-    "gerado_em": "28/12/2026 17:42"
+    "gerado_em": "29/12/2026 15:46"
   },
   {
     "arquivo": "semana_336.xlsx",
@@ -204,7 +204,7 @@
     "semana_fim": 336,
     "periodo": "06/12 a 12/12",
     "parcial": false,
-    "gerado_em": "28/12/2026 17:42"
+    "gerado_em": "29/12/2026 15:46"
   },
   {
     "arquivo": "semana_337.xlsx",
@@ -217,7 +217,7 @@
     "semana_fim": 337,
     "periodo": "13/12 a 19/12",
     "parcial": false,
-    "gerado_em": "28/12/2026 17:42"
+    "gerado_em": "29/12/2026 15:46"
   },
   {
     "arquivo": "semana_338.xlsx",
@@ -230,7 +230,7 @@
     "semana_fim": 338,
     "periodo": "20/12 a 26/12",
     "parcial": false,
-    "gerado_em": "28/12/2026 17:42"
+    "gerado_em": "29/12/2026 15:46"
   },
   {
     "arquivo": "semana_339.xlsx",
@@ -243,6 +243,6 @@
     "semana_fim": 339,
     "periodo": "27/12 a 02/01",
     "parcial": true,
-    "gerado_em": "28/12/2026 17:42"
+    "gerado_em": "29/12/2026 15:46"
   }
 ]

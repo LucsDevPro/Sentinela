@@ -41,13 +41,13 @@
     "nome_agente": "Adriano Ricardo Thiel",
     "equipe": "Equipe 1",
     "inicio": "14/12/2026",
-    "fim": "28/12/2026",
-    "duracao": 10,
+    "fim": "29/12/2026",
+    "duracao": 11,
     "status": "pendente",
     "motivo": null,
     "confirmado_automaticamente": false,
     "categoria_coletiva": null,
-    "detectado_em": "28/12/2026 17:41"
+    "detectado_em": "29/12/2026 15:45"
   },
   {
     "tipo": "possiveis_ferias",
@@ -291,7 +291,7 @@
     "motivo": "Falta (agente sem abono automático)",
     "confirmado_automaticamente": true,
     "categoria_coletiva": null,
-    "detectado_em": "28/12/2026 17:41"
+    "detectado_em": "29/12/2026 15:45"
   },
   {
     "tipo": "possiveis_ferias",
@@ -392,8 +392,8 @@
     "nome_agente": "Alana Amanda Fernandes Ovelar",
     "equipe": "Equipe 3",
     "inicio": "18/12/2026",
-    "fim": "28/12/2026",
-    "duracao": 6,
+    "fim": "29/12/2026",
+    "duracao": 7,
     "excesso_30_dias": true,
     "status": "falta",
     "motivo": "Falta (passou de 30 dias de férias)",
@@ -848,6 +848,39 @@
     "categoria_coletiva": "Chuva",
     "confirmado_automaticamente": true,
     "detectado_em": "22/12/2026 14:56"
+  },
+  {
+    "tipo": "paralisacao_coletiva",
+    "equipe": "Equipe 1",
+    "agentes_envolvidos": [
+      30,
+      73,
+      79,
+      116,
+      470,
+      672,
+      1935,
+      3037,
+      3101
+    ],
+    "nomes_envolvidos": [
+      "Adriana de Jesus Saraiva",
+      "Ana Gabriela Silva Garcete",
+      "Carlos Alberto Albiero",
+      "Cris Milene Cardenas da Silva",
+      "Evelyn Santana Santos Oliveira",
+      "Gabriel Alan de Oliveira Martins",
+      "Raquel Ortiz dos Santos",
+      "Rozentina Matos de Oliveira",
+      "Wagner Tarlei Gomes"
+    ],
+    "inicio": "29/12/2026",
+    "fim": "29/12/2026",
+    "duracao": 1,
+    "status": "confirmada",
+    "categoria_coletiva": "Chuva",
+    "confirmado_automaticamente": true,
+    "detectado_em": "29/12/2026 15:45"
   },
   {
     "tipo": "paralisacao_coletiva",
@@ -1649,6 +1682,39 @@
   },
   {
     "tipo": "paralisacao_coletiva",
+    "equipe": "Equipe 3",
+    "agentes_envolvidos": [
+      113,
+      120,
+      1936,
+      1938,
+      2721,
+      2918,
+      3038,
+      3128,
+      3177
+    ],
+    "nomes_envolvidos": [
+      "Claine Luisa Figueiredo Torraca",
+      "Emidio Rainer Vilhalba",
+      "Geancarlos Ferreira Barrios",
+      "Marco Antonio Ayala de Matos Freitas",
+      "Miglidiane Maciel Ajala",
+      "Naime Cristina Freitas",
+      "Patricia Lanjer de Souza Domingues",
+      "Rosalina Beniel Vargas",
+      "Selba Ramona Afonso"
+    ],
+    "inicio": "29/12/2026",
+    "fim": "29/12/2026",
+    "duracao": 1,
+    "status": "confirmada",
+    "categoria_coletiva": "Chuva",
+    "confirmado_automaticamente": true,
+    "detectado_em": "29/12/2026 15:45"
+  },
+  {
+    "tipo": "paralisacao_coletiva",
     "equipe": "Equipe 4",
     "agentes_envolvidos": [
       80,
@@ -1950,7 +2016,7 @@
     "status": "confirmada",
     "categoria_coletiva": "Chuva",
     "confirmado_automaticamente": true,
-    "detectado_em": "27/12/2026 14:24"
+    "detectado_em": "28/12/2026 17:41"
   },
   {
     "tipo": "paralisacao_coletiva",
@@ -1985,7 +2051,7 @@
     "status": "confirmada",
     "categoria_coletiva": "Chuva",
     "confirmado_automaticamente": true,
-    "detectado_em": "28/12/2026 17:41"
+    "detectado_em": "29/12/2026 15:45"
   },
   {
     "tipo": "paralisacao_coletiva",
@@ -2056,6 +2122,41 @@
     "categoria_coletiva": "Chuva",
     "confirmado_automaticamente": true,
     "detectado_em": "21/12/2026 16:55"
+  },
+  {
+    "tipo": "paralisacao_coletiva",
+    "equipe": "Equipe 4",
+    "agentes_envolvidos": [
+      80,
+      86,
+      110,
+      124,
+      149,
+      157,
+      1942,
+      1943,
+      1996,
+      2789
+    ],
+    "nomes_envolvidos": [
+      "Anderson Jose de Santana",
+      "Gisele Lopes Justiniano",
+      "Juliana Patricia Goncalves",
+      "Kariele Jackeline Rodrigues Silva",
+      "Kátia Cilene Silveira Machado",
+      "Rafael Ramos Recalde",
+      "Ramona dos Santos Oliveira",
+      "Sara Eliane Talaveira de Oliveira",
+      "Silvina Regina de Souza Valiente",
+      "Walquiria Araujo Flores"
+    ],
+    "inicio": "29/12/2026",
+    "fim": "29/12/2026",
+    "duracao": 1,
+    "status": "confirmada",
+    "categoria_coletiva": "Chuva",
+    "confirmado_automaticamente": true,
+    "detectado_em": "29/12/2026 15:45"
   },
   {
     "tipo": "possiveis_ferias",
