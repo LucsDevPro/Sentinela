@@ -37,20 +37,6 @@
   },
   {
     "tipo": "possiveis_ferias",
-    "id_agente": 85,
-    "nome_agente": "Adriano Ricardo Thiel",
-    "equipe": "Equipe 1",
-    "inicio": "14/12/2026",
-    "fim": "29/12/2026",
-    "duracao": 11,
-    "status": "pendente",
-    "motivo": null,
-    "confirmado_automaticamente": false,
-    "categoria_coletiva": null,
-    "detectado_em": "29/12/2026 15:45"
-  },
-  {
-    "tipo": "possiveis_ferias",
     "id_agente": 116,
     "nome_agente": "Wagner Tarlei Gomes",
     "equipe": "Equipe 1",
@@ -2484,5 +2470,21 @@
     "validada_em": "13/11/2026 19:04",
     "revisao_necessaria": true,
     "nota_revisao": "O padrão que gerou esta detecção não aparece mais na análise atual — pode ser correção de dados, ou uma correção no sistema que revelou um falso positivo. Confira se a decisão ainda faz sentido."
+  },
+  {
+    "tipo": "possiveis_ferias",
+    "id_agente": 85,
+    "nome_agente": "Adriano Ricardo Thiel",
+    "equipe": "Equipe 1",
+    "inicio": "14/12/2026",
+    "fim": "29/12/2026",
+    "duracao": 12,
+    "status": "falta",
+    "motivo": "Falta (férias canceladas pela coordenação)",
+    "confirmado_automaticamente": false,
+    "ajustado_manual": true,
+    "categoria_coletiva": null,
+    "detectado_em": "29/12/2026 20:40",
+    "decidido_via": "Lucas"
   }
 ]
